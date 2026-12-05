@@ -1,0 +1,105 @@
+/* Morpheus design tokens: v2 "Red / blue". Source: docs/morpheus/MORPHEUS_STYLE_GUIDE.md
+ * Scoped to .morpheus so pages that haven't been restyled keep the existing theme. */
+.morpheus {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg: #07070a;
+  --surface: #0d0d12;
+  --line: #24232c;
+  --text: #f3f1ee;
+  --text-2: #d8d6dc;
+  --muted: #9a98a3;
+
+  --blue-bg: #050b1f;
+  --blue-surface: rgba(12, 24, 60, .7);
+  --blue-field: #081230;
+  --blue-line: #1f2f5c;
+  --blue-line-2: #2c3f78;
+  --blue-accent: #6f9bff;
+  --blue-focus: #4f86ff;
+  --blue-text: #e8eeff;
+  --blue-text-2: #a9b5da;
+  --blue-muted: #8b9ac4;
+  --blue-placeholder: #6c7aa6;
+  --blue-glow: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(52, 110, 255, .28), transparent 70%);
+
+  --red-bg: #12030a;
+  --red-surface: rgba(60, 8, 16, .45);
+  --red-line: #4a1620;
+  --red-line-2: #7a2330;
+  --red-accent: #ff6b76;
+  --red-detect: #ff4d5a;
+  --red-text: #fff0f0;
+  --red-text-2: #e0b3b9;
+  --red-muted: #d29aa2;
+  --spec-on-red: #8fa6e0;
+  --red-glow: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 32, 48, .30), transparent 70%);
+
+  --pill-blue: linear-gradient(180deg, #5d90ff, #1d47c9);
+  --pill-red: linear-gradient(180deg, #ff5a66, #c3121f);
+  --pill-blue-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 24px rgba(52, 110, 255, .35);
+  --pill-red-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 28px rgba(255, 40, 56, .45);
+  --wordmark-gradient: linear-gradient(90deg, #8fb0ff 0%, #f3f1ee 42%, #f3f1ee 58%, #ff8a92 100%);
+
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --radius-tile: 14px;
+  --radius-input: 12px;
+  --radius-box: 6px;
+
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.morpheus.phase-blue { background: var(--blue-glow), var(--blue-bg); color: var(--blue-text); --accent: var(--blue-accent); --line-c: var(--blue-line); }
+.morpheus.phase-red  { background: var(--red-glow), var(--red-bg);  color: var(--red-text);  --accent: var(--red-accent);  --line-c: var(--red-line); }
+
+.morpheus .pill-b, .morpheus .pill-r { border: none; border-radius: var(--radius-pill); color: #fff; font: 600 14px var(--font-body); padding: 11px 22px; cursor: pointer; }
+.morpheus .pill-b { background: var(--pill-blue); box-shadow: var(--pill-blue-shadow); }
+.morpheus .pill-r { background: var(--pill-red);  box-shadow: var(--pill-red-shadow); }
+.morpheus .pill-b:hover, .morpheus .pill-r:hover { filter: brightness(1.12); }
+.morpheus .eyebrow { font: 400 11px var(--font-mono); letter-spacing: .3em; text-transform: uppercase; color: var(--accent, var(--muted)); }
+
+/* ---------- Landing ---------- */
+.m-landing {
+  min-height: 100vh; box-sizing: border-box; padding: 48px 24px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 70% at 18% 50%, rgba(40, 90, 255, .22), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 82% 50%, rgba(255, 32, 48, .20), transparent 70%),
+    var(--bg);
+}
+.m-landing__rings { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; pointer-events: none; }
+.m-landing__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.m-landing__eyebrow { font: 400 11px var(--font-mono); letter-spacing: .4em; text-transform: uppercase; color: var(--muted); }
+.m-wordmark {
+  margin: 0; font: 600 clamp(56px, 10vw, 148px)/.95 var(--font-display); letter-spacing: .04em;
+  background: var(--wordmark-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.m-tagline { margin: 0; font: 300 clamp(16px, 1.8vw, 24px) var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); }
+
+/* The one split pill: blue "Enter the" | red "Real World" */
+.m-split-pill {
+  margin-top: 36px; display: inline-flex; border-radius: var(--radius-pill); overflow: hidden; color: var(--text);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), -10px 0 32px rgba(52, 110, 255, .3), 10px 0 32px rgba(255, 40, 56, .3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.m-split-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), -18px 0 48px rgba(52, 110, 255, .45), 18px 0 48px rgba(255, 40, 56, .45);
+}
+.m-split-pill span { width: 190px; padding: 18px 0; text-align: center; font: 400 14px var(--font-display); letter-spacing: .08em; }
+.m-split-pill__blue { background: linear-gradient(180deg, #4f86ff, #1d47c9); }
+.m-split-pill__red { background: linear-gradient(180deg, #ff4d5a, #c3121f); }
+@media (max-width: 480px) { .m-split-pill span { width: 42vw; } }
+
+/* ---------- Sidebar wordmark (sidebar itself keeps the existing shell) ---------- */
+nav.side .m-brand {
+  font: 600 18px "Unbounded", system-ui, sans-serif; letter-spacing: .06em;
+  background: linear-gradient(90deg, #8fb0ff 0%, #f3f1ee 42%, #f3f1ee 58%, #ff8a92 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+nav.side .m-brand:hover { background: linear-gradient(90deg, #8fb0ff 0%, #f3f1ee 42%, #f3f1ee 58%, #ff8a92 100%); -webkit-background-clip: text; background-clip: text; filter: brightness(1.15); }

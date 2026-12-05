@@ -12,7 +12,7 @@ const links = [
 export function Nav() {
   return (
     <nav className="side">
-      <div className="brand">Alloyed Forces</div>
+      <Link href="/" className="brand m-brand">MORPHEUS</Link>
       {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
     </nav>
   );

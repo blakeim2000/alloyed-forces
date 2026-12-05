@@ -14,6 +14,15 @@ const HOP_BY_HOP = ["host", "connection", "content-length", "transfer-encoding",
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
   const base = (process.env.API_INTERNAL_URL ?? "http://localhost:8000").replace(/\/$/, "");
+  let host = "";
+  try { host = new URL(base).hostname; } catch {}
+  if (!host) {
+    return Response.json({
+      detail: `API_INTERNAL_URL is "${base}", which has no host. On Railway, a \${{service.VAR}} reference ` +
+        `resolves to empty when no service has that name: rename the API service to "api", or set ` +
+        `API_INTERNAL_URL to the literal private address, e.g. http://<api-service>.railway.internal:8000`,
+    }, { status: 500 });
+  }
   const url = `${base}/${path.map(encodeURIComponent).join("/")}${req.nextUrl.search}`;
 
   const headers = new Headers(req.headers);

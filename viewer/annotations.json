@@ -1,0 +1,1194 @@
+{
+  "version": 1,
+  "settings": {
+    "printColor": "#3fc1d6",
+    "layers": true
+  },
+  "pose": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0.9,
+    "elbow_flex": -1.05,
+    "wrist_flex": 0.35,
+    "wrist_roll": -1.57,
+    "gripper": 0.1
+  },
+  "notes": [
+    {
+      "id": "nip5j9u",
+      "title": "M6 horn: 4× silver Phillips, centre screw present",
+      "link": "moving_jaw_so101_v1_link",
+      "pos": [
+        0,
+        0,
+        0.0447
+      ],
+      "category": "note",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "4 silver Phillips pan-head screws (≈M2). The horn-centre screw IS fitted: its head is visible down the access hole in 135650.",
+      "status": "verified",
+      "part": "Moving jaw",
+      "photos": [
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132814.jpg",
+        "20261205_135545.jpg",
+        "20261205_135631.jpg",
+        "20261205_135650.jpg"
+      ]
+    },
+    {
+      "id": "ny2rowy",
+      "title": "M4 horn: 4× black Phillips",
+      "link": "wrist_link",
+      "pos": [
+        0,
+        0,
+        0.047
+      ],
+      "category": "note",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "All 4 horn screws visible (black Phillips, ≈M2) in teardrop counterbores (135407). The centre hole is too small and dark to confirm the centre screw.",
+      "status": "verified",
+      "part": "Wrist roll/pitch bracket",
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_135407.jpg"
+      ]
+    },
+    {
+      "id": "nye7s5z",
+      "title": "Camera mount: 2× black M3 + hex nuts",
+      "link": "gripper_link",
+      "pos": [
+        -0.012,
+        0.0257,
+        -0.02
+      ],
+      "category": "note",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "This is the official “Hex-Nut Recess” wrist-camera mount (Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module). Its guide specifies 2× M3×8 screws plus M3 hex nuts in the gripper-body recesses. Black screw heads are visible.",
+      "status": "verified",
+      "part": "Gripper body",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg"
+      ]
+    },
+    {
+      "id": "nhmak7d",
+      "title": "Camera PCB: 4× M2 black screws",
+      "link": "wrist_camera_link",
+      "pos": [
+        0,
+        0,
+        0.0281
+      ],
+      "category": "component",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "32×32 mm UVC module (gold-plated edges, small M7/M8-style lens with knurled focus ring) held by 4 black M2 screws through the corners, with glue blobs at the back. No lens cap or cover; PCB components are exposed.",
+      "status": "verified",
+      "part": "Wrist camera",
+      "photos": [
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg"
+      ]
+    },
+    {
+      "id": "nf2vmda",
+      "title": "No lens cover / exposed PCB",
+      "link": "wrist_camera_link",
+      "pos": [
+        0.012,
+        -0.012,
+        0.03
+      ],
+      "category": "issue",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "Bare lens next to the jaws: dust, fingerprints, and impact when the gripper hits things. Consider a printed bezel or hood and a clear window, or at least a lens cap while transporting. The focus ring is unlocked, so a dab of nail varnish will stop focus drifting.",
+      "status": "verified",
+      "photos": [
+        "20261205_132808.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg"
+      ]
+    },
+    {
+      "id": "nmooc05",
+      "title": "Camera cable unclipped through upper-arm slot",
+      "link": "upper_arm_link",
+      "pos": [
+        -0.06,
+        0.0138,
+        0.02
+      ],
+      "category": "wiring",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "The round USB cable passes loose through the slot in the top of the upper arm and hangs outside the shoulder. It is a pinch risk at the elbow and shoulder, and a snag and pull risk at the JST. Add 2–3 clips or zip-ties with deliberate slack loops at each joint.",
+      "status": "verified",
+      "photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ]
+    },
+    {
+      "id": "nbqjct9",
+      "title": "Integrated cable clip (in use)",
+      "link": "upper_arm_link",
+      "pos": [
+        -0.04044,
+        -0.00869,
+        0.04961
+      ],
+      "category": "wiring",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "Printed clip on the upper-arm side holding the M2→M3 bus cable.",
+      "status": "verified",
+      "photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg"
+      ]
+    },
+    {
+      "id": "nge821y",
+      "title": "Service loops: elbow & wrist",
+      "link": "lower_arm_link",
+      "pos": [
+        -0.06,
+        0.0138,
+        0.02
+      ],
+      "category": "wiring",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "Free loops sit at the elbow (M3) and wrist (M4/M5). Good for range of motion, but check through full joint ranges that nothing pinches between the upper arm and forearm.",
+      "status": "verified",
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg"
+      ]
+    },
+    {
+      "id": "no30qwd",
+      "title": "Wear / stress-whitening near M6 horn",
+      "link": "gripper_link",
+      "pos": [
+        0.008,
+        0,
+        0.0407
+      ],
+      "category": "issue",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "Whitish scuffs on the gripper body around the horn and jaw root. This may be cosmetic handling wear or the start of stress-whitening in the PLA. Recheck after use.",
+      "status": "inferred",
+      "photos": [
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132756.jpg"
+      ]
+    },
+    {
+      "id": "ni59fg7",
+      "title": "Layer lines: ~0.2 mm, official orientation",
+      "link": "upper_arm_link",
+      "pos": [
+        -0.09,
+        0.0138,
+        0.035
+      ],
+      "category": "note",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "Layer steps are just resolvable on the vertical walls (≈0.07 mm/px in the close-ups), giving roughly 0.2 mm (±0.05 mm). This matches the repo’s recommended 0.4 mm nozzle / 0.2 mm layer settings. The upper arm and forearm show top-skin lines on their broad faces, consistent with being printed flat as on the official plate. Turn on “Layer lines” in the viewer to see the inferred build direction per part. 135643 confirms it: the upper arm’s broad face shows 45° top-skin lines and the side wall shows fine stacked layers, so it was printed flat. There was still no ruler in frame, so the height stays an estimate of 0.2 ± 0.05 mm.",
+      "status": "inferred",
+      "photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132732.jpg",
+        "20261205_132834.jpg",
+        "20261205_135643.jpg"
+      ]
+    },
+    {
+      "id": "n25ct1p",
+      "title": "Jaw striping: verify print orientation",
+      "link": "moving_jaw_so101_v1_link",
+      "pos": [
+        0,
+        -0.05,
+        0
+      ],
+      "category": "verify",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "note": "The moving jaw’s side face shows coarse stripes running across the jaw. They are either top/bottom-skin lines (official flat orientation) or real layers if it was printed on end, which would make the jaw weak in bending. A raking-light close-up with a ruler in frame would settle it. 135631 (front view) shows fine layers running along the jaw length on the side faces, which supports the official flat orientation. Still worth one ruler close-up.",
+      "status": "inferred",
+      "photos": [
+        "20261205_132819.jpg",
+        "20261205_132834.jpg",
+        "20261205_135631.jpg"
+      ]
+    },
+    {
+      "id": "nujvmw6",
+      "title": "Camera board on FRONT of plate (CAD: behind)",
+      "link": "wrist_camera_link",
+      "pos": [
+        -0.016,
+        0.0,
+        0.003
+      ],
+      "category": "verify",
+      "status": "verified",
+      "author": "claude",
+      "created": "2026-12-05T13:48:04.521651",
+      "part": "Wrist camera",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132808.jpg",
+        "20261205_132819.jpg",
+        "20261205_135650.jpg",
+        "20261205_135703.jpg"
+      ],
+      "note": "In the CAD (so101_new_calib_camera.urdf) the 32x32 PCB sits behind the mount plate with the lens through the window. On your arm the PCB is screwed to the outer/front face (gold edges visible from the front, PCB back visible through the window from behind). That puts the lens about 5 mm further forward than the URDF camera frame, which matters for camera calibration and extrinsics."
+    },
+    {
+      "id": "nk01eqv",
+      "title": "M2 horn: 4× black Phillips (teardrop pockets)",
+      "link": "upper_arm_link",
+      "pos": [
+        0,
+        0,
+        0.0517
+      ],
+      "category": "note",
+      "status": "verified",
+      "photos": [
+        "20261205_135443.jpg",
+        "20261205_135339.jpg"
+      ],
+      "note": "Black Phillips pan-heads in teardrop-shaped counterbores. The teardrops are support-free horizontal holes and their points show the build direction. The centre access hole is too small and dark to see the centre screw: shine a torch in, or check by feel when you next disassemble.",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281"
+    },
+    {
+      "id": "nwmsyq5",
+      "title": "M3 horn: 4× black Phillips",
+      "link": "lower_arm_link",
+      "pos": [
+        0,
+        0,
+        0.04615
+      ],
+      "category": "note",
+      "status": "verified",
+      "photos": [
+        "20261205_135500.jpg",
+        "20261205_135358.jpg"
+      ],
+      "note": "Same pattern as M2: black Phillips in teardrop pockets. Centre screw not visible.",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281"
+    },
+    {
+      "id": "nvcbegw",
+      "title": "Possible hairline crack on M6 horn plate",
+      "link": "moving_jaw_so101_v1_link",
+      "pos": [
+        0.006,
+        0.004,
+        0.0447
+      ],
+      "category": "issue",
+      "status": "unverified",
+      "photos": [
+        "20261205_135650.jpg"
+      ],
+      "note": "A thin dark straight line runs from the centre access hole outward across the printed horn plate (135650). It could be a hair or fibre on the surface, or a crack starting from the hole under the clamping load of the 4 screws. Wipe it and look again under a loupe. If it is a crack, reprint the moving jaw and don’t over-tighten the horn screws.",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281"
+    },
+    {
+      "id": "nunfxpt",
+      "title": "Horn screw colours differ",
+      "link": "wrist_link",
+      "pos": [
+        0,
+        -0.02,
+        0.047
+      ],
+      "category": "note",
+      "status": "verified",
+      "photos": [
+        "20261205_135407.jpg",
+        "20261205_135443.jpg",
+        "20261205_135500.jpg",
+        "20261205_135650.jpg"
+      ],
+      "note": "M2/M3/M4 horns use black Phillips screws; M5/M6 use silver. That suggests two screw batches or servo bags. Worth checking the lengths are right, since a screw that is too long can bottom out in the horn.",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281"
+    },
+    {
+      "id": "nj0kjqb",
+      "title": "Board at table edge; front flange holes unused",
+      "link": "base_link",
+      "pos": [
+        0.05,
+        0.035,
+        0.004
+      ],
+      "category": "note",
+      "status": "verified",
+      "photos": [
+        "20261205_135712.jpg",
+        "20261205_135715.jpg",
+        "20261205_135328.jpg"
+      ],
+      "note": "The base sits at the table edge with only the two rear flanges clamped. The front flange holes (135712/135715) are unused.",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281"
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0tzopy",
+      "name": "Bus: driver board → M1",
+      "points": [
+        {
+          "link": "base_link",
+          "p": [
+            -0.044,
+            0.012,
+            0.062
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.052,
+            0.03,
+            0.02
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.06,
+            0.015,
+            -0.045
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.058,
+            -0.02,
+            -0.04
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.05,
+            -0.03,
+            0.01
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.02,
+            -0.035,
+            0.04
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            0.012,
+            -0.024,
+            0.03
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "inferred",
+      "note": "Leaves the board’s left servo port, hangs in a loose loop below the table edge (135241), then comes back up behind the board into M1. The exit and loop are visible; the entry into M1 is hidden.",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg",
+        "20261205_135712.jpg",
+        "20261205_135715.jpg"
+      ]
+    },
+    {
+      "id": "wak7jg2",
+      "name": "Bus: M1 → M2",
+      "points": [
+        {
+          "link": "base_link",
+          "p": [
+            0.00834,
+            0.03739,
+            0.0151
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            0.02505,
+            0.01153,
+            0.01461
+          ]
+        },
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.00892,
+            0.01087,
+            0.04172
+          ]
+        },
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.0356,
+            0.01754,
+            0.04159
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "inferred",
+      "photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ],
+      "note": "3-wire Feetech bus cable (black=GND, red=V+, white=data). Rises from the base and passes under the rotation-pitch bracket into M2. The top end is visible in the photos; the base end is hidden."
+    },
+    {
+      "id": "wfh1us1",
+      "name": "Bus: M2 → M3 (up the upper arm)",
+      "points": [
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.04518,
+            0.01967,
+            0.01973
+          ]
+        },
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.04341,
+            0.02598,
+            -0.02439
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.04044,
+            -0.00869,
+            0.04961
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.0729,
+            -0.00379,
+            0.04514
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            0.00222,
+            -0.00444,
+            0.04335
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.01089,
+            0.00557,
+            0.05113
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ],
+      "note": "Leaves M2 with a free service loop hanging below the shoulder (slack for shoulder_lift), sits in the integrated clip on the upper-arm side, then runs up the upper-arm edge to M3 at the elbow. Route traced from photo 132728 (±~5 mm)."
+    },
+    {
+      "id": "w1rkgf4",
+      "name": "Bus: M3 → M4 (along forearm)",
+      "points": [
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.01089,
+            0.00557,
+            0.05113
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.01833,
+            0.00626,
+            0.05137
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.0719,
+            0.00591,
+            0.0442
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.125,
+            0.02,
+            0.022
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg"
+      ],
+      "note": "Runs along the forearm (under-arm) edge through its clips to M4 at the wrist end. There is a loose loop at the elbow end."
+    },
+    {
+      "id": "w437zdr",
+      "name": "Bus: M4 → M5 (across wrist_flex)",
+      "points": [
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.125,
+            0.02,
+            0.022
+          ]
+        },
+        {
+          "link": "wrist_link",
+          "p": [
+            0.00148,
+            0.01112,
+            0.04286
+          ]
+        },
+        {
+          "link": "wrist_link",
+          "p": [
+            -0.012,
+            -0.0198,
+            0.04281
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "inferred",
+      "photos": [
+        "20261205_132732.jpg",
+        "20261205_132744.jpg"
+      ],
+      "note": "Short jumper across the wrist_flex joint. It sits in the clip on top of the wrist roll/pitch bracket (clear in 132744)."
+    },
+    {
+      "id": "wk8m5m1",
+      "name": "Bus: M5 → M6 (wrist-roll service loop)",
+      "points": [
+        {
+          "link": "wrist_link",
+          "p": [
+            -0.012,
+            -0.0198,
+            0.04281
+          ]
+        },
+        {
+          "link": "wrist_link",
+          "p": [
+            -0.03683,
+            -0.03858,
+            0.01837
+          ]
+        },
+        {
+          "link": "gripper_link",
+          "p": [
+            0.02326,
+            0.01966,
+            -0.005
+          ]
+        }
+      ],
+      "radius": 0.00125,
+      "color": "#ff8a3d",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "inferred",
+      "photos": [
+        "20261205_132732.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg"
+      ],
+      "note": "Open loop over the wrist into M6 on the gripper. This is the slack for wrist_roll; it can snag or wrap at large roll angles. Keep the loop and consider limiting wrist_roll in software."
+    },
+    {
+      "id": "wei47da",
+      "name": "Camera USB (4-core, ~3.5 mm)",
+      "points": [
+        {
+          "link": "gripper_link",
+          "p": [
+            -0.02075,
+            0.0188,
+            -0.02319
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.12962,
+            0.0176,
+            0.02202
+          ]
+        },
+        {
+          "link": "lower_arm_link",
+          "p": [
+            -0.0815,
+            0.012,
+            -0.0027
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.12134,
+            0.012,
+            0.03728
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.08293,
+            0.01193,
+            0.03031
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.06108,
+            0.012,
+            0.02363
+          ]
+        },
+        {
+          "link": "upper_arm_link",
+          "p": [
+            -0.02487,
+            -0.00408,
+            0.00188
+          ]
+        },
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.018,
+            -0.00201,
+            -0.05715
+          ]
+        },
+        {
+          "link": "shoulder_link",
+          "p": [
+            -0.00526,
+            -0.00866,
+            -0.00996
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            0.01925,
+            0.00926,
+            0.06203
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.00154,
+            0.02235,
+            0.02187
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.045,
+            -0.035,
+            0.0
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.05,
+            -0.03,
+            -0.3
+          ]
+        }
+      ],
+      "radius": 0.00175,
+      "color": "#2a2a2a",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132814.jpg",
+        "20261205_135241.jpg",
+        "20261205_135328.jpg",
+        "20261205_135339.jpg",
+        "20261205_135643.jpg"
+      ],
+      "note": "From the camera’s 4-pin JST (heat-shrink junction about 20 mm behind the board) along the top of the wrist and forearm, through the slot in the top of the upper arm, then hanging freely down the outside of the upper arm and shoulder to the table. It is not clipped anywhere; it relies on stiffness and slack. The off-arm end is not photographed. New photos: it drops straight off the table edge beside the rear clamp (135328/135339) and is a USB 2.0 cable (printing visible in 135712)."
+    },
+    {
+      "id": "w7zfhiw",
+      "name": "Power: DC barrel jack → PSU",
+      "points": [
+        {
+          "link": "base_link",
+          "p": [
+            -0.046,
+            0.01,
+            0.035
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.05,
+            0.012,
+            -0.02
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.06,
+            0.02,
+            -0.3
+          ]
+        }
+      ],
+      "radius": 0.0018,
+      "color": "#111111",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281",
+      "status": "verified",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg"
+      ],
+      "note": "Black DC lead from the board’s barrel jack straight down off the table edge (135241). The PSU is not photographed. Check its voltage matches the servos (7.4 V vs 12 V STS3215)."
+    },
+    {
+      "id": "wbqdlmz",
+      "name": "USB-C: board → host",
+      "points": [
+        {
+          "link": "base_link",
+          "p": [
+            -0.046,
+            -0.012,
+            0.035
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.05,
+            -0.012,
+            -0.02
+          ]
+        },
+        {
+          "link": "base_link",
+          "p": [
+            -0.055,
+            -0.01,
+            -0.3
+          ]
+        }
+      ],
+      "radius": 0.0018,
+      "color": "#eeeeee",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281",
+      "status": "verified",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg"
+      ],
+      "note": "White USB-C cable from the board, down off the table edge to the host (135241)."
+    }
+  ],
+  "components": [
+    {
+      "id": "cypsf7g",
+      "name": "Waveshare Bus Servo Adapter (A) V1.1",
+      "link": "base_link",
+      "pos": [
+        -0.038,
+        0,
+        0.047
+      ],
+      "size": [
+        0.01,
+        0.042,
+        0.032
+      ],
+      "shape": "box",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#2e7d32",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "note": "Confirmed: Waveshare Bus Servo Adapter (A) V1.1 on the rear Waveshare mounting plate (P11), held by 4 silver Phillips screws. Jumper is on B (USB↔servo), the correct setting for LeRobot over USB. Power comes in through the DC barrel jack; the green DC+/DC− screw terminal is unused. The bus cable is on the left 3-pin port; the second servo port and the UART header are unused. USB-C goes to the host (white cable). The PWR LED is lit in 135241. The input rating is printed on the silkscreen next to the jack; the photo cuts it off, so check the PSU against it.",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg",
+        "20261205_135712.jpg",
+        "20261205_135715.jpg"
+      ]
+    },
+    {
+      "id": "cyf7mxl",
+      "name": "JST 4-pin + heat-shrink USB junction",
+      "link": "gripper_link",
+      "pos": [
+        -0.02075,
+        0.0188,
+        -0.02319
+      ],
+      "size": [
+        0.007,
+        0.007,
+        0.022
+      ],
+      "shape": "cylinder",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#455a64",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132814.jpg"
+      ],
+      "note": "Camera-side 4-pin JST plug and the heat-shrunk joint to the round USB cable. The plug carries the cable’s load directly; add strain relief (a zip-tie or clip to the mount)."
+    },
+    {
+      "id": "cku2tff",
+      "name": "Rear glue/putty blob 1",
+      "link": "wrist_camera_link",
+      "pos": [
+        -0.014,
+        -0.014,
+        -0.0025
+      ],
+      "size": [
+        0.006,
+        0.006,
+        0.004
+      ],
+      "shape": "cylinder",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#cfd8dc",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_135650.jpg"
+      ],
+      "note": "Grey putty-like blobs (epoxy putty or Blu-Tack style, not glossy hot glue) pressed over each M2 screw tip at the back of the mount, apparently instead of nuts. The screw tips are visible inside the blobs (135650). They can loosen under vibration: use M2 nuts, or thread-forming screws into the plate."
+    },
+    {
+      "id": "c2i1u7x",
+      "name": "Rear glue/putty blob 2",
+      "link": "wrist_camera_link",
+      "pos": [
+        0.014,
+        -0.014,
+        -0.0025
+      ],
+      "size": [
+        0.006,
+        0.006,
+        0.004
+      ],
+      "shape": "cylinder",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#cfd8dc",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_135650.jpg"
+      ],
+      "note": "Grey putty-like blobs (epoxy putty or Blu-Tack style, not glossy hot glue) pressed over each M2 screw tip at the back of the mount, apparently instead of nuts. The screw tips are visible inside the blobs (135650). They can loosen under vibration: use M2 nuts, or thread-forming screws into the plate."
+    },
+    {
+      "id": "ciy78o8",
+      "name": "Rear glue/putty blob 3",
+      "link": "wrist_camera_link",
+      "pos": [
+        -0.014,
+        0.014,
+        -0.0025
+      ],
+      "size": [
+        0.006,
+        0.006,
+        0.004
+      ],
+      "shape": "cylinder",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#cfd8dc",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_135650.jpg"
+      ],
+      "note": "Grey putty-like blobs (epoxy putty or Blu-Tack style, not glossy hot glue) pressed over each M2 screw tip at the back of the mount, apparently instead of nuts. The screw tips are visible inside the blobs (135650). They can loosen under vibration: use M2 nuts, or thread-forming screws into the plate."
+    },
+    {
+      "id": "coymkxc",
+      "name": "Rear glue/putty blob 4",
+      "link": "wrist_camera_link",
+      "pos": [
+        0.014,
+        0.014,
+        -0.0025
+      ],
+      "size": [
+        0.006,
+        0.006,
+        0.004
+      ],
+      "shape": "cylinder",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#cfd8dc",
+      "author": "claude",
+      "created": "2026-12-05T02:40:49.243Z",
+      "status": "verified",
+      "photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_135650.jpg"
+      ],
+      "note": "Grey putty-like blobs (epoxy putty or Blu-Tack style, not glossy hot glue) pressed over each M2 screw tip at the back of the mount, apparently instead of nuts. The screw tips are visible inside the blobs (135650). They can loosen under vibration: use M2 nuts, or thread-forming screws into the plate."
+    },
+    {
+      "id": "c3qpree",
+      "name": "Black clamp, rear left flange",
+      "link": "base_link",
+      "pos": [
+        -0.01,
+        0.047,
+        0.01
+      ],
+      "size": [
+        0.03,
+        0.018,
+        0.012
+      ],
+      "shape": "box",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#212121",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281",
+      "status": "verified",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135313.jpg",
+        "20261205_135328.jpg",
+        "20261205_135339.jpg",
+        "20261205_135712.jpg"
+      ],
+      "note": "One of two black clamps gripping the rear base flanges to the table edge (brand text on the frame partly legible). The base sits right at the table edge with the driver board overhanging it. The front flange holes are unused: a third clamp or screws there would stop the arm pivoting forward under fast moves."
+    },
+    {
+      "id": "cuekl5n",
+      "name": "Black clamp, rear right flange",
+      "link": "base_link",
+      "pos": [
+        -0.01,
+        -0.047,
+        0.01
+      ],
+      "size": [
+        0.03,
+        0.018,
+        0.012
+      ],
+      "shape": "box",
+      "rpy": [
+        0,
+        0,
+        0
+      ],
+      "color": "#212121",
+      "author": "claude",
+      "created": "2026-12-05T14:03:36.456281",
+      "status": "verified",
+      "photos": [
+        "20261205_135241.jpg",
+        "20261205_135313.jpg",
+        "20261205_135328.jpg",
+        "20261205_135339.jpg",
+        "20261205_135712.jpg"
+      ],
+      "note": "One of two black clamps gripping the rear base flanges to the table edge (brand text on the frame partly legible). The base sits right at the table edge with the driver board overhanging it. The front flange holes are unused: a third clamp or screws there would stop the arm pivoting forward under fast moves."
+    }
+  ],
+  "photoViews": {
+    "20261205_132728.jpg": {
+      "camera": {
+        "position": [
+          -0.06017,
+          0.32695,
+          -0.20242
+        ],
+        "target": [
+          0.19983,
+          0.10695,
+          -0.02242
+        ],
+        "fov": 60
+      },
+      "pose": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0.9,
+        "elbow_flex": -1.05,
+        "wrist_flex": 0.35,
+        "wrist_roll": -1.57,
+        "gripper": 0.1
+      }
+    }
+  },
+  "shotsDone": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  }
+}

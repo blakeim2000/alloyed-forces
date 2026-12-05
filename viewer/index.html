@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SO-101 annotated CAD viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "urdf-loader": "https://cdn.jsdelivr.net/npm/urdf-loader@0.12.6/src/URDFLoader.js"
+  }
+}
+</script>
+</head>
+<body>
+<aside id="left">
+  <h1>SO-101 follower</h1>
+  <div class="sub">CAD: TheRobotStudio/SO-ARM100 · <span id="save-status">loading…</span></div>
+  <div class="row" style="margin-top:6px"><a href="failures.html" style="color:#60a5fa;font-size:11.5px;text-decoration:none;font-weight:600">⚡ Open 3D Failure Mode Explorer ↗</a></div>
+
+  <section>
+    <h2>Mode</h2>
+    <div class="modes" id="modes">
+      <button data-mode="orbit" class="on" title="Orbit / select (1)">Select</button>
+      <button data-mode="pin" title="Click the model to drop a note (2)">Note</button>
+      <button data-mode="wire" title="Click points to trace a cable; Enter to finish, Esc to cancel (3)">Wire</button>
+      <button data-mode="component" title="Click to place an extra component (4)">Part</button>
+    </div>
+    <div id="mode-hint" class="hint"></div>
+    <div id="wire-tools" class="row hidden">
+      <button id="wire-undo">Undo point</button>
+      <button id="wire-finish" class="primary">Finish wire</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pose <button id="pose-zero" class="mini">zero</button> <button id="pose-save" class="mini" title="Save this pose as the default">save default</button></h2>
+    <div id="joints"></div>
+  </section>
+
+  <section>
+    <h2>Show</h2>
+    <label><input type="checkbox" id="show-printed" checked> Printed parts</label>
+    <label><input type="checkbox" id="show-servos" checked> Servos</label>
+    <label><input type="checkbox" id="show-camera" checked> Wrist camera + mount</label>
+    <label><input type="checkbox" id="show-wires" checked> Wires</label>
+    <label><input type="checkbox" id="show-components" checked> Extra components</label>
+    <label><input type="checkbox" id="show-notes" checked> Notes</label>
+    <label><input type="checkbox" id="show-labels" checked> Labels</label>
+    <label><input type="checkbox" id="xray"> X-ray printed parts</label>
+    <label title="Stripes show the FDM layer direction each part was printed in (official plate orientation)"><input type="checkbox" id="layers"> Layer lines (print orientation)</label>
+    <div class="row">
+      <select id="layer-h" style="flex:1" title="Layer height"><option value="0.12">0.12 mm</option><option value="0.16">0.16 mm</option><option value="0.2" selected>0.20 mm</option><option value="0.28">0.28 mm</option><option value="0.4">0.40 mm</option></select>
+      <select id="layer-x" style="flex:1" title="Visual exaggeration so layers are visible when zoomed out"><option value="1">×1 true</option><option value="5" selected>×5</option><option value="15">×15</option></select>
+    </div>
+    <label class="color">Print colour <input type="color" id="print-color" value="#ffd11f"></label>
+    <label class="color">Background <input type="color" id="bg-color" value="#1d2026"></label>
+  </section>
+
+  <section>
+    <h2>Photo match</h2>
+    <select id="photo-select"><option value="">— no photo —</option></select>
+    <div class="hint">Put photos in <code>viewer/photos/</code> or drop one on the 3D view.</div>
+    <label>Opacity <input type="range" id="photo-opacity" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>Camera FOV <input type="range" id="fov" min="15" max="90" step="0.5" value="45"> <span id="fov-val">45°</span></label>
+    <div class="row">
+      <button id="photo-save-view" title="Remember camera + pose for this photo">Save view</button>
+      <button id="photo-side">Side by side</button>
+    </div>
+  </section>
+</aside>
+
+<main id="stage">
+  <div id="canvas-wrap"></div>
+  <img id="overlay" alt="">
+  <div id="side-photo" class="hidden"><img alt=""></div>
+  <div id="hover-tip" class="hidden"></div>
+  <div id="phone-frame" class="hidden"></div>
+  <div id="shot-banner" class="hidden"></div>
+  <div id="drop-hint" class="hidden">Drop photo to overlay</div>
+</main>
+
+<aside id="right">
+  <div class="tabs">
+    <button data-tab="items" class="on">Annotations</button>
+    <button data-tab="checks">Checks</button>
+    <button data-tab="shots">Shots</button>
+    <button data-tab="json">JSON</button>
+  </div>
+  <div id="tab-items">
+    <div id="editor" class="hidden"></div>
+    <h2>Notes <span class="count" id="n-notes"></span></h2>
+    <ul id="list-notes" class="list"></ul>
+    <h2>Wires <span class="count" id="n-wires"></span></h2>
+    <ul id="list-wires" class="list"></ul>
+    <h2>Components <span class="count" id="n-components"></span></h2>
+    <ul id="list-components" class="list"></ul>
+  </div>
+  <div id="tab-checks" class="hidden">
+    <div id="checks-summary" class="hint">No inspection report loaded yet. Run the harness to generate <code>viewer/inspection_report.json</code>.</div>
+    <div class="row">
+      <select id="checks-sort" style="flex:1" title="Sort failure modes">
+        <option value="priority">Sort: Priority rank</option>
+        <option value="severity">Sort: Severity (critical first)</option>
+        <option value="ttf">Sort: Soonest to fail (TTF)</option>
+        <option value="risk">Sort: Risk score (S×L)</option>
+      </select>
+    </div>
+    <div class="row"><button id="checks-highlight" class="primary">Highlight affected parts</button><button id="checks-clear">Clear</button><button id="checks-reload" class="mini">Reload</button></div>
+    <div id="checks-list"></div>
+  </div>
+  <div id="tab-shots" class="hidden">
+    <div class="row" style="align-items:center"><button id="shots-gen" class="primary">Render previews</button><button id="shots-print" title="Open a printable / phone-friendly checklist">Checklist</button><span id="shots-progress" class="meta"></span></div>
+    <div class="hint">Click a shot to preview it in the 3D view. The dark border is the phone frame (portrait) and orange marks what to capture. Batches are grouped by robot pose, so you only move the arm once per batch.</div>
+    <div id="shot-list"></div>
+  </div>
+  <div id="tab-json" class="hidden">
+    <textarea id="json-text" spellcheck="false"></textarea>
+    <div class="row"><button id="json-apply" class="primary">Apply</button><button id="json-download">Download</button></div>
+  </div>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

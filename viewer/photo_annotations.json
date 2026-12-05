@@ -1,0 +1,2073 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-05T04:02:55.934130+00:00",
+  "run_id": "20261205-032405",
+  "entries": [
+    {
+      "priority_rank": 1,
+      "failure_mode_id": "E2-1",
+      "failure_mode_title": "USB cable fault (unclipped camera USB through P5 slot & unstrained JST)",
+      "part_id": "C2, P5, P6, P3",
+      "status": "confirmed",
+      "severity": "critical",
+      "time_to_failure_short": "Immediate",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135618.jpg",
+          "annotated_path": "annotated/01_E2-1_20261205_135618.jpg",
+          "caption": "Full-arm view confirms the camera USB cable runs completely unclipped from C2 through P5's slot and hangs loose past P3/P1.",
+          "callouts": [
+            {
+              "bbox": [
+                184,
+                536,
+                342,
+                624
+              ],
+              "color_role": "critical",
+              "detail": "The black camera USB cable exits camera module C2 with no strain relief on bracket C1 and runs completely unclipped over P8/P6 into the elbow.",
+              "label": "Unstrained C2 exit & loose P6 run",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                436,
+                438,
+                502,
+                512
+              ],
+              "color_role": "critical",
+              "detail": "The USB cable threads loosely through upper arm P5's rectangular top slot, rubbing against the printed rim right beside the elbow pinch zone.",
+              "label": "USB threaded through P5 slot",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                540,
+                308,
+                812,
+                426
+              ],
+              "color_role": "critical",
+              "detail": "Below P5, the cable hangs completely free past shoulder P3 and base P1 with zero retention clips, adding snag and pull load toward the table edge.",
+              "label": "Unclipped USB hanging past P3/P1",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132719.jpg",
+          "annotated_path": "annotated/01_E2-1_20261205_132719.jpg",
+          "caption": "Side close-up proves the USB cable rubs sharply on P5's slot rim and arches freely past P5/P3 while bypassing P5's cable clip.",
+          "callouts": [
+            {
+              "bbox": [
+                176,
+                420,
+                254,
+                622
+              ],
+              "color_role": "critical",
+              "detail": "Close-up of the ~3.5 mm round black USB cable emerging from upper arm P5's rectangular slot and bending tightly over the sharp printed edge.",
+              "label": "USB rubbing on P5 slot rim",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                268,
+                736,
+                986,
+                988
+              ],
+              "color_role": "critical",
+              "detail": "After exiting P5, the unrestrained USB cable arches wide through open air past M2, shoulder P3, and the base with zero clips or slack control.",
+              "label": "Unclipped USB arch past P5 & P3",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                388,
+                404,
+                472,
+                492
+              ],
+              "color_role": "info",
+              "detail": "Reference: P5's printed side clip retains only the 3-wire servo bus (E4), confirming the camera USB cable bypasses all arm cable-routing clips.",
+              "label": "P5 clip holds servo wire, not USB",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 2,
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Connector/regulator fault (bare UVC camera PCB & unstrained SMD JST header)",
+      "part_id": "C2",
+      "status": "confirmed",
+      "severity": "critical",
+      "time_to_failure_short": "Immediate",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135650.jpg",
+          "annotated_path": "annotated/02_E1-3_20261205_135650.jpg",
+          "caption": "Rear view proves C2's bare solder-side SMDs sit unshielded in C1's window while the unanchored USB lead bends the SMD JST header.",
+          "callouts": [
+            {
+              "bbox": [
+                518,
+                412,
+                598,
+                558
+              ],
+              "color_role": "critical",
+              "detail": "The white surface-mount 4-pin JST header on C2 absorbs direct cyclic tug and torque from the sharply bent USB wires, risking ripped PCB pads.",
+              "label": "Unstrained SMD 4-pin JST header",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                360,
+                408,
+                526,
+                682
+              ],
+              "color_role": "critical",
+              "detail": "C1's open rear cutout leaves the solder-side IC, SMD components, and flux/dust on C2 completely uninsulated and exposed to ESD or board shorts.",
+              "label": "Bare rear PCB window & SMDs",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                642,
+                125,
+                842,
+                355
+              ],
+              "color_role": "critical",
+              "detail": "The USB cable's black heat-shrink junction floats free with no strain-relief clip onto C1, routing every wrist and gripper motion into the JST header.",
+              "label": "Unanchored USB heat-shrink lead",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135703.jpg",
+          "annotated_path": "annotated/02_E1-3_20261205_135703.jpg",
+          "caption": "Front view confirms C2 sits proud on C1 with no bezel, leaving gold PCB edges and bare front SMD pads exposed to ESD and strikes.",
+          "callouts": [
+            {
+              "bbox": [
+                202,
+                282,
+                468,
+                642
+              ],
+              "color_role": "critical",
+              "detail": "C2 is mounted proud on C1's front face with no bezel or shroud, leaving its gold-plated edges and front-side PCB open to ESD and mechanical strikes.",
+              "label": "Bare front-mounted PCB (no bezel)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                226,
+                494,
+                278,
+                578
+              ],
+              "color_role": "critical",
+              "detail": "Bare surface-mount solder pads on C2's upper front face sit completely uninsulated above the lens, vulnerable to ESD discharge or conductive debris.",
+              "label": "Exposed SMD solder pads",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 3,
+      "failure_mode_id": "E4-2",
+      "failure_mode_title": "Bus cable pinch/crush (wrist-roll clip bypassed & protruding joint loops)",
+      "part_id": "E4, P9, P8, P6, P5",
+      "status": "confirmed",
+      "severity": "high",
+      "time_to_failure_short": "Immediate to short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132732.jpg",
+          "annotated_path": "annotated/03_E4-2_20261205_132732.jpg",
+          "caption": "Top-down view proves M5->M6 bypasses P9's clip over the wrist_roll seam while loose E4 loops protrude at wrist_flex and elbow.",
+          "callouts": [
+            {
+              "bbox": [
+                235,
+                228,
+                405,
+                448
+              ],
+              "color_role": "high",
+              "detail": "The 3-pin M5->M6 bus cable skips P9's molded clip slot and arches loosely across the rotating wrist_roll seam, rubbing against sharp printed corners on P9 and P8.",
+              "label": "Unclipped M5-M6 arch at P9/P8",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                474,
+                286,
+                626,
+                470
+              ],
+              "color_role": "high",
+              "detail": "A large slack loop of the 3-pin servo bus cable protrudes far outside the forearm P6/P7 clip directly beneath the wrist_flex (M4) hinge seam, inviting snags and pinch damage.",
+              "label": "Protruding wrist_flex bus loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                750,
+                820,
+                872,
+                995
+              ],
+              "color_role": "high",
+              "detail": "Exiting the lower-arm P6 clip, the 3-pin bus harness forms a tight exposed U-loop right across the elbow_flex (M3) P5/P6 pivot joint where full flexion can crush the insulation.",
+              "label": "Pinched elbow bus cable loop",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132723.jpg",
+          "annotated_path": "annotated/03_E4-2_20261205_132723.jpg",
+          "caption": "Side view reveals protruding E4 bus loops crossing the elbow_flex seam, dangling beneath shoulder_lift M2, and hanging at the wrist.",
+          "callouts": [
+            {
+              "bbox": [
+                176,
+                284,
+                294,
+                460
+              ],
+              "color_role": "high",
+              "detail": "The 3-pin M3->M4 bus harness arches tightly over the upper P6 yoke directly into the P5/P6 elbow_flex clearance gap, risking pinch and shear during elbow flexion.",
+              "label": "Pinched M3-M4 elbow seam loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                415,
+                494,
+                698,
+                842
+              ],
+              "color_role": "high",
+              "detail": "After leaving P5's molded cable clip, the M2->M3 bus cable hangs in a wide unrestrained loop beneath the shoulder_lift (M2) joint before entering the servo port.",
+              "label": "Dangling M2-M3 shoulder loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                262,
+                44,
+                462,
+                314
+              ],
+              "color_role": "high",
+              "detail": "Excess 3-pin bus slack drapes loosely across the outside and underside of the P8/P9 wrist_flex and wrist_roll seams with no strain relief against joint rotation.",
+              "label": "Exposed wrist_flex/roll loops",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 4,
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Driver board \u2014 connector/regulator fault (overhanging unstrained USB-C & DC jack)",
+      "part_id": "E1, P11",
+      "status": "confirmed",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/04_E1-3_20261205_135241.jpg",
+          "caption": "Rear edge view proves both DC barrel and SMD USB-C plugs hang vertically off the overhanging E1 board without strain relief.",
+          "callouts": [
+            {
+              "bbox": [
+                512,
+                452,
+                704,
+                534
+              ],
+              "color_role": "high",
+              "detail": "The black DC barrel power plug hangs straight down out of the overhanging E1 driver board jack past the tabletop edge, applying continuous downward bending stress to its board solder joints.",
+              "label": "Unstrained DC barrel plug",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                542,
+                574,
+                654,
+                650
+              ],
+              "color_role": "high",
+              "detail": "The white USB-C data plug hangs vertically unsupported from E1's SMD USB-C receptacle right in front of the table edge, exposing the fragile surface-mount connector to torque and disconnects.",
+              "label": "Unstrained SMD USB-C plug",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                698,
+                290,
+                938,
+                595
+              ],
+              "color_role": "info",
+              "detail": "Both the white USB-C cable and black DC power cord (with its hanging ferrite choke) drop freely past the rear C-clamps below the base instead of being clipped or zip-tied for strain relief.",
+              "label": "Unanchored drop off table edge",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135305.jpg",
+          "annotated_path": "annotated/04_E1-3_20261205_135305.jpg",
+          "caption": "Oblique rear view confirms E1 on P11 cantilevers completely past the table edge with unanchored cables dropping to a snag zone.",
+          "callouts": [
+            {
+              "bbox": [
+                576,
+                564,
+                656,
+                704
+              ],
+              "color_role": "high",
+              "detail": "The Waveshare Bus Servo Adapter (E1) mounted on rear plate P11 projects completely past the wooden tabletop boundary behind the base flange P1 into open air.",
+              "label": "E1 board cantilevered past edge",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                648,
+                566,
+                732,
+                632
+              ],
+              "color_role": "high",
+              "detail": "The black DC barrel plug exits downward from the cantilevered E1 jack with zero mechanical anchoring to P1 or the adjacent C-clamp body.",
+              "label": "Unstrained DC barrel plug",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                770,
+                195,
+                975,
+                525
+              ],
+              "color_role": "info",
+              "detail": "Unrestrained cables loop loosely down beneath the tabletop edge toward the floor and bag, creating an immediate foot- or chair-snag path straight into E1's board receptacles.",
+              "label": "Loose cable drop (snag hazard)",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 5,
+      "failure_mode_id": "M-8",
+      "failure_mode_title": "Bus connector fatigue (unstrained sharp exit bends at M6, M5, M2)",
+      "part_id": "M6, M5, M2, M3",
+      "status": "confirmed",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132723.jpg",
+          "annotated_path": "annotated/05_M-8_20261205_132723.jpg",
+          "caption": "M2's bus wires exit at tight unstrained bends into a swinging shoulder loop, flexing upstream crimps on every shoulder_lift cycle.",
+          "callouts": [
+            {
+              "bbox": [
+                546,
+                722,
+                646,
+                848
+              ],
+              "color_role": "high",
+              "detail": "Both 3-wire bus harnesses exit M2's recessed 3-pin JST ports at acute unstrained bends over P3's cyan lip, exposing upstream bus crimps to shoulder_lift flexure.",
+              "label": "M2 3-pin JST tight exit bend",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                416,
+                495,
+                700,
+                720
+              ],
+              "color_role": "info",
+              "detail": "The loose service loop hangs unsupported between P5's cable clip and M2, transmitting cyclic shoulder_lift motion directly into M2's unstrained connector crimps.",
+              "label": "Swinging shoulder service loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                175,
+                285,
+                294,
+                448
+              ],
+              "color_role": "info",
+              "detail": "The 3-wire bus harness exits P6's forearm clip in a tight unsupported arch across the M3 elbow_flex hinge before routing along P5.",
+              "label": "Tight elbow bus bend near M3",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132756.jpg",
+          "annotated_path": "annotated/05_M-8_20261205_132756.jpg",
+          "caption": "M6's white 3-pin JST plug takes an immediate ~90\u00b0 unstrained bend over P9's edge while P9's clip sits empty next to the M5 loop.",
+          "callouts": [
+            {
+              "bbox": [
+                408,
+                232,
+                510,
+                335
+              ],
+              "color_role": "high",
+              "detail": "M6's white 3-pin JST plug is seated, but its fine-gauge bus wires kink ~90\u00b0 downward immediately outside the housing over P9's hard cyan edge.",
+              "label": "M6 3-pin JST sharp 90\u00b0 bend",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                420,
+                164,
+                482,
+                230
+              ],
+              "color_role": "info",
+              "detail": "P9's molded cable-retention clip right beside M6's connector sits empty, leaving the bus exit with no strain relief within 15 mm of the plug.",
+              "label": "Bypassed P9 cable clip",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                248,
+                4,
+                562,
+                158
+              ],
+              "color_role": "info",
+              "detail": "The unanchored 3-wire harness loops loosely across M5's rotating wrist_roll horn, pulling directly on M6's sharp JST exit bend during wrist rotation.",
+              "label": "Unstrained wrist_roll bus loop",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 6,
+      "failure_mode_id": "P-6",
+      "failure_mode_title": "Impact fracture (cantilevered C1 camera bracket & unprotected front-mounted C2)",
+      "part_id": "C1, C2",
+      "status": "confirmed",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135703.jpg",
+          "annotated_path": "annotated/06_P-6_20261205_135703.jpg",
+          "caption": "Front view confirms bare C2 PCB mounted on C1's front face above an unbraced PLA+ neck; storage dust cap comes off during teleop.",
+          "callouts": [
+            {
+              "bbox": [
+                200,
+                280,
+                472,
+                646
+              ],
+              "color_role": "high",
+              "detail": "The 32x32 UVC camera PCB (C2) is screwed onto the front face of C1 (~5 mm further forward than CAD) with bare FR4 corners and no protective bezel.",
+              "label": "Bare C2 PCB mounted on front",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                302,
+                410,
+                433,
+                582
+              ],
+              "color_role": "info",
+              "detail": "A removable black storage dust cap covers the protruding lens here, but it must be taken off in operation, leaving the lens exposed right above the jaws.",
+              "label": "Storage cap (bare in teleop)",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                478,
+                358,
+                616,
+                572
+              ],
+              "color_role": "high",
+              "detail": "C1's narrow, unbraced ~3\u20134 mm PLA+ cantilever neck carries the full camera assembly off P9, creating a brittle fracture point on front or side impacts.",
+              "label": "Unbraced C1 cantilever neck",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132808.jpg",
+          "annotated_path": "annotated/06_P-6_20261205_132808.jpg",
+          "caption": "Oblique view confirms C1's unbraced stem off P9 and front-mounted C2 (+5 mm vs CAD) with protruding unlocked lens beside the jaws.",
+          "callouts": [
+            {
+              "bbox": [
+                372,
+                356,
+                554,
+                508
+              ],
+              "color_role": "high",
+              "detail": "C1 projects laterally off P9 as an unbraced ~3\u20134 mm PLA+ stem with no side ribs or gussets, concentrating bending loads at the root during collisions.",
+              "label": "Unbraced C1 cantilever stem",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                224,
+                422,
+                468,
+                736
+              ],
+              "color_role": "high",
+              "detail": "C2 sits on the front face of C1's backing plate (~5 mm forward of the CAD model) with exposed PCB edges positioned directly beside the gripper jaws.",
+              "label": "Bare C2 on front face (+5 mm)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                316,
+                550,
+                448,
+                712
+              ],
+              "color_role": "info",
+              "detail": "The protruding lens barrel and unlocked knurled focus ring extend ahead of the PCB, making the optics the first strike point in table or workpiece hits.",
+              "label": "Protruding lens & focus ring",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 7,
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation (suspected P10 M6 horn-plate crack & jaw-root scuffs)",
+      "part_id": "P10, P9",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135650.jpg",
+          "annotated_path": "annotated/07_P-1_20261205_135650.jpg",
+          "caption": "Close-up reveals a sharp dark radial line from the M6 centre hole across P10's horn web plus pale rim scuffs needing loupe check.",
+          "callouts": [
+            {
+              "bbox": [
+                832,
+                538,
+                876,
+                596
+              ],
+              "color_role": "high",
+              "detail": "Sharp thin dark radial line extends from the M6 centre access hole across the printed P10 horn web; wipe and inspect under a loupe to distinguish a crack from a stray fiber.",
+              "label": "Suspected radial line on P10 horn",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                878,
+                554,
+                944,
+                662
+              ],
+              "color_role": "high",
+              "detail": "Localized pale whitish scuffs and possible early stress-whitening along the lower-right chamfered rim of the P10 horn plate beside the lower silver self-tapping screw.",
+              "label": "Pale scuffs on P10 horn rim",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135703.jpg",
+          "annotated_path": "annotated/07_P-1_20261205_135703.jpg",
+          "caption": "Front gripper view shows localized pale whitish scuffs near the M6 servo pocket while the opposing P9 jaw root appears intact.",
+          "callouts": [
+            {
+              "bbox": [
+                652,
+                232,
+                738,
+                434
+              ],
+              "color_role": "high",
+              "detail": "Localized pale whitish scuffs and potential early stress-whitening on the cyan front jaw-root cheek directly flanking the black M6 servo pocket (P10/P9), requiring wipe-and-baseline checks.",
+              "label": "Whitish scuffs near M6 pocket",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                632,
+                530,
+                775,
+                668
+              ],
+              "color_role": "info",
+              "detail": "Opposing stationary P9 jaw-root pillar bordering the M6 servo opening shows clean cyan FDM layers with no whitening, cracking, or delamination visible from the front.",
+              "label": "Opposing P9 jaw root (clean)",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 8,
+      "failure_mode_id": "F3-1",
+      "failure_mode_title": "Table clamp loosens / asymmetric rear-only base clamping",
+      "part_id": "P1",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/08_F3-1_20261205_135241.jpg",
+          "caption": "Rear view confirms two Delixi C-clamps grip only P1's rear flanges at the table edge, flanking the overhanging board and cables.",
+          "callouts": [
+            {
+              "bbox": [
+                490,
+                342,
+                932,
+                430
+              ],
+              "color_role": "high",
+              "detail": "Secures only the rear-left flange of P1 at the table edge; can loosen or pivot under dynamic arm loads.",
+              "label": "Left rear Delixi C-clamp",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                500,
+                625,
+                938,
+                762
+              ],
+              "color_role": "high",
+              "detail": "Second Delixi C-clamp grips only P1's rear-right flange, leaving the base asymmetrically anchored at the rear.",
+              "label": "Right rear Delixi C-clamp",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                434,
+                442,
+                692,
+                688
+              ],
+              "color_role": "info",
+              "detail": "Waveshare board and hanging DC/USB/bus cables overhang the rear table edge between the clamps and risk tugging if P1 shifts.",
+              "label": "Overhanging board & rear cables",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135712.jpg",
+          "annotated_path": "annotated/08_F3-1_20261205_135712.jpg",
+          "caption": "Side view proves P1's front mounting hole is empty while only a rear C-clamp anchors the base and the board overhangs the edge.",
+          "callouts": [
+            {
+              "bbox": [
+                500,
+                666,
+                550,
+                730
+              ],
+              "color_role": "high",
+              "detail": "Front-left mounting hole on P1 is completely unbolted and unclamped, letting the front base edge lift on fast forward reaches.",
+              "label": "Empty front flange mounting hole",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                458,
+                206,
+                658,
+                614
+              ],
+              "color_role": "info",
+              "detail": "Black Delixi C-clamp anchors only the rear half of P1's left flange to the table edge, creating an asymmetric pivot line.",
+              "label": "Rear-only table C-clamp",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                252,
+                165,
+                456,
+                274
+              ],
+              "color_role": "info",
+              "detail": "Waveshare driver board and connectors project past the rear table edge, exposing cables to tugging if the base rocks or shifts.",
+              "label": "Overhanging driver board edge-on",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 9,
+      "failure_mode_id": "F2-1",
+      "failure_mode_title": "Structural screws strip / non-mechanical putty retention on camera mount C1",
+      "part_id": "C1, C2",
+      "status": "confirmed",
+      "severity": "medium",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135531.jpg",
+          "annotated_path": "annotated/09_F2-1_20261205_135531.jpg",
+          "caption": "Top wrist view confirms all four C2 camera screws are capped with grey putty on C1's rear face, directly exposed to E2 USB cable tug.",
+          "callouts": [
+            {
+              "bbox": [
+                446,
+                18,
+                662,
+                266
+              ],
+              "color_role": "medium",
+              "detail": "All four M2 screws securing camera PCB C2 to mount C1 are retained only by amorphous grey putty blobs instead of captive metal M2 hex nuts.",
+              "label": "4 grey putty blobs on C1 rear",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                502,
+                268,
+                548,
+                518
+              ],
+              "color_role": "info",
+              "detail": "The E2 USB lead and heat-shrink exit the C2 JST header unsupported, transmitting wrist vibration and cable-tug loads directly into the putty-retained screws.",
+              "label": "USB cable tug into putty mount",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135650.jpg",
+          "annotated_path": "annotated/09_F2-1_20261205_135650.jpg",
+          "caption": "Rear macro proves all four M2 camera screws poke into soft grey putty with zero hex nuts, contrasting with C1's steel base screws.",
+          "callouts": [
+            {
+              "bbox": [
+                278,
+                292,
+                646,
+                766
+              ],
+              "color_role": "medium",
+              "detail": "High-res macro of C1's rear bezel confirms all four printed M2 hex-nut recesses hold soft matte-grey putty instead of captive steel nuts.",
+              "label": "4 putty blobs replace M2 nuts",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                582,
+                552,
+                644,
+                634
+              ],
+              "color_role": "medium",
+              "detail": "Close-up of the lower-right fastener shows the dark M2 screw tip protruding through crumbly grey putty with zero mechanical thread engagement.",
+              "label": "M2 screw tip poking through putty",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                706,
+                336,
+                782,
+                464
+              ],
+              "color_role": "info",
+              "detail": "Reference check: the two black socket-head steel screws clamping C1's base flange to wrist mount P9 are properly seated metal fasteners.",
+              "label": "Intact steel C1-to-P9 screws",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 10,
+      "failure_mode_id": "E3-2",
+      "failure_mode_title": "Wrong-voltage supply fitted (PSU rating unphotographed)",
+      "part_id": "E3",
+      "status": "inconclusive",
+      "severity": "critical",
+      "time_to_failure_short": "Immediate on first power-on if mismatched",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/10_E3-2_20261205_135241.jpg",
+          "caption": "E1 PWR LED is lit, but the E3 power brick is off-frame\u2014probe barrel-jack voltage and verify the PSU label before full runs.",
+          "callouts": [
+            {
+              "bbox": [
+                515,
+                454,
+                704,
+                538
+              ],
+              "color_role": "critical",
+              "detail": "Black DC plug from the unphotographed E3 power brick enters Waveshare E1's barrel jack; probe voltage here with a multimeter and check the PSU label before extended runs.",
+              "label": "Unverified DC barrel input (E3)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                520,
+                642,
+                552,
+                684
+              ],
+              "color_role": "info",
+              "detail": "Waveshare E1's glowing red PWR LED confirms the shared rail has been energized without instant smoke, though exact supply voltage (5V/7.4V vs 12V) cannot be read visually.",
+              "label": "Lit PWR LED (rail energized)",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                438,
+                480,
+                482,
+                548
+              ],
+              "color_role": "info",
+              "detail": "Single populated 3-pin JST header passes E3's barrel-jack supply directly to all six daisy-chained STS3215 servos, so an overvoltage PSU destroys every joint at once.",
+              "label": "Shared 3-pin servo supply bus",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132814.jpg",
+          "annotated_path": "annotated/10_E3-2_20261205_132814.jpg",
+          "caption": "M6's red LED shows the shared servo bus survived power-on, but the hidden STS3215 voltage variant and PSU rating remain unverified.",
+          "callouts": [
+            {
+              "bbox": [
+                504,
+                140,
+                668,
+                342
+              ],
+              "color_role": "critical",
+              "detail": "Gripper servo M6's black casing hides its STS3215 voltage rating label inside the 3D-printed housing, leaving the installed 7.4V vs 12V servo variant unverified visually.",
+              "label": "M6 STS3215 (variant unverified)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                626,
+                192,
+                664,
+                240
+              ],
+              "color_role": "info",
+              "detail": "M6's red status LED is lit through the bottom housing gap, indicating the distal servo is powered without immediate burnout, but telemetry Current_voltage must still be verified.",
+              "label": "Lit M6 red LED (bus energized)",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                305,
+                50,
+                498,
+                190
+              ],
+              "color_role": "info",
+              "detail": "Exposed 3-wire daisy-chain harness delivers the same unregulated E3 barrel-jack supply rail from Waveshare E1 all the way out to the wrist and gripper servos.",
+              "label": "Shared 3-wire servo bus feed",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 11,
+      "failure_mode_id": "E4-1",
+      "failure_mode_title": "Bus cable cut/shorted/unseated (exposed below-table & wrist snag loops)",
+      "part_id": "E4, M1, M2, M5, M6",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/11_E4-1_20261205_135241.jpg",
+          "caption": "Board->M1 3-pin bus cable dips below the table edge between both C-clamps, risking total 6-servo bus loss if snagged or unseated.",
+          "callouts": [
+            {
+              "bbox": [
+                545,
+                404,
+                680,
+                696
+              ],
+              "color_role": "high",
+              "detail": "Unrestrained 3-pin board->M1 bus loop dips below the table edge between both black C-clamps; a snag here drops power and data to all 6 servos simultaneously.",
+              "label": "Exposed board->M1 bus snag loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                436,
+                480,
+                484,
+                550
+              ],
+              "color_role": "info",
+              "detail": "Single 3-pin bus header on the Waveshare driver board feeds the entire M1\u2013M6 daisy-chain, so tugging the loop below can directly unseat or strain these pins.",
+              "label": "Board->M1 3-pin bus header",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                214,
+                395,
+                316,
+                522
+              ],
+              "color_role": "high",
+              "detail": "Exposed 3-pin bus loop bows out beside the shoulder/upper-arm link (M2->M3), creating a secondary snag hazard for all downstream joints M3\u2013M6.",
+              "label": "Protruding shoulder bus loop",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132723.jpg",
+          "annotated_path": "annotated/11_E4-1_20261205_132723.jpg",
+          "caption": "Loose M2->M3, elbow, and wrist 3-pin bus loops hang exposed along the arm; intact today, but any snag drops all downstream servos.",
+          "callouts": [
+            {
+              "bbox": [
+                416,
+                496,
+                698,
+                835
+              ],
+              "color_role": "high",
+              "detail": "Loose 3-pin bus loop hangs free in mid-air between the M2 shoulder servo and upper-arm P5 clip; snagging or pinching it cuts power and data to M3\u2013M6.",
+              "label": "Hanging M2->M3 bus snag loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                172,
+                286,
+                288,
+                444
+              ],
+              "color_role": "high",
+              "detail": "Unsecured 3-pin bus cable arches high above the elbow joint (P5/P6), where arm articulation or external contact can snag or abrade the conductors.",
+              "label": "Exposed elbow bus service loop",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                260,
+                44,
+                464,
+                312
+              ],
+              "color_role": "high",
+              "detail": "Loose 3-pin bus loop wraps around the outer wrist edge and hangs beneath the wrist/gripper housing, leaving downstream M5\u2013M6 servos vulnerable to snags.",
+              "label": "Exposed M4->M5/M6 wrist bus loop",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 12,
+      "failure_mode_id": "F1-1",
+      "failure_mode_title": "Horn screws back out (M2/M3/M4 centre screws unverified & mixed screw batches)",
+      "part_id": "M2, M3, M4, P5, P6, P8",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135500.jpg",
+          "annotated_path": "annotated/12_F1-1_20261205_135500.jpg",
+          "caption": "M3 lobe confirms all 4 black perimeter screws are seated, but the dark centre bore leaves the shaft-retaining screw unverified.",
+          "callouts": [
+            {
+              "bbox": [
+                456,
+                567,
+                496,
+                617
+              ],
+              "color_role": "high",
+              "detail": "The recessed central shaft-screw bore on the M3 (elbow_flex) servo horn is in deep shadow, leaving centre spline-screw presence and tightness unverified without a torch check.",
+              "label": "Unverified dark M3 centre bore",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                405,
+                504,
+                544,
+                682
+              ],
+              "color_role": "info",
+              "detail": "All four black Phillips perimeter screws fastening forearm P6 to the M3 horn are confirmed seated, but no alignment witness marks exist to catch early cyclic back-out.",
+              "label": "4 black M3 horn screws seated",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135407.jpg",
+          "annotated_path": "annotated/12_F1-1_20261205_135407.jpg",
+          "caption": "M4 wrist_flex shows 4 black horn screws with no visible centre screw, while M6 shows silver hardware from a separate screw batch.",
+          "callouts": [
+            {
+              "bbox": [
+                430,
+                218,
+                522,
+                338
+              ],
+              "color_role": "high",
+              "detail": "All four black Phillips perimeter screws are seated on the P7/M4 (wrist_flex) horn lobe with no witness marks, while the M4 centre shaft screw cannot be visually verified from outside.",
+              "label": "M4 black screws; unverified centre",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                536,
+                684,
+                565,
+                736
+              ],
+              "color_role": "info",
+              "detail": "A protruding silver screw head under the P8/M6 gripper horn contrasts with the black M1\u2013M4 screws, confirming mixed screw batches whose lengths should be verified.",
+              "label": "Silver M6 screw (mixed batch)",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 13,
+      "failure_mode_id": "M-9",
+      "failure_mode_title": "Mechanical stall against a hard limit (bare PLA jaws & software limits unverified)",
+      "part_id": "M6, M2, P9, P10",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Short-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132756.jpg",
+          "annotated_path": "annotated/13_M-9_20261205_132756.jpg",
+          "caption": "Side view shows bare PLA jaws closed tip-to-tip with empty pad holes and tight clearance from P10's horn to M6's white bus plug.",
+          "callouts": [
+            {
+              "bbox": [
+                385,
+                765,
+                460,
+                912
+              ],
+              "color_role": "high",
+              "detail": "Upper moving jaw (P10) and lower fixed jaw (P9) meet in rigid bare-PLA tip contact with no compliant buffer, risking hard-stop stalls if software travel limits are unverified.",
+              "label": "Bare PLA jaw tips closed hard",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                445,
+                460,
+                580,
+                785
+              ],
+              "color_role": "high",
+              "detail": "All grip-pad mounting holes along P9's stepped inner jaw face are empty, confirming no compliant TPU pads or grip tape are installed to cushion closure against parts or the desk.",
+              "label": "Unpopulated grip-pad holes on P9",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                370,
+                265,
+                445,
+                355
+              ],
+              "color_role": "info",
+              "detail": "The lower corner of P10's 4-screw horn flange passes tightly next to M6's white 3-pin JST bus plug, creating a secondary pinch/interference risk near full jaw travel.",
+              "label": "Tight horn-to-JST plug clearance",
+              "shape": "circle"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132814.jpg",
+          "annotated_path": "annotated/13_M-9_20261205_132814.jpg",
+          "caption": "Front 3/4 view shows unpadded PLA jaws resting closed on the wooden table while M6 stays powered (red LED lit at lower hinge).",
+          "callouts": [
+            {
+              "bbox": [
+                668,
+                840,
+                750,
+                965
+              ],
+              "color_role": "high",
+              "detail": "Unpadded P10 and P9 PLA jaw tips are closed hard against each other and resting directly on the wooden table, a rigid hard-stop boundary if shoulder_lift or gripper teleop overtravels.",
+              "label": "Bare PLA tips resting on table",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                625,
+                185,
+                680,
+                260
+              ],
+              "color_role": "high",
+              "detail": "M6's red status LED is lit inside the lower hinge pocket while the jaws sit closed against the table, confirming the gripper servo is powered without verified current/travel limits.",
+              "label": "M6 red power LED lit while closed",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                535,
+                425,
+                705,
+                745
+              ],
+              "color_role": "info",
+              "detail": "Bare blue PLA faces and unpopulated mounting hole rows on moving jaw P10 confirm that compliant grip pads from the assembly spec are absent.",
+              "label": "Empty grip-pad hole rows on P10",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 14,
+      "failure_mode_id": "M-2",
+      "failure_mode_title": "Output horn/shaft coupling loosens",
+      "part_id": "M2, M3, M4, M5, M6",
+      "status": "suspected",
+      "severity": "high",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135443.jpg",
+          "annotated_path": "annotated/14_M-2_20261205_135443.jpg",
+          "caption": "M2 horn bolts sit flush in P5 with no visible tilt, but an unverified centre screw and missing witness marks leave slip risk.",
+          "callouts": [
+            {
+              "bbox": [
+                375,
+                393,
+                417,
+                437
+              ],
+              "color_role": "high",
+              "detail": "Dark central bore in P5's lower lobe prevents visually confirming the M2 spline retention screw without a physical driver check.",
+              "label": "Unverified M2 centre shaft screw",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                326,
+                326,
+                468,
+                504
+              ],
+              "color_role": "high",
+              "detail": "Four M2 horn screws sit flush in P5's teardrops, but lacking a witness paint line leaves progressive spline or bolt slip unmonitored.",
+              "label": "No witness mark on M2 horn bolts",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                458,
+                322,
+                514,
+                512
+              ],
+              "color_role": "info",
+              "detail": "P5's lower lobe sits concentric over M2's black servo body inside the U-bracket with no visible horn tilt or axial separation today.",
+              "label": "Flush M2 housing/horn clearance",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135500.jpg",
+          "annotated_path": "annotated/14_M-2_20261205_135500.jpg",
+          "caption": "M3 horn sits flush and concentric under P6, but an unverified centre screw and no paint witness line leave spline slip unmonitored.",
+          "callouts": [
+            {
+              "bbox": [
+                453,
+                571,
+                498,
+                616
+              ],
+              "color_role": "high",
+              "detail": "Recessed central bore in P6's forearm lobe hides the M3 spline retention screw, leaving centre-screw presence and torque unconfirmed.",
+              "label": "Unverified M3 centre shaft screw",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                402,
+                504,
+                552,
+                682
+              ],
+              "color_role": "high",
+              "detail": "All four M3 horn screws sit flush in P6, but absent witness paint across the horn-to-forearm joint hides slow rotational slip.",
+              "label": "No witness mark on M3 horn bolts",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                386,
+                424,
+                566,
+                514
+              ],
+              "color_role": "info",
+              "detail": "P6 sits squarely over M3's black servo casing beside P5's upper-arm top with no visible horn tilt or axial separation today.",
+              "label": "Flush M3 housing/P6 alignment",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 15,
+      "failure_mode_id": "M-4",
+      "failure_mode_title": "Winding overheat/burnout",
+      "part_id": "M2, M3, M6",
+      "status": "inconclusive",
+      "severity": "high",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135604.jpg",
+          "annotated_path": "annotated/15_M-4_20261205_135604.jpg",
+          "caption": "Static side view shows M2, M3, and M6 in PLA+ pockets with no scorch marks; winding temp requires live D-TEL/IR checks.",
+          "callouts": [
+            {
+              "bbox": [
+                502,
+                386,
+                580,
+                468
+              ],
+              "color_role": "high",
+              "detail": "M2 (shoulder_lift) sits enclosed inside the shoulder PLA+ pocket at the base of P5, sustaining full-arm gravity torque in the D pose with no visible external heat damage.",
+              "label": "M2 shoulder_lift in PLA+ pocket",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                265,
+                385,
+                342,
+                478
+              ],
+              "color_role": "high",
+              "detail": "M3 (elbow_flex) is housed inside P5's top PLA+ pocket driving P6's 4-bolt horn, limiting convective airflow and requiring IR/telemetry temperature verification.",
+              "label": "M3 elbow_flex thermal check zone",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                448,
+                868,
+                528,
+                945
+              ],
+              "color_role": "high",
+              "detail": "M6 (gripper) inside the P9 housing drives the P10 moving jaw and faces >2 A stall-current heating during sustained clamping holds.",
+              "label": "M6 gripper stall-load servo",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132728.jpg",
+          "annotated_path": "annotated/15_M-4_20261205_132728.jpg",
+          "caption": "Top-down view shows M2 and M6 casings intact with M3 enclosed; winding thermal load cannot be read from static photos.",
+          "callouts": [
+            {
+              "bbox": [
+                735,
+                758,
+                852,
+                958
+              ],
+              "color_role": "high",
+              "detail": "M2 (shoulder_lift) is exposed between P5's fork arms and seated in the P3/P4 pocket with clean black casing and no signs of melting or scorching.",
+              "label": "M2 shoulder_lift (no external scorch)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                430,
+                555,
+                532,
+                775
+              ],
+              "color_role": "high",
+              "detail": "M3 (elbow_flex) sits inside the diamond-grid PLA+ pocket at P5's elbow end, where internal winding temperature must be polled via D-TEL or IR spot-check.",
+              "label": "M3 elbow_flex in diamond pocket",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                165,
+                198,
+                244,
+                260
+              ],
+              "color_role": "high",
+              "detail": "M6 (gripper) casing is visible along the side of the P9 gripper housing next to the F1 camera mount, showing no external thermal distortion.",
+              "label": "M6 gripper servo casing",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 16,
+      "failure_mode_id": "E3-1",
+      "failure_mode_title": "Power supply sag (brownout under simultaneous multi-servo load)",
+      "part_id": "E3",
+      "status": "inconclusive",
+      "severity": "high",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/16_E3-1_20261205_135241.jpg",
+          "caption": "Confirms power enters E2 via the DC barrel jack and feeds the shared M1-M6 bus, but PSU capacity and load sag remain unverified.",
+          "callouts": [
+            {
+              "bbox": [
+                524,
+                456,
+                618,
+                520
+              ],
+              "color_role": "high",
+              "detail": "Single DC barrel plug feeds the Waveshare adapter (E2); the external PSU's current rating (>=5A recommended) is off-frame and unverified.",
+              "label": "DC barrel jack input (E3 -> E2)",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                420,
+                486,
+                460,
+                544
+              ],
+              "color_role": "info",
+              "detail": "All six STS3215 servos share power from this single daisy-chained bus header, exposing M1-M6 to simultaneous brownout if E3 sags.",
+              "label": "Shared bus rail to M1-M6",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                520,
+                653,
+                544,
+                681
+              ],
+              "color_role": "info",
+              "detail": "Glowing red PWR LED confirms idle supply voltage on E2, but rail droop during rapid multi-joint acceleration requires load testing.",
+              "label": "Static PWR LED; no load check",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 17,
+      "failure_mode_id": "P-2",
+      "failure_mode_title": "Heat-induced warp/creep of PLA+ motor brackets",
+      "part_id": "P3, P5, P7, P9",
+      "status": "suspected",
+      "severity": "medium",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132728.jpg",
+          "annotated_path": "annotated/17_P-2_20261205_132728.jpg",
+          "caption": "All visible PLA+ pockets (P3, P5, P7, P9) are crisp and unwarped today, though snug fits around M2-M6 pose latent creep risk.",
+          "callouts": [
+            {
+              "bbox": [
+                688,
+                685,
+                882,
+                938
+              ],
+              "color_role": "medium",
+              "detail": "The teal P3 shoulder pocket enclosing servo M2 shows crisp, straight walls today, but sustained static holding torque makes this tight PLA+ pocket the primary thermal creep risk in the 3D model.",
+              "label": "Crisp P3 pocket around M2",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                98,
+                198,
+                282,
+                545
+              ],
+              "color_role": "medium",
+              "detail": "The wrist and gripper PLA+ pockets (P7/P9 around M4-M6) appear undistorted today, yet snug servo fit near M6 creates medium-term alignment drift risk under warm duty cycles.",
+              "label": "Undistorted P7/P9 pockets",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                280,
+                545,
+                470,
+                855
+              ],
+              "color_role": "info",
+              "detail": "The diamond-vented P5 elbow pocket above M3 is flat and unwarped, serving as an intact baseline alongside P3 and P9 for periodic print-gauge checks.",
+              "label": "Intact P5 elbow pocket (M3)",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132719.jpg",
+          "annotated_path": "annotated/17_P-2_20261205_132719.jpg",
+          "caption": "Side view shows crisp, flat P3 and P5 PLA+ pocket walls around M2 and M3 with no sagging yet despite sustained static-hold exposure.",
+          "callouts": [
+            {
+              "bbox": [
+                432,
+                490,
+                792,
+                898
+              ],
+              "color_role": "medium",
+              "detail": "Side profile of shoulder bracket P3 seating servo M2 shows sharp corners and zero thermal sag today, matching the 3D model geometry before long-term creep develops.",
+              "label": "Straight P3 wall & M2 seat",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                110,
+                225,
+                365,
+                535
+              ],
+              "color_role": "info",
+              "detail": "Elbow bracket P5 cradling M3 retains crisp diamond-vent geometry and flat faces, providing an unwarped reference for IR temperature and fit checks.",
+              "label": "Unwarped P5 pocket above M3",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 19,
+      "failure_mode_id": "P-5",
+      "failure_mode_title": "Print-defect brittle fracture (jaw orientation & uncalibrated layer height check)",
+      "part_id": "P10, P5",
+      "status": "suspected",
+      "severity": "medium",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135643.jpg",
+          "annotated_path": "annotated/19_P-5_20261205_135643.jpg",
+          "caption": "Macro confirms P5 was printed flat with uniform ~0.2 mm layers, though lack of a ruler leaves height and infill unverified.",
+          "callouts": [
+            {
+              "bbox": [
+                280,
+                460,
+                620,
+                640
+              ],
+              "color_role": "medium",
+              "detail": "Uniform ~0.2 mm perimeter layers run along P5's side wall, but no ruler is present to verify exact layer height or internal infill.",
+              "label": "Uncalibrated ~0.2mm P5 wall",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                305,
+                310,
+                535,
+                525
+              ],
+              "color_role": "info",
+              "detail": "Diagonal 45-degree top-skin hatching on P5's broad outer face confirms flat bed orientation per the 3D assembly print spec.",
+              "label": "45-deg flat top-skin on P5",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132834.jpg",
+          "annotated_path": "annotated/19_P-5_20261205_132834.jpg",
+          "caption": "Overhead gripper view shows coarse crosswise striping on P10 with no ruler, leaving layer height and infill voids unverified.",
+          "callouts": [
+            {
+              "bbox": [
+                515,
+                75,
+                658,
+                355
+              ],
+              "color_role": "medium",
+              "detail": "Coarse crosswise striping along P10's moving jaw blade prevents confirming layer height and flat print orientation without a scale macro.",
+              "label": "Crosswise striping on P10",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                465,
+                330,
+                548,
+                435
+              ],
+              "color_role": "info",
+              "detail": "The 4-screw servo horn boss on P10 is the primary gripping-load zone vulnerable to brittle fracture if internal infill voids exist.",
+              "label": "P10 hub stress concentration",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 20,
+      "failure_mode_id": "P-3",
+      "failure_mode_title": "Screw-hole wear/stripping in PLA+ bosses",
+      "part_id": "P1, P4, P5, P6, P8, P9, P10",
+      "status": "inconclusive",
+      "severity": "medium",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135407.jpg",
+          "annotated_path": "annotated/20_P-3_20261205_135407.jpg",
+          "caption": "Flush P8/M4 screws and silver P9/M6 hardware show intact PLA+ bosses today, though PLA+ thread grip requires gentle manual checks.",
+          "callouts": [
+            {
+              "bbox": [
+                438,
+                246,
+                518,
+                330
+              ],
+              "color_role": "medium",
+              "detail": "All four black self-tapping horn screws sit flush in P8's PLA+ bosses over M4, requiring gentle hand-torque checks since thread grip cannot be seen.",
+              "label": "Flush black screws on P8 lobe",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                536,
+                692,
+                572,
+                740
+              ],
+              "color_role": "info",
+              "detail": "The silver fastener at P9's lower M6 horn pivot sits tight against the PLA+ bracket and should be length-checked against the black M1-M4 screw batch.",
+              "label": "Silver screw batch on P9/M6",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                420,
+                72,
+                556,
+                120
+              ],
+              "color_role": "info",
+              "detail": "The teardrop-shaped PLA+ fastener bores on P6's side wall show clean print perimeters with no visible cracking or boss splitting.",
+              "label": "Intact PLA+ bores on P6 shell",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 23,
+      "failure_mode_id": "E1-1",
+      "failure_mode_title": "Driver board \u2014 half-duplex circuit fails",
+      "part_id": "E1",
+      "status": "inconclusive",
+      "severity": "high",
+      "time_to_failure_short": "Unknown",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/23_E1-1_20261205_135241.jpg",
+          "caption": "E1 PCB shows no physical damage and PWR LED is lit, leaving half-duplex transceiver health inconclusive pending D-BUS scan.",
+          "callouts": [
+            {
+              "bbox": [
+                468,
+                516,
+                529,
+                622
+              ],
+              "color_role": "high",
+              "detail": "Exposed SMD transceiver and logic ICs on the Waveshare E1 board show no scorch marks, though half-duplex faults require D-BUS polling.",
+              "label": "Unshielded half-duplex IC zone",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                513,
+                649,
+                539,
+                678
+              ],
+              "color_role": "info",
+              "detail": "Lit red PWR LED confirms active supply voltage on E1, ruling out a dead power rail as the sole cause.",
+              "label": "Active PWR LED (board powered)",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                432,
+                496,
+                468,
+                549
+              ],
+              "color_role": "info",
+              "detail": "Single half-duplex TTL bus cable exits E1 to daisychain all six servos; transceiver failure garbles all IDs simultaneously.",
+              "label": "Shared 3-pin D-BUS servo port",
+              "shape": "circle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 24,
+      "failure_mode_id": "P-4",
+      "failure_mode_title": "Press-fit/snap-fit loosening (motor pockets & unphotographed base holder P2)",
+      "part_id": "P2, P3, P5, P7, P8, P9",
+      "status": "inconclusive",
+      "severity": "medium",
+      "time_to_failure_short": "Medium-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132723.jpg",
+          "annotated_path": "annotated/24_P-4_20261205_132723.jpg",
+          "caption": "Visible P3 (M2), P5 (M3), and P8/P9 pockets seat squarely without splay; manual rock test and P2 underside photo remain pending.",
+          "callouts": [
+            {
+              "bbox": [
+                472,
+                665,
+                725,
+                995
+              ],
+              "color_role": "medium",
+              "detail": "Shoulder servo M2 sits squarely inside the diamond-vented P3 motor pocket with flush pocket walls and no visible splaying, matching the nominal Shoulder assembly in the 3D model.",
+              "label": "M2 seated squarely in P3 pocket",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                52,
+                378,
+                332,
+                710
+              ],
+              "color_role": "medium",
+              "detail": "Elbow servo M3 is tightly enclosed within P5's printed upper-arm motor pocket without wall separation or cracking, though physical retention still requires an unpowered wiggle check.",
+              "label": "M3 flush inside P5 upper-arm pocket",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                285,
+                2,
+                485,
+                225
+              ],
+              "color_role": "info",
+              "detail": "The distal wrist/gripper motor housing sits flush against its cyan P8/P9 pocket walls with no visible gap, while base holder P2 underside retention remains out of frame.",
+              "label": "Wrist/gripper pocket seating (P8/P9)",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 25,
+      "failure_mode_id": "M-7",
+      "failure_mode_title": "Output shaft/bushing play",
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "status": "inconclusive",
+      "severity": "medium",
+      "time_to_failure_short": "Long-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_132719.jpg",
+          "annotated_path": "annotated/25_M-7_20261205_132719.jpg",
+          "caption": "M2, M3, and M1 bearing rings appear concentric today, but radial bushing play requires physical wiggle and telemetry checks.",
+          "callouts": [
+            {
+              "bbox": [
+                478,
+                604,
+                550,
+                650
+              ],
+              "color_role": "medium",
+              "detail": "Silver bearing ring between M2's housing and P5's left yoke arm sits flush and concentric, showing no gross skew at the shoulder-lift joint.",
+              "label": "M2 concentric silver bearing ring",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                264,
+                278,
+                352,
+                318
+              ],
+              "color_role": "medium",
+              "detail": "Exposed silver edge of M3's output flange aligns parallel to the P6 forearm horn face, though microscopic radial play cannot be seen here.",
+              "label": "M3 output flange parallel to P6",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                864,
+                772,
+                898,
+                886
+              ],
+              "color_role": "info",
+              "detail": "Partially visible silver pan ring between M1 and the P3 turret base shows no visible tilt, needing unpowered palpation to rule out wear.",
+              "label": "M1 pan output ring under P3",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 28,
+      "failure_mode_id": "F1-1",
+      "failure_mode_title": "Horn screws back out (M6 gripper horn \u2014 all 4 perimeter + centre screw confirmed)",
+      "part_id": "M6, P10",
+      "status": "not_detected",
+      "severity": "low",
+      "time_to_failure_short": "Long-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135650.jpg",
+          "annotated_path": "annotated/28_F1-1_20261205_135650.jpg",
+          "caption": "All 4 silver perimeter screws and the central M6 horn-shaft screw are seated in the P10 hub, clearing F1-1.",
+          "callouts": [
+            {
+              "bbox": [
+                768,
+                464,
+                928,
+                668
+              ],
+              "color_role": "cleared",
+              "detail": "All four silver Phillips pan-head perimeter screws sit flush in the P10 hub recesses, confirming full fastener retention on the M6 gripper servo horn.",
+              "label": "4 horn screws seated flush",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                826,
+                542,
+                870,
+                584
+              ],
+              "color_role": "cleared",
+              "detail": "The central M6 horn-shaft retaining screw head is visibly fitted inside the P10 hub access hole, securing the horn to the M6 output spline.",
+              "label": "Central M6 shaft screw fitted",
+              "shape": "circle"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135545.jpg",
+          "annotated_path": "annotated/28_F1-1_20261205_135545.jpg",
+          "caption": "Side view confirms all 4 silver Phillips horn screws are seated flush in the P10 moving-jaw horn plate, clearing F1-1.",
+          "callouts": [
+            {
+              "bbox": [
+                416,
+                330,
+                532,
+                470
+              ],
+              "color_role": "cleared",
+              "detail": "All four silver Phillips perimeter screws sit cleanly seated in the side horn plate of Moving jaw (P10) where it bolts to the M6 servo horn.",
+              "label": "4 M6 horn screws seated flush",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                424,
+                520,
+                532,
+                956
+              ],
+              "color_role": "info",
+              "detail": "Moving jaw (P10) extends cleanly from the M6 horn mount with no visible gap or canting at the fastened joint.",
+              "label": "P10 moving jaw driven by M6",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 29,
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation (primary links P1, P3\u2013P9 visually cleared)",
+      "part_id": "P1, P3, P4, P5, P6, P7, P8, P9",
+      "status": "not_detected",
+      "severity": "low",
+      "time_to_failure_short": "Long-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135643.jpg",
+          "annotated_path": "annotated/29_P-1_20261205_135643.jpg",
+          "caption": "Raking-light macro confirms uniform ~0.2 mm PLA+ layers on P5 with zero delamination or cracks around the slot and lattice.",
+          "callouts": [
+            {
+              "bbox": [
+                320,
+                270,
+                640,
+                610
+              ],
+              "color_role": "cleared",
+              "detail": "Raking light across the P5 upper-arm side wall shows uniform ~0.2 mm FDM extrusion lines and a tight perimeter seam with no layer separation or cracking.",
+              "label": "Intact ~0.2 mm layers on P5 wall",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                5,
+                325,
+                165,
+                620
+              ],
+              "color_role": "cleared",
+              "detail": "The diamond ventilation lattice on the upper section of P5 displays crisp cutout corners without stress-riser fractures or delamination.",
+              "label": "Crack-free P5 diamond lattice",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                805,
+                335,
+                995,
+                560
+              ],
+              "color_role": "info",
+              "detail": "The lower P5 fork horn and radial mounting holes adjacent to the M2 servo remain structurally intact with clean layer bonding.",
+              "label": "Clean P5 lower boss near M2",
+              "shape": "box"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_132728.jpg",
+          "annotated_path": "annotated/29_P-1_20261205_132728.jpg",
+          "caption": "Full-arm overview confirms intact PLA+ geometry and clean seams across P5, P6, and P9 with no structural cracks detected.",
+          "callouts": [
+            {
+              "bbox": [
+                288,
+                548,
+                802,
+                985
+              ],
+              "color_role": "cleared",
+              "detail": "The entire P5 upper-arm link from its top diamond lattice down to the M2 shoulder fork exhibits smooth walls and zero print fractures.",
+              "label": "Intact P5 upper-arm link",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                235,
+                365,
+                475,
+                605
+              ],
+              "color_role": "cleared",
+              "detail": "The P6 forearm bracket between the wrist and elbow joints shows intact chamfered ribs and screw bosses with no delamination.",
+              "label": "Crack-free P6 forearm link",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                110,
+                0,
+                238,
+                222
+              ],
+              "color_role": "cleared",
+              "detail": "The main body and extension arm of the P9 camera mount appear structurally sound with clean edges and no visible cracking.",
+              "label": "Intact P9 camera bracket body",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "priority_rank": 30,
+      "failure_mode_id": "E1-2",
+      "failure_mode_title": "Driver board \u2014 A/B jumper wrong position (visually cleared on B / USB~SERVO)",
+      "part_id": "E1",
+      "status": "not_detected",
+      "severity": "low",
+      "time_to_failure_short": "Long-term",
+      "annotated_photos": [
+        {
+          "photo": "20261205_135241.jpg",
+          "annotated_path": "annotated/30_E1-2_20261205_135241.jpg",
+          "caption": "Square-on rear view of E1 confirms the yellow A/B jumper is seated on B (USB~SERVO) with the PWR LED lit, clearing E1-2.",
+          "callouts": [
+            {
+              "bbox": [
+                484,
+                624,
+                515,
+                665
+              ],
+              "color_role": "cleared",
+              "detail": "Yellow 2-pin jumper cap on E1 (Waveshare Bus Servo Adapter V1.1) is seated on the lower B row (USB~SERVO) while upper A pins remain bare.",
+              "label": "Yellow jumper verified on B",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                444,
+                603,
+                486,
+                678
+              ],
+              "color_role": "info",
+              "detail": "PCB silkscreen labels row A as UART~SERVO and row B as USB~SERVO directly above the exposed A pins and seated B jumper.",
+              "label": "A/B legend & bare A pins",
+              "shape": "box"
+            },
+            {
+              "bbox": [
+                515,
+                645,
+                538,
+                670
+              ],
+              "color_role": "info",
+              "detail": "Red PWR LED below the jumper confirms the E1 driver board is powered with the USB-C host cable connected at the base.",
+              "label": "Red PWR LED lit",
+              "shape": "circle"
+            }
+          ]
+        },
+        {
+          "photo": "20261205_135305.jpg",
+          "annotated_path": "annotated/30_E1-2_20261205_135305.jpg",
+          "caption": "Rear three-quarter view locates E1 behind the base with the yellow jumper on the B-channel side, matching 135241.",
+          "callouts": [
+            {
+              "bbox": [
+                675,
+                631,
+                698,
+                655
+              ],
+              "color_role": "cleared",
+              "detail": "Yellow jumper cap is visible on the upper-right B-channel side of the E1 Waveshare adapter mounted behind the base.",
+              "label": "Yellow jumper on E1 (B side)",
+              "shape": "circle"
+            },
+            {
+              "bbox": [
+                674,
+                574,
+                745,
+                658
+              ],
+              "color_role": "info",
+              "detail": "Waveshare Bus Servo Adapter V1.1 (E1) sits vertically on the rear base plate between the two C-clamps, matching the 3D model rear mount.",
+              "label": "E1 driver board at rear base",
+              "shape": "box"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

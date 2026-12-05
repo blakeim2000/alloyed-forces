@@ -1,0 +1,5004 @@
+{
+  "schema": "so101-image-tags/v1",
+  "source_dir": "docs/robot real images",
+  "generated": "2026-12-05",
+  "notes": [
+    "All photos: Galaxy Z Fold5, 3000x4000 portrait, SO-101 follower arm. Batch 1 (15 photos) 2026-12-05 13:27-13:28, no shot list; batch 2 (22 photos) 13:52-13:57, shot against viewer/shotlist.json (field shot_id).",
+    "Part/servo IDs match docs/PARTS_CATALOG.md; C1/C2 are the wrist camera mount and module.",
+    "Still not photographed: base underside (E5 has only side/top substitutes), any shot with a ruler for scale, raking-light jaw face, where cables end off-table (host/PSU).",
+    "Batch 2 resolves: driver board = Waveshare Bus Servo Adapter (A) V1.1 with jumper on B (USB~SERVO); base clamped by 2 black clamps on the rear flanges; horn screws are black on M1-M4 and silver on M6; M6 horn-centre screw is fitted (135650).",
+    "Fastener sizes are estimates from head size (~4 mm Phillips heads => M2 servo-horn screws; camera-mount screws per guide M3x8).",
+    "confidence: high = clearly seen in this image; medium = partly seen or identified by position/CAD; low = edge-of-frame guess."
+  ],
+  "vocab": {
+    "parts": {
+      "P1": "Base",
+      "P2": "Base motor holder",
+      "P3": "Shoulder motor holder (Motor_holder_SO101_Base)",
+      "P4": "Rotation pitch",
+      "P5": "Upper arm",
+      "P6": "Under arm",
+      "P7": "Wrist motor holder",
+      "P8": "Wrist roll/pitch",
+      "P9": "Wrist_Roll_Follower gripper body",
+      "P10": "Moving jaw",
+      "P11": "Driver mounting plate",
+      "C1": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+      "C2": "32x32 UVC camera module"
+    },
+    "servos": {
+      "M1": "shoulder_pan",
+      "M2": "shoulder_lift",
+      "M3": "elbow_flex",
+      "M4": "wrist_flex",
+      "M5": "wrist_roll",
+      "M6": "gripper"
+    },
+    "visibility": [
+      "full",
+      "partial",
+      "edge"
+    ],
+    "confidence": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "wire_runs": [
+      "board->M1",
+      "M1->M2",
+      "M2->M3",
+      "M3->M4",
+      "M4->M5",
+      "M5->M6",
+      "camera_usb"
+    ],
+    "components": [
+      "wrist_camera_32x32_uvc",
+      "hex_nut_cam_mount",
+      "camera_usb_cable",
+      "camera_jst_connector",
+      "heat_shrink_junction",
+      "glue_blob",
+      "lens_focus_ring",
+      "bus_cable_3wire",
+      "cable_clip_integrated",
+      "service_loop",
+      "driver_board_waveshare_bus_servo_adapter_a",
+      "dc_barrel_jack",
+      "usb_c_cable",
+      "jumper_ab",
+      "uart_header",
+      "dc_screw_terminal",
+      "servo_port_spare",
+      "table_clamp"
+    ],
+    "fastener_types": [
+      "phillips_pan_head_silver",
+      "phillips_pan_head_black",
+      "phillips_pan_head_recessed",
+      "socket_or_pan_head_black",
+      "pcb_screw_black",
+      "horn_centre_screw"
+    ],
+    "materials": [
+      "PLA+ (teal/light-blue, matte)",
+      "black ABS servo case",
+      "aluminium/steel servo bearing ring (silver)",
+      "PVC cable jacket",
+      "FR4 PCB gold edge",
+      "hot glue/putty",
+      "zinc-plated steel screw (silver)",
+      "black-oxide steel screw",
+      "heat-shrink tubing (black)",
+      "plastic M12 lens barrel (black)",
+      "black soldermask PCB (driver board)",
+      "white USB-C cable jacket",
+      "black plastic clamp body"
+    ],
+    "shot_ids": "viewer/shotlist.json ids A1-A3, B1-B5, C1-C4, D1-D3, E1-E5; null for the first 15 photos (taken before the shot list)"
+  },
+  "images": [
+    {
+      "file": "20261205_132719.jpg",
+      "view": "Low side view across the table of the shoulder and upper arm, forearm receding to the left; people in background",
+      "pose_hint": "upper arm raised ~60-70 deg, elbow flexed, forearm roughly horizontal pointing left; arm resting on table",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "edge",
+          "confidence": "low"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn -> P6 (upper-left)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M2->M3 bus cable hangs as a free service loop below the upper-arm clip",
+        "camera USB cable passes loose through the slot in the top of the upper arm and hangs down the outside of the shoulder, not clipped",
+        "upper-arm side clip holds the M2->M3 bus cable",
+        "only 2 of the M3 horn screws visible from this side",
+        "no table clamp visible on the base",
+        "background contains people (not for publication without crop)"
+      ],
+      "tags": [
+        "shoulder",
+        "upper-arm",
+        "elbow",
+        "side-view",
+        "bus-cable",
+        "service-loop",
+        "camera-usb",
+        "unclipped-cable",
+        "cable-clip",
+        "horn-screws",
+        "teal-pla",
+        "sts3215",
+        "no-clamp",
+        "people-in-background"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132719(0).jpg",
+      "view": "Near-duplicate burst frame of 20261205_132719.jpg (EXIF 1 s later, tiny framing shift; mean pixel diff ~4/255)",
+      "pose_hint": "upper arm raised ~60-70 deg, elbow flexed, forearm roughly horizontal pointing left; arm resting on table",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "edge",
+          "confidence": "low"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn -> P6 (upper-left)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M2->M3 bus cable hangs as a free service loop below the upper-arm clip",
+        "camera USB cable passes loose through the slot in the top of the upper arm and hangs down the outside of the shoulder, not clipped",
+        "upper-arm side clip holds the M2->M3 bus cable",
+        "only 2 of the M3 horn screws visible from this side",
+        "no table clamp visible on the base",
+        "background contains people (not for publication without crop)"
+      ],
+      "tags": [
+        "shoulder",
+        "upper-arm",
+        "elbow",
+        "side-view",
+        "bus-cable",
+        "service-loop",
+        "camera-usb",
+        "unclipped-cable",
+        "cable-clip",
+        "horn-screws",
+        "teal-pla",
+        "sts3215",
+        "no-clamp",
+        "people-in-background",
+        "duplicate"
+      ],
+      "duplicate_of": "20261205_132719.jpg",
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132723.jpg",
+      "view": "Closer low side view of the elbow and upper arm with the forearm, wrist and gripper pointing down-left",
+      "pose_hint": "same pose as 132719, camera moved closer/left; gripper end visible hanging toward table at left",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn -> P6",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "bus cable runs along the top edge of the forearm in integrated clips",
+        "M2->M3 service loop hangs freely below the clip on the upper arm",
+        "camera USB enters the upper-arm slot loosely"
+      ],
+      "tags": [
+        "elbow",
+        "upper-arm",
+        "forearm",
+        "side-view",
+        "bus-cable",
+        "service-loop",
+        "camera-usb",
+        "cable-clip",
+        "horn-screws",
+        "teal-pla",
+        "people-in-background"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132728.jpg",
+      "view": "High three-quarter top-down view of the whole arm laid out from shoulder (bottom-right) to camera (top-left)",
+      "pose_hint": "matched pose in viewer: upper arm raised, forearm extended forward, wrist roll ~ -90 deg (camera on top, facing up/back)",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "camera_usb_cable",
+        "camera_jst_connector",
+        "heat_shrink_junction",
+        "glue_blob",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn (top-left, blurred)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn",
+          "confidence": "medium"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB corners, rear tips covered by glue blobs",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "heat-shrink tubing (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "best single overview of the camera USB route: JST at camera, along forearm top, through upper-arm slot, down the shoulder",
+        "camera USB cable not clipped anywhere along the arm",
+        "camera PCB rear faces up; four white/grey glue blobs cover the M2 screw tips",
+        "reference photo for the viewer pose match"
+      ],
+      "tags": [
+        "overview",
+        "top-view",
+        "full-arm",
+        "camera-usb",
+        "unclipped-cable",
+        "wrist-camera",
+        "glue-blob",
+        "camera-rear",
+        "bus-cable",
+        "service-loop",
+        "pose-reference",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132732.jpg",
+      "view": "Top-down view along the upper arm and forearm toward the wrist and gripper (camera mount cut off at left)",
+      "pose_hint": "same layout as 132728, shot from closer above the elbow",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "hex_nut_cam_mount",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 1,
+          "location": "elbow horn region (bottom-right)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "M2->M3",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M3->M4 bus cable forms a loose loop at the elbow outside the clip",
+        "M5->M6 loop arches over the wrist through the clip on top of the wrist bracket",
+        "camera USB lies loose across the forearm",
+        "diamond windows on P8 show the M5 case"
+      ],
+      "tags": [
+        "top-view",
+        "forearm",
+        "elbow",
+        "wrist",
+        "bus-cable",
+        "service-loop",
+        "camera-usb",
+        "unclipped-cable",
+        "cable-clip",
+        "horn-screws",
+        "camera-mount-screws",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132734.jpg",
+      "view": "Close top view of the wrist, gripper and the rear of the wrist camera on its mount",
+      "pose_hint": "wrist roll ~ -90 deg: camera mount sticks out sideways/up with PCB rear facing the viewer",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "glue_blob",
+        "camera_usb_cable",
+        "camera_jst_connector",
+        "heat_shrink_junction",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB corners; rear tips hidden under glue blobs",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw",
+        "heat-shrink tubing (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "edge",
+          "confidence": "low"
+        }
+      ],
+      "observations": [
+        "4 white/grey glue/putty blobs instead of nuts on the camera PCB screws",
+        "4-pin JST plug on the camera carries the cable load; no strain relief before the heat-shrink junction",
+        "M6 horn centre access hole is open: horn-centre screw not confirmable",
+        "camera mount fixed by 2 black screws into the gripper-body hex-nut recesses"
+      ],
+      "tags": [
+        "wrist",
+        "gripper",
+        "wrist-camera",
+        "camera-rear",
+        "glue-blob",
+        "jst-connector",
+        "no-strain-relief",
+        "camera-mount-screws",
+        "horn-screws",
+        "horn-centre-unknown",
+        "heat-shrink",
+        "teal-pla",
+        "close-up"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132738.jpg",
+      "view": "Closer top view of the camera rear, camera mount and gripper jaws",
+      "pose_hint": "same as 132734, camera nearer; jaws slightly open",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "glue_blob",
+        "camera_usb_cable",
+        "camera_jst_connector",
+        "heat_shrink_junction",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB corners; rear tips hidden under glue blobs",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw",
+        "heat-shrink tubing (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "edge",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "clearest view of the glue blobs and JST connector on the camera rear",
+        "camera wires (black/red/white/green) leave the JST into a heat-shrink junction onto round black cable",
+        "M6 horn: 4 silver Phillips pan-heads, centre hole open"
+      ],
+      "tags": [
+        "wrist-camera",
+        "camera-rear",
+        "glue-blob",
+        "jst-connector",
+        "no-strain-relief",
+        "camera-mount-screws",
+        "horn-screws",
+        "horn-centre-unknown",
+        "gripper",
+        "teal-pla",
+        "close-up"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132744.jpg",
+      "view": "Low side view of the wrist and gripper resting on the table; camera mount seen edge-on at top; keyboard behind",
+      "pose_hint": "gripper jaws closed pointing right and slightly down, camera mount pointing up",
+      "parts": [
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_recessed",
+          "est_size": "M2/M3",
+          "count_visible": 4,
+          "location": "counterbored holes in rounded wrist lobe (M4 wrist_flex horn side, left)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M5->M6 bus cable loops over the wrist through a clip on the wrist bracket",
+        "4 recessed screws in counterbores on the wrist lobe, head colour unclear in shadow",
+        "jaw surface rows of small holes (pad attachment) visible"
+      ],
+      "tags": [
+        "wrist",
+        "gripper",
+        "jaw",
+        "side-view",
+        "bus-cable",
+        "service-loop",
+        "cable-clip",
+        "horn-screws",
+        "counterbored-screws",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132752.jpg",
+      "view": "Hand-held side view of the gripper with the camera lens visible above, keyboard behind",
+      "pose_hint": "gripper lifted by hand, jaws slightly open pointing right; camera on top facing away",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "bus_cable_3wire",
+        "service_loop",
+        "lens_focus_ring"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)",
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "camera lens bare, no cover or hood; knurled focus ring unlocked",
+        "M6 horn 4 silver Phillips screws; horn sits flush on jaw",
+        "M5->M6 bus loop wraps around the wrist (wrist-roll cable wrap risk)"
+      ],
+      "tags": [
+        "gripper",
+        "jaw",
+        "hand-held",
+        "side-view",
+        "wrist-camera",
+        "no-lens-cover",
+        "horn-screws",
+        "service-loop",
+        "bus-cable",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132756.jpg",
+      "view": "Hand-held side view of the gripper (closer), camera PCB edge and lens behind, monitor in background",
+      "pose_hint": "as 132752, jaws more open",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "bus_cable_3wire",
+        "service_loop",
+        "lens_focus_ring"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)",
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "jaw holes rows clearly visible (for grip pads)",
+        "silver servo bearing rings and red LED/connector visible at M6",
+        "camera has no lens cover"
+      ],
+      "tags": [
+        "gripper",
+        "jaw",
+        "hand-held",
+        "side-view",
+        "wrist-camera",
+        "no-lens-cover",
+        "horn-screws",
+        "service-loop",
+        "bus-cable",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132808.jpg",
+      "view": "Gripper from the opposite (non-horn) side with the camera front and lens facing the viewer",
+      "pose_hint": "jaws closed pointing down-right to the table; camera above facing camera-man",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "full",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "lens_focus_ring",
+        "bus_cable_3wire"
+      ],
+      "fasteners": [
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB front corners",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "M6 case screw on P9 underside (bottom-left)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)",
+        "heat-shrink tubing (black)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "edge",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "bare lens with unlocked focus ring, no hood/cover",
+        "PCB front: 4 black M2 screws in corners, gold-plated board edge",
+        "small white scuffs/stress-whitening specks on the gripper body near M6",
+        "M6 non-horn (idler) side: bearing ring visible, no horn"
+      ],
+      "tags": [
+        "gripper",
+        "wrist-camera",
+        "camera-front",
+        "no-lens-cover",
+        "lens",
+        "pcb-screws",
+        "scuffs",
+        "stress-whitening",
+        "teal-pla",
+        "close-up"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132814.jpg",
+      "view": "Front three-quarter view of the gripper with camera mount and lens above the jaws",
+      "pose_hint": "jaws closed resting on table; camera tilted down over the jaws",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "camera_usb_cable",
+        "camera_jst_connector",
+        "heat_shrink_junction",
+        "glue_blob",
+        "lens_focus_ring",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 2,
+          "location": "camera PCB, glue-capped tips seen on mount top",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "zinc-plated steel screw (silver)",
+        "plastic M12 lens barrel (black)",
+        "heat-shrink tubing (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "camera looks forward/down over the jaws",
+        "M6 horn centre access hole open; centre screw not visible",
+        "camera USB heat-shrink junction and loose JST wires behind the mount",
+        "jaw outer face shows coarse cross stripes (skin pattern vs. real layers undecided)"
+      ],
+      "tags": [
+        "gripper",
+        "jaw",
+        "wrist-camera",
+        "camera-side",
+        "glue-blob",
+        "horn-screws",
+        "horn-centre-unknown",
+        "jaw-print-orientation",
+        "no-lens-cover",
+        "teal-pla",
+        "close-up"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132819.jpg",
+      "view": "Hand-held front view of the gripper with the camera PCB and lens square-on",
+      "pose_hint": "gripper held up by hand, jaws closed pointing right, camera facing the photographer; folded arm under the hand",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "lens_focus_ring",
+        "bus_cable_3wire",
+        "camera_usb_cable"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB front corners",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "edge",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "edge",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "best camera-front shot: 32x32 PCB, gold edge, 4 black corner screws, M12-style lens, no cover",
+        "PCB silkscreen footprints visible (unpopulated pads); no readable part number",
+        "jaw side shows coarse cross stripes; scuffs near M6 horn"
+      ],
+      "tags": [
+        "gripper",
+        "wrist-camera",
+        "camera-front",
+        "pcb-screws",
+        "lens",
+        "no-lens-cover",
+        "hand-held",
+        "horn-screws",
+        "jaw-print-orientation",
+        "teal-pla",
+        "people-in-background"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132829.jpg",
+      "view": "Hand-held wide view of the gripper and camera with the hackathon room behind",
+      "pose_hint": "gripper held flat on palm, jaws open wide (~90 deg); arm folded behind",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "camera_usb_cable",
+        "bus_cable_3wire",
+        "lens_focus_ring",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "jaws fully open shows gripper range",
+        "background has many people and screens (crop before sharing)"
+      ],
+      "tags": [
+        "gripper",
+        "jaw-open",
+        "hand-held",
+        "wrist-camera",
+        "horn-screws",
+        "wide-shot",
+        "people-in-background",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_132834.jpg",
+      "view": "Top-down hand-held view along the forearm to the gripper with jaws wide open and camera on top",
+      "pose_hint": "arm folded; forearm toward top-left, gripper jaws open ~90 deg, camera on top facing forward",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "glue_blob",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop",
+        "lens_focus_ring"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (4 around centre access hole)",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB, glue-capped rear tips on mount top",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "zinc-plated steel screw (silver)",
+        "plastic M12 lens barrel (black)",
+        "heat-shrink tubing (black)"
+      ],
+      "wiring": [
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "camera USB runs loose along the forearm top with heat-shrink junction near the mount",
+        "jaw side shows coarse cross stripes (print orientation question)",
+        "bus cables sit in integrated clips on the wrist bracket"
+      ],
+      "tags": [
+        "top-view",
+        "forearm",
+        "wrist",
+        "gripper",
+        "jaw-open",
+        "hand-held",
+        "camera-usb",
+        "unclipped-cable",
+        "glue-blob",
+        "horn-screws",
+        "jaw-print-orientation",
+        "bus-cable",
+        "teal-pla"
+      ],
+      "shot_id": null
+    },
+    {
+      "file": "20261205_135241.jpg",
+      "shot_id": "A1",
+      "view": "Back of the base square-on at table-edge height: driver board on its plate, both clamps, cables dropping off the table",
+      "pose_hint": "rest pose (folded): upper arm back/up, forearm folded forward; gripper seen behind at right",
+      "parts": [
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "edge",
+          "confidence": "low"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "dc_barrel_jack",
+        "usb_c_cable",
+        "jumper_ab",
+        "uart_header",
+        "dc_screw_terminal",
+        "servo_port_spare",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2/M2.5",
+          "count_visible": 4,
+          "location": "driver board corners -> P11 plate",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black soldermask PCB (driver board)",
+        "PVC cable jacket",
+        "white USB-C cable jacket",
+        "black plastic clamp body",
+        "zinc-plated steel screw (silver)",
+        "black ABS servo case"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "driver board: Waveshare Bus Servo Adapter (A) V1.1 (silkscreen legible)",
+        "A/B jumper set to B = USB~SERVO (both yellow jumpers on the B row); PWR LED lit",
+        "DC barrel jack in use; green DC+/DC- screw terminal unused; second servo port and 3-pin UART header (TX/RX/GND) unused",
+        "USB-C in use with a white cable; bus cable leaves the first servo port and loops down before going up to M1",
+        "two black clamps on the rear base flanges at the table edge (brand text partly legible, one reads like 'DELAO')",
+        "red laser line across the board is an external light artefact, not part of the robot",
+        "camera USB cable hangs straight down off the table edge"
+      ],
+      "tags": [
+        "base",
+        "rear-view",
+        "driver-board",
+        "waveshare",
+        "bus-servo-adapter",
+        "jumper-b-usb",
+        "usb-c",
+        "dc-barrel-jack",
+        "unused-terminal",
+        "table-clamp",
+        "clamped",
+        "bus-cable",
+        "camera-usb",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135305.jpg",
+      "shot_id": "A2",
+      "view": "Rear three-quarter view from above-left of the folded arm on the table edge, showing cables leaving the arm",
+      "pose_hint": "rest pose (folded), viewed from behind the robot's left",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn (side visible)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black soldermask PCB (driver board)",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black ABS servo case"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "camera USB runs from the camera over the folded arm, through the upper-arm slot, down past the board and off the table edge",
+        "no strain relief or tie-down where cables leave the table",
+        "clamp on the robot's left rear flange visible with brand text"
+      ],
+      "tags": [
+        "base",
+        "rear-3/4",
+        "folded",
+        "camera-usb",
+        "unclipped-cable",
+        "cable-exit",
+        "no-strain-relief",
+        "table-clamp",
+        "bus-cable",
+        "service-loop",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135313.jpg",
+      "shot_id": "A3",
+      "shot_note": "planned as front 3/4; actual view is the robot's left side",
+      "view": "Robot's left side of the folded arm on the table edge, base flange and clamp in view",
+      "pose_hint": "rest pose (folded); gripper points left/down, camera at far left; driver board at right (rear)",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "service_loop",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn (right end of upper arm)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M4 wrist_flex horn lobe",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "heat-shrink tubing (black)",
+        "black soldermask PCB (driver board)"
+      ],
+      "wiring": [
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "base clamped to the table edge by a black clamp over the rear flange (shot is a side view rather than the planned front 3/4)",
+        "front flange is unclamped; only the rear flanges carry clamps",
+        "full cable dressing of the folded arm visible from the left"
+      ],
+      "tags": [
+        "base",
+        "left-side",
+        "folded",
+        "table-clamp",
+        "clamped",
+        "bus-cable",
+        "cable-clip",
+        "camera-usb",
+        "teal-pla",
+        "full-arm"
+      ]
+    },
+    {
+      "file": "20261205_135328.jpg",
+      "shot_id": "B1",
+      "view": "Robot's LEFT side of the shoulder with the upper arm vertical; driver board at the rear (right of frame)",
+      "pose_hint": "upright pose (upper arm vertical, forearm toward the left/front out of frame)",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 2,
+          "location": "M3 elbow horn (top-left)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "base/motor-holder side screw",
+          "confidence": "low"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M1->M2 bus cable leaves M1 at the rotation bracket and loops up the left side into M2",
+        "M2->M3 cable runs up the upper-arm edge in printed clips",
+        "camera USB drops loose from the elbow straight down past the base",
+        "clamp text partly legible on the clamp (reads like '...LXI ELECTRIC')"
+      ],
+      "tags": [
+        "shoulder",
+        "left-side",
+        "upright",
+        "rotation-pitch",
+        "bus-cable",
+        "cable-clip",
+        "service-loop",
+        "camera-usb",
+        "unclipped-cable",
+        "table-clamp",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135339.jpg",
+      "shot_id": "B2",
+      "view": "Robot's RIGHT side of the shoulder with the upper arm vertical; driver board at the rear (left of frame)",
+      "pose_hint": "upright pose (upper arm vertical); forearm out of frame at top right",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M2 horn lobe at bottom of upper arm (teardrop counterbores)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "base side screw",
+          "confidence": "low"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "right side of the shoulder is clean: no bus cable runs on this side except the short M1->M2 lead at the top of the base",
+        "camera USB arcs from the elbow down behind the base",
+        "background has many people"
+      ],
+      "tags": [
+        "shoulder",
+        "right-side",
+        "upright",
+        "rotation-pitch",
+        "horn-screws",
+        "black-screws",
+        "bus-cable",
+        "camera-usb",
+        "table-clamp",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135358.jpg",
+      "shot_id": "B3",
+      "view": "Robot's RIGHT side of the elbow: upper arm vertical (left) and forearm horizontal (right) with the M3 horn lobe",
+      "pose_hint": "upright pose, elbow at ~90 deg",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "camera_usb_cable",
+        "bus_cable_3wire"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M3 elbow_flex horn -> P6 (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M2 shoulder_lift horn -> P5 (teardrop counterbores)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2",
+          "count_visible": 2,
+          "location": "upper-arm top end side holes",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "observations": [
+        "M3 horn: 4 black Phillips screws in teardrop counterbores plus open centre hole",
+        "no bus cable on the right side of the elbow; all bus routing is on the left",
+        "forearm top shows the camera USB through the slot"
+      ],
+      "tags": [
+        "elbow",
+        "right-side",
+        "upright",
+        "horn-screws",
+        "black-screws",
+        "teardrop-counterbore",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135407.jpg",
+      "shot_id": "B4",
+      "view": "Robot's RIGHT side of the wrist and gripper: M4 horn lobe, wrist bracket and gripper body side, camera on top",
+      "pose_hint": "upright pose, forearm horizontal pointing right; gripper held by hand; camera on top",
+      "parts": [
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc",
+        "glue_blob"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M4 wrist_flex horn -> P8 lobe (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "M6 case screw on P9 underside",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "heat-shrink tubing (black)",
+        "hot glue/putty",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M4 horn: 4 black Phillips screws in teardrop counterbores",
+        "M5->M6 cable loops over the wrist bracket through a printed clip",
+        "M6 idler side (no horn) with silver bearing rings"
+      ],
+      "tags": [
+        "wrist",
+        "gripper",
+        "right-side",
+        "upright",
+        "horn-screws",
+        "black-screws",
+        "service-loop",
+        "bus-cable",
+        "camera-usb",
+        "hand-held",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135418.jpg",
+      "shot_id": "B5",
+      "view": "Whole arm from above-behind: base and board in foreground, arm extended away with camera at the far end",
+      "pose_hint": "arm stretched out: shoulder lifted, elbow nearly straight, forearm supported by hand",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc",
+        "dc_barrel_jack",
+        "usb_c_cable"
+      ],
+      "fasteners": [],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)",
+        "FR4 PCB gold edge"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "end-to-end camera USB route: camera -> over forearm -> through the upper-arm slot -> down past the board",
+        "sharper of the two B5 frames (edge variance ~950 vs ~560)",
+        "rear base flanges both clamped"
+      ],
+      "tags": [
+        "full-arm",
+        "above-behind",
+        "camera-usb",
+        "unclipped-cable",
+        "driver-board",
+        "table-clamp",
+        "bus-cable",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135423.jpg",
+      "shot_id": "B5",
+      "duplicate_of": "20261205_135418.jpg",
+      "view": "Second B5 frame a few seconds later: arm from above-behind, slightly wider, includes the camera and wrist",
+      "pose_hint": "same pose as 135418, camera shifted slightly",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "low"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "camera_usb_cable",
+        "service_loop",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc",
+        "dc_barrel_jack",
+        "usb_c_cable"
+      ],
+      "fasteners": [],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)",
+        "FR4 PCB gold edge"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "medium"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "near-duplicate of 135418 and softer (lower sharpness); keep 135418 as the primary B5 frame"
+      ],
+      "tags": [
+        "full-arm",
+        "above-behind",
+        "camera-usb",
+        "driver-board",
+        "table-clamp",
+        "duplicate",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135443.jpg",
+      "shot_id": "C1",
+      "view": "Straight-on view down the M2 (shoulder_lift) axis: bottom lobe of the upper arm over the M2 horn",
+      "pose_hint": "upright pose; upper arm vertical",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "camera_usb_cable"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M2 shoulder_lift horn -> P5 (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2",
+          "count_visible": 2,
+          "location": "P3 shoulder motor holder side (teardrop holes)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "M1->M2",
+          "visible": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "observations": [
+        "M2 horn: 4 black Phillips in teardrop counterbores, all seated",
+        "horn-centre access hole is dark; centre screw NOT confirmable (no head visible)",
+        "upper-arm wall shows fine horizontal layer lines"
+      ],
+      "tags": [
+        "horn-centre",
+        "m2",
+        "shoulder",
+        "horn-screws",
+        "black-screws",
+        "teardrop-counterbore",
+        "horn-centre-unknown",
+        "layer-lines",
+        "close-up",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135500.jpg",
+      "shot_id": "C2",
+      "view": "Straight-on view down the M3 (elbow_flex) axis: forearm lobe over the M3 horn, upper-arm top beside it",
+      "pose_hint": "upright pose; elbow ~90 deg",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "camera_usb_cable"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M3 elbow_flex horn -> P6 (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2",
+          "count_visible": 2,
+          "location": "upper-arm top end side holes (teardrop)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "camera_usb",
+          "visible": "edge",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M3 horn: 4 black Phillips screws in teardrop counterbores",
+        "horn-centre access hole is dark; centre screw not confirmable",
+        "visible layer lines on the upper-arm side wall"
+      ],
+      "tags": [
+        "horn-centre",
+        "m3",
+        "elbow",
+        "horn-screws",
+        "black-screws",
+        "teardrop-counterbore",
+        "horn-centre-unknown",
+        "layer-lines",
+        "close-up",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135531.jpg",
+      "shot_id": "C3",
+      "shot_note": "peer suggested C3/E3; it shows the M4 horn lobe (C3) and the camera rear face-on (not the E3 side view)",
+      "view": "Top view of the wrist: camera rear on its mount, M6 horn, wrist bracket and the M4 horn lobe (right)",
+      "pose_hint": "arm held level; wrist roll puts the camera face-down toward the hand; camera rear faces viewer",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "glue_blob",
+        "camera_jst_connector",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB corners, tips under grey putty blobs",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M4 wrist_flex horn -> P8 lobe (teardrop counterbores)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "heat-shrink tubing (black)",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M4 horn screws are dark (black finish) in teardrop counterbores; centre hole not clearly visible at this angle",
+        "M6 horn screws silver",
+        "camera rear: 4 grey putty blobs, JST with black/red/white/green wires into heat-shrink",
+        "also serves as a camera-rear reference, but face-on, not the side view E3 asks for"
+      ],
+      "tags": [
+        "wrist",
+        "horn-centre",
+        "m4",
+        "camera-rear",
+        "glue-blob",
+        "putty",
+        "jst-connector",
+        "camera-mount-screws",
+        "horn-screws",
+        "black-screws",
+        "silver-screws",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135545.jpg",
+      "shot_id": "C4",
+      "shot_note": "horn-centre not resolved here; see 20261205_135650.jpg",
+      "view": "Side view of the gripper looking at the M6 horn plate on the moving jaw",
+      "pose_hint": "jaws open ~30 deg; gripper held close to the phone",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "service_loop",
+        "cable_clip_integrated"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (teardrop counterbores)",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "aluminium/steel servo bearing ring (silver)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "M6 horn: 4 silver Phillips in teardrop counterbores",
+        "horn-centre hole not visible from this angle; centre screw confirmed instead in 135650",
+        "rows of pad holes along both jaws"
+      ],
+      "tags": [
+        "gripper",
+        "horn-centre",
+        "m6",
+        "horn-screws",
+        "silver-screws",
+        "teardrop-counterbore",
+        "jaw",
+        "service-loop",
+        "close-up",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135556.jpg",
+      "shot_id": "D1",
+      "shot_note": "peer: D1; view direction looks front/right 3/4 rather than strictly front-left, verify in viewer",
+      "view": "Front three-quarter view of the whole arm reaching forward with the camera low in the foreground",
+      "pose_hint": "arm reaching forward and down: shoulder lifted forward, elbow bent ~90 deg, wrist pitched down, camera near the table",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "cable_clip_integrated",
+        "service_loop",
+        "camera_usb_cable",
+        "glue_blob",
+        "table_clamp",
+        "hex_nut_cam_mount",
+        "wrist_camera_32x32_uvc"
+      ],
+      "fasteners": [
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "hot glue/putty"
+      ],
+      "wiring": [
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M3->M4",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "good pose-match reference for the D batch",
+        "bus cable follows the upper-arm and forearm edges in clips; M3->M4 forms a loose loop at the elbow",
+        "camera USB hangs free from the upper-arm slot to the base"
+      ],
+      "tags": [
+        "full-arm",
+        "front-3/4",
+        "pose-reference",
+        "bus-cable",
+        "cable-clip",
+        "service-loop",
+        "camera-usb",
+        "unclipped-cable",
+        "table-clamp",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135604.jpg",
+      "shot_id": "D2",
+      "view": "Robot's right side of the whole arm at the D pose (base left, gripper right)",
+      "pose_hint": "arm reaching forward and down: shoulder lifted forward, elbow bent ~90 deg, wrist pitched down, camera near the table",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "edge",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M2 shoulder_lift horn -> P5 (teardrop counterbores)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M3 elbow_flex horn -> P6 (teardrop counterbores)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M4 wrist_flex horn -> P8 lobe (teardrop counterbores)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)"
+      ],
+      "wiring": [
+        {
+          "run": "M4->M5",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "right side carries almost no bus cable except at the wrist",
+        "horn lobes on M2, M3 and M4 visible on this side",
+        "background has many people"
+      ],
+      "tags": [
+        "full-arm",
+        "right-side",
+        "pose-reference",
+        "horn-screws",
+        "black-screws",
+        "table-clamp",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135618.jpg",
+      "shot_id": "D3",
+      "view": "From behind and above: board and base in the foreground, arm extending away toward the camera",
+      "pose_hint": "arm reaching forward and down: shoulder lifted forward, elbow bent ~90 deg, wrist pitched down, camera near the table",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P7",
+          "name": "Wrist motor holder",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M3",
+          "joint": "elbow_flex",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "edge",
+          "confidence": "medium"
+        },
+        {
+          "id": "M4",
+          "joint": "wrist_flex",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "dc_barrel_jack",
+        "usb_c_cable",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "service_loop",
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount"
+      ],
+      "fasteners": [],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)",
+        "white USB-C cable jacket"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "M2->M3",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "full",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "top of the camera USB run: through the upper-arm slot, loose down to the board, off the table edge",
+        "board->M1 lead loops out of the board and back up into the base",
+        "both rear flanges clamped"
+      ],
+      "tags": [
+        "full-arm",
+        "back-view",
+        "above",
+        "pose-reference",
+        "driver-board",
+        "camera-usb",
+        "unclipped-cable",
+        "table-clamp",
+        "bus-cable",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135631.jpg",
+      "shot_id": "E1",
+      "shot_note": "E1 intent not fully met: no ruler or raking light",
+      "view": "Gripper seen end-on with jaws wide open, moving-jaw broad face and M6 horn toward the camera",
+      "pose_hint": "gripper held vertically by hand, jaws open ~60 deg; camera PCB behind",
+      "parts": [
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P8",
+          "name": "Wrist roll/pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "edge",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "M5",
+          "joint": "wrist_roll",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "bus_cable_3wire",
+        "wrist_camera_32x32_uvc",
+        "cable_clip_integrated"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "M6 case screw on P9 side",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)",
+        "FR4 PCB gold edge"
+      ],
+      "wiring": [
+        {
+          "run": "M5->M6",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "no ruler in frame and no raking light; jaw-stripe question (layers vs skin) still open",
+        "jaw shows fine lines along its length; scuffs at the jaw root"
+      ],
+      "tags": [
+        "jaw",
+        "gripper",
+        "jaw-print-orientation",
+        "horn-screws",
+        "silver-screws",
+        "no-ruler",
+        "hand-held",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135643.jpg",
+      "shot_id": "E2",
+      "shot_note": "E2 intent partly met: no ruler for a true layer count",
+      "view": "Macro of the upper-arm side wall and slot, with the camera USB passing through",
+      "pose_hint": "close-up; arm upright",
+      "parts": [
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P6",
+          "name": "Under arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "components": [
+        "camera_usb_cable"
+      ],
+      "fasteners": [],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "PVC cable jacket",
+        "black ABS servo case"
+      ],
+      "wiring": [
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "fine diagonal top-skin lines on the broad face confirm the upper arm was printed flat",
+        "edge shows stacked perimeter lines; no ruler in frame, so layer height is not measured",
+        "camera USB rubs on the slot edge"
+      ],
+      "tags": [
+        "upper-arm",
+        "layer-lines",
+        "print-orientation",
+        "macro",
+        "no-ruler",
+        "camera-usb",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135650.jpg",
+      "shot_id": "E3",
+      "shot_note": "face/above view of the camera rear rather than strictly side-on",
+      "view": "Camera rear from behind/above: putty blobs, JST lead, heat-shrink, camera-mount screws and the M6 horn",
+      "pose_hint": "close-up of wrist; camera mount upright",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "glue_blob",
+        "camera_jst_connector",
+        "camera_usb_cable",
+        "heat_shrink_junction",
+        "bus_cable_3wire"
+      ],
+      "fasteners": [
+        {
+          "type": "socket_or_pan_head_black",
+          "est_size": "M3x8",
+          "count_visible": 2,
+          "location": "C1 camera mount -> P9 gripper body",
+          "confidence": "high"
+        },
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB corners; tips under grey putty blobs",
+          "confidence": "high"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M6 gripper horn -> P10 moving jaw (teardrop counterbores)",
+          "confidence": "high"
+        },
+        {
+          "type": "horn_centre_screw",
+          "est_size": "M3",
+          "count_visible": 1,
+          "location": "M6 horn centre (seen inside access hole)",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "FR4 PCB gold edge",
+        "hot glue/putty",
+        "heat-shrink tubing (black)",
+        "PVC cable jacket",
+        "zinc-plated steel screw (silver)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "4 grey putty/epoxy blobs cap the camera screw tips; whether nuts are underneath can't be seen",
+        "camera lead: 4 wires (red, black, white, green) from a white JST into black heat-shrink",
+        "M6 horn-centre screw IS fitted (metal head visible in the centre access hole)",
+        "possible hairline crack running across the M6 horn plate through the centre hole",
+        "scuffs/whitening on the horn lobe edge"
+      ],
+      "tags": [
+        "camera-rear",
+        "glue-blob",
+        "putty",
+        "jst-connector",
+        "heat-shrink",
+        "camera-mount-screws",
+        "horn-screws",
+        "silver-screws",
+        "horn-centre-confirmed",
+        "possible-crack",
+        "m6",
+        "close-up",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135703.jpg",
+      "shot_id": "E4",
+      "view": "Camera front square-on: lens and PCB silkscreen above the gripper body",
+      "pose_hint": "gripper held by hand, camera facing the photographer",
+      "parts": [
+        {
+          "id": "C1",
+          "name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "C2",
+          "name": "32x32 UVC camera module",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P9",
+          "name": "Wrist_Roll_Follower gripper body",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P10",
+          "name": "Moving jaw",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M6",
+          "joint": "gripper",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "wrist_camera_32x32_uvc",
+        "hex_nut_cam_mount",
+        "lens_focus_ring"
+      ],
+      "fasteners": [
+        {
+          "type": "pcb_screw_black",
+          "est_size": "M2",
+          "count_visible": 4,
+          "location": "camera PCB front corners",
+          "confidence": "high"
+        }
+      ],
+      "materials": [
+        "FR4 PCB gold edge",
+        "plastic M12 lens barrel (black)",
+        "PLA+ (teal/light-blue, matte)",
+        "black-oxide steel screw",
+        "black ABS servo case"
+      ],
+      "wiring": [],
+      "observations": [
+        "PCB on the FRONT face of the mount plate (lens is not through a window behind the plate as in CAD)",
+        "silkscreen shows 6 unpopulated LED footprints, a mic/pad area and a 2x3 header footprint; no part number legible",
+        "lens front looks matte/opaque in this shot: possibly a lens cap fitted, verify",
+        "gripper body shows scuffs/whitening on the top edge"
+      ],
+      "tags": [
+        "camera-front",
+        "lens",
+        "pcb-screws",
+        "silkscreen",
+        "no-part-number",
+        "possible-lens-cap",
+        "scuffs",
+        "close-up",
+        "teal-pla",
+        "people-in-background"
+      ]
+    },
+    {
+      "file": "20261205_135712.jpg",
+      "shot_id": "E5",
+      "shot_note": "E5 substitute (base side, not underside)",
+      "view": "Base from the robot's left side at table height: board edge-on, clamp over the rear flange, M1 horn lobe",
+      "pose_hint": "upright-ish pose; looking at the base side",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P2",
+          "name": "Base motor holder",
+          "visibility": "partial",
+          "confidence": "low"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "uart_header",
+        "jumper_ab",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 3,
+          "location": "M1 shoulder_pan horn lobe (teardrop counterbores, partly hidden)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_silver",
+          "est_size": "M2",
+          "count_visible": 1,
+          "location": "base side screw",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "partial",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "E5 substitute: base side, not the underside",
+        "camera USB jacket print legible: rated USB 2.0, 28AWG",
+        "board edge-on shows the 3-pin UART header and jumper block",
+        "clamp jaw sits on the rear flange; front flange free"
+      ],
+      "tags": [
+        "base",
+        "left-side",
+        "table-clamp",
+        "driver-board",
+        "horn-screws",
+        "black-screws",
+        "bus-cable",
+        "camera-usb",
+        "cable-marking",
+        "teal-pla"
+      ]
+    },
+    {
+      "file": "20261205_135715.jpg",
+      "shot_id": "E5",
+      "shot_note": "E5 substitute (base top, not underside)",
+      "view": "Base from directly above at the table edge: both clamps, board edge, M1 horn lobe and M2",
+      "pose_hint": "top-down; upright pose",
+      "parts": [
+        {
+          "id": "P1",
+          "name": "Base",
+          "visibility": "full",
+          "confidence": "high"
+        },
+        {
+          "id": "P11",
+          "name": "Driver mounting plate",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P2",
+          "name": "Base motor holder",
+          "visibility": "partial",
+          "confidence": "low"
+        },
+        {
+          "id": "P4",
+          "name": "Rotation pitch",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P3",
+          "name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "visibility": "partial",
+          "confidence": "high"
+        },
+        {
+          "id": "P5",
+          "name": "Upper arm",
+          "visibility": "edge",
+          "confidence": "medium"
+        }
+      ],
+      "servos": [
+        {
+          "id": "M1",
+          "joint": "shoulder_pan",
+          "visibility": "partial",
+          "confidence": "medium"
+        },
+        {
+          "id": "M2",
+          "joint": "shoulder_lift",
+          "visibility": "partial",
+          "confidence": "high"
+        }
+      ],
+      "components": [
+        "driver_board_waveshare_bus_servo_adapter_a",
+        "table_clamp",
+        "bus_cable_3wire",
+        "camera_usb_cable",
+        "uart_header",
+        "jumper_ab",
+        "service_loop"
+      ],
+      "fasteners": [
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2x6",
+          "count_visible": 4,
+          "location": "M1 shoulder_pan horn lobe (teardrop counterbores)",
+          "confidence": "medium"
+        },
+        {
+          "type": "phillips_pan_head_black",
+          "est_size": "M2",
+          "count_visible": 2,
+          "location": "base top screws",
+          "confidence": "medium"
+        }
+      ],
+      "materials": [
+        "PLA+ (teal/light-blue, matte)",
+        "black ABS servo case",
+        "PVC cable jacket",
+        "black plastic clamp body",
+        "black soldermask PCB (driver board)",
+        "black-oxide steel screw"
+      ],
+      "wiring": [
+        {
+          "run": "board->M1",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "M1->M2",
+          "visible": "full",
+          "confidence": "high"
+        },
+        {
+          "run": "camera_usb",
+          "visible": "partial",
+          "confidence": "high"
+        }
+      ],
+      "observations": [
+        "E5 substitute: base top, not the underside",
+        "both clamps grip the rear flanges; front flange holes unused",
+        "M1->M2 bus cable arcs over the base top into M2",
+        "photographer's feet in frame"
+      ],
+      "tags": [
+        "base",
+        "top-view",
+        "table-clamp",
+        "clamped",
+        "horn-screws",
+        "black-screws",
+        "bus-cable",
+        "driver-board",
+        "teal-pla"
+      ]
+    }
+  ]
+}

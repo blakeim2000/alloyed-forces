@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SO-101 3D Failure Mode Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "urdf-loader": "https://cdn.jsdelivr.net/npm/urdf-loader@0.12.6/src/URDFLoader.js"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #111318; --panel: #181b22; --card: #12151c; --border: #2a2f3b;
+    --text: #e8ebf0; --muted: #8f98a8;
+    --critical: #ef4444; --high: #f97316; --medium: #eab308; --low: #38bdf8;
+    --cleared: #10b981; --inconclusive: #64748b; --compound: #8b5cf6; --accent: #3b82f6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    display: grid; grid-template-columns: 268px 1fr 370px;
+    font: 12.5px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text); background: var(--bg);
+  }
+  aside { overflow-y: auto; padding: 12px; background: var(--panel); }
+  #left { border-right: 1px solid var(--border); }
+  #right { border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 0; }
+  .right-head { padding: 12px 12px 8px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  .right-body { flex: 1; overflow-y: auto; padding: 10px 12px; }
+
+  h1 { font-size: 15.5px; margin: 0; display: flex; align-items: center; gap: 6px; }
+  h2 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .nav-links { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .nav-links a { color: #60a5fa; text-decoration: none; font-size: 11px; }
+  .nav-links a:hover { text-decoration: underline; }
+  section { border-top: 1px solid var(--border); margin-top: 11px; padding-top: 2px; }
+  label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; font-size: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  select, input[type=text] {
+    width: 100%; background: var(--card); color: var(--text); border: 1px solid #394050;
+    border-radius: 6px; padding: 5px 7px; font: inherit; font-size: 12px;
+  }
+  button {
+    background: #252a35; color: var(--text); border: 1px solid #394050; border-radius: 6px;
+    padding: 5px 9px; font: inherit; font-size: 11.5px; cursor: pointer;
+  }
+  button:hover { background: #313746; }
+  button.on, button.primary { background: #2f6fde; border-color: #2f6fde; color: #fff; font-weight: 600; }
+  button.mini { padding: 2px 6px; font-size: 10.5px; }
+  .row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 6px; }
+  .hidden { display: none !important; }
+  code { background: #262b36; padding: 1px 4px; border-radius: 4px; font-size: 11px; }
+
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; font-size: 11px; color: #cbd5e1; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 5px 4px; text-align: center; }
+  .kpi b { display: block; font-size: 15px; line-height: 1.15; }
+  .kpi span { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+
+  /* stage */
+  #stage { position: relative; overflow: hidden; background: #14171f; }
+  #canvas-wrap, #canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #hover-tip {
+    position: absolute; pointer-events: none; background: #0c0e14ee; border: 1px solid #3a4152;
+    padding: 6px 9px; border-radius: 7px; font-size: 11.5px; max-width: 280px;
+    transform: translate(14px, 14px); z-index: 20; box-shadow: 0 4px 16px #0008;
+  }
+  #hover-tip b { color: #fff; display: block; }
+  #hover-tip .ht-sub { color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+
+  /* floating selected failure banner */
+  #focus-banner {
+    position: absolute; left: 12px; top: 12px; max-width: 440px; max-height: calc(100% - 24px);
+    overflow-y: auto; background: #12151cf0; backdrop-filter: blur(8px);
+    border: 1px solid #394050; border-left: 4px solid var(--critical);
+    border-radius: 10px; padding: 11px 13px; z-index: 15; box-shadow: 0 8px 28px #0009;
+  }
+  #focus-banner .fb-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #focus-banner .fb-title { font-size: 13.5px; font-weight: 600; margin: 5px 0 4px; }
+  #focus-banner .fb-body { font-size: 12px; color: #d1d7e2; margin: 4px 0; }
+  #focus-banner .fb-fix { font-size: 11.5px; color: #93c5fd; margin: 6px 0 0; }
+  #focus-banner .fb-targets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .chip { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #232834; border: 1px solid #394050; color: #dbe2ee; }
+  .chip.wire { border-color: #f97316; color: #fed7aa; }
+  .chip.comp { border-color: #a855f7; color: #e9d5ff; }
+  .chip.part { border-color: #38bdf8; color: #bae6fd; }
+
+  /* floating evidence photo drawer */
+  #photo-drawer {
+    position: absolute; right: 12px; bottom: 12px; width: 370px; max-width: 48%; max-height: calc(100% - 24px);
+    overflow-y: auto; background: #101218f4; backdrop-filter: blur(8px); border: 1px solid #394050; border-radius: 10px;
+    padding: 9px; z-index: 15; box-shadow: 0 8px 28px #000a;
+  }
+  #photo-drawer .pd-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+  #photo-drawer .pd-actions { display: flex; gap: 4px; align-items: center; flex: none; }
+  #photo-drawer img#pd-main { width: 100%; max-height: 300px; object-fit: contain; border-radius: 6px; background: #000; display: block; cursor: zoom-in; }
+  #photo-drawer .pd-caption { font-size: 11.5px; color: #dbe2ee; margin-top: 6px; line-height: 1.35; }
+  #photo-drawer .pd-callouts { margin: 6px 0 2px; padding: 0; list-style: none; }
+  #photo-drawer .pd-callouts li { font-size: 11px; color: #c4ccd9; padding: 3px 6px; margin: 3px 0; border-radius: 5px; background: #181c26; border-left: 3px solid #60a5fa; }
+  #photo-drawer .pd-callouts li b { color: #fff; }
+  #photo-drawer .pd-strip { display: flex; gap: 5px; overflow-x: auto; margin-top: 7px; padding-bottom: 2px; }
+  #photo-drawer .pd-thumb { position: relative; flex: none; cursor: pointer; }
+  #photo-drawer .pd-thumb img { width: 52px; height: 40px; object-fit: cover; border-radius: 4px; opacity: .65; border: 2px solid transparent; display: block; }
+  #photo-drawer .pd-thumb.sel img, #photo-drawer .pd-thumb:hover img { opacity: 1; border-color: #60a5fa; }
+  #photo-drawer .pd-thumb .star { position: absolute; top: 2px; right: 2px; font-size: 9px; background: #0d1016dd; color: #facc15; padding: 0 3px; border-radius: 3px; line-height: 1.3; }
+
+  /* full-size IRL photo lightbox */
+  #lightbox {
+    position: fixed; inset: 0; background: #07090ee8; backdrop-filter: blur(8px);
+    z-index: 100; display: grid; grid-template-columns: 1fr 340px; gap: 16px; padding: 20px; align-items: center;
+  }
+  #lightbox .lb-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 0; }
+  #lightbox img#lb-img { max-width: 100%; max-height: calc(100vh - 96px); object-fit: contain; border-radius: 8px; box-shadow: 0 12px 44px #000c; }
+  #lightbox .lb-bar { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  #lightbox .lb-side { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; max-height: calc(100vh - 40px); overflow-y: auto; }
+  #lightbox .lb-side h3 { margin: 0 0 6px; font-size: 14px; }
+  @media (max-width: 900px) { #lightbox { grid-template-columns: 1fr; } }
+
+  /* 3D labels */
+  .label3d {
+    font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+    background: #0d1016dd; color: #fff; border: 1.5px solid var(--c, #fff);
+    white-space: nowrap; pointer-events: auto; cursor: pointer; transform: translateY(-14px);
+    box-shadow: 0 2px 8px #0008;
+  }
+  .label3d b { color: var(--c, #fff); margin-right: 4px; }
+  .nolabels .label3d { display: none; }
+
+  /* badges & cards */
+  .badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 9px; text-transform: uppercase; letter-spacing: .03em; color: #fff; }
+  .b-confirmed { background: var(--critical); }
+  .b-suspected { background: #f59e0b; color: #111; }
+  .b-inconclusive { background: var(--inconclusive); }
+  .b-not_detected { background: var(--cleared); color: #052e16; }
+  .sev-critical { background: var(--critical); }
+  .sev-high { background: var(--high); color: #111; }
+  .sev-medium { background: var(--medium); color: #111; }
+  .sev-low { background: var(--low); color: #082f49; }
+  .b-mode { background: var(--accent); }
+  .b-compound { background: var(--compound); }
+  .ttf-pill { font-size: 10.5px; color: #fde68a; margin: 3px 0; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tabs button { flex: 1; }
+  .filter-bar { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .filter-bar button { padding: 3px 7px; font-size: 10.5px; }
+  #picked-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #1e293b; border: 1px solid #38bdf8; color: #bae6fd;
+    border-radius: 6px; padding: 5px 8px; margin-top: 7px; font-size: 11px;
+  }
+
+  .fm-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 3.5px solid var(--border);
+    border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; cursor: pointer; transition: background .12s, border-color .12s;
+  }
+  .fm-card:hover { background: #1b202b; }
+  .fm-card.sel { background: #1e2a3f; border-color: #60a5fa; outline: 1px solid #60a5fa; }
+  .fm-card.sev-border-critical { border-left-color: var(--critical); }
+  .fm-card.sev-border-high { border-left-color: var(--high); }
+  .fm-card.sev-border-medium { border-left-color: var(--medium); }
+  .fm-card.sev-border-low { border-left-color: var(--low); }
+  .fm-card .head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .fm-card .rank { font-weight: 700; color: #93c5fd; font-size: 11.5px; }
+  .fm-card .risk { margin-left: auto; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fm-card .title { font-weight: 600; font-size: 12px; margin-top: 4px; }
+  .fm-card .parts-line { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .fm-card .summary { font-size: 11.5px; color: #c7cedb; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .fm-card.sel .summary { -webkit-line-clamp: unset; }
+
+  .joint-row { margin-bottom: 4px; }
+  .joint-row .jn { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
+  .joint-row .jn span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<aside id="left">
+  <h1>SO-101 3D Failure Explorer</h1>
+  <div class="sub">URDF + traced cables &amp; parts + validated FMEA</div>
+  <div class="nav-links">
+    <a href="index.html">← CAD Annotation Viewer</a>
+    <a href="../reports/latest_report.html" target="_blank">Full HTML Report ↗</a>
+    <a href="../docs/failure_tree.html" target="_blank">Failure Tree ↗</a>
+  </div>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi"><b id="k-conf" style="color:var(--critical)">–</b><span>Confirmed</span></div>
+    <div class="kpi"><b id="k-susp" style="color:#f59e0b">–</b><span>Suspected</span></div>
+    <div class="kpi"><b id="k-imm" style="color:#fca5a5">–</b><span>Immediate</span></div>
+    <div class="kpi"><b id="k-clr" style="color:var(--cleared)">–</b><span>Cleared</span></div>
+  </div>
+
+  <section>
+    <h2>3D Colour Mode</h2>
+    <div class="grid2" id="viz-modes">
+      <button data-viz="severity" class="on" title="Colour every part, cable & component by its worst active severity">Severity Map</button>
+      <button data-viz="ttf" title="Colour every part, cable & component by soonest Time to Failure">Time-to-Fail Map</button>
+    </div>
+    <div class="row">
+      <button id="btn-clear-sel" style="flex:1">Show Whole Robot Map</button>
+      <button id="btn-reset-cam">Reset View</button>
+    </div>
+    <div class="legend" id="legend-box"></div>
+  </section>
+
+  <section>
+    <h2>3D Display</h2>
+    <label><input type="checkbox" id="opt-ghost" checked> Ghost unaffected parts on select</label>
+    <label><input type="checkbox" id="opt-pulse" checked> Pulse highlighted failure parts</label>
+    <label><input type="checkbox" id="opt-autofocus" checked> Auto-frame camera on select</label>
+    <label><input type="checkbox" id="opt-cables" checked> Show traced cables (9)</label>
+    <label><input type="checkbox" id="opt-comps" checked> Show board, clamps &amp; putty (8)</label>
+    <label><input type="checkbox" id="opt-labels" checked> Show 3D failure callout labels</label>
+  </section>
+
+  <section>
+    <h2>Robot Pose</h2>
+    <div class="grid3">
+      <button id="pose-asbuilt" class="on">As-built</button>
+      <button id="pose-upright">Upright</button>
+      <button id="pose-zero">Zero</button>
+    </div>
+    <div id="joints" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>Tip</h2>
+    <div class="sub">
+      Click any <b>failure mode</b> on the right to isolate its exact 3D parts, cables, and extra components.<br><br>
+      Click any <b>part, servo, cable, or board/clamp/blob</b> directly on the 3D robot to see every failure mode affecting it.
+    </div>
+  </section>
+</aside>
+
+<main id="stage">
+  <div id="canvas-wrap"></div>
+  <div id="hover-tip" class="hidden"></div>
+  <div id="focus-banner" class="hidden"></div>
+  <div id="photo-drawer" class="hidden">
+    <div class="pd-head">
+      <span id="pd-title">IRL Evidence</span>
+      <div class="pd-actions">
+        <button class="mini on" id="pd-toggle-ann" title="Toggle visual callout annotations">Annotated</button>
+        <button class="mini" id="pd-expand" title="Open full-size zoom view">⤢</button>
+        <button class="mini" id="pd-close" title="Hide photo drawer">✕</button>
+      </div>
+    </div>
+    <img id="pd-main" alt="Evidence photo">
+    <div id="pd-caption" class="pd-caption hidden"></div>
+    <ul id="pd-callouts" class="pd-callouts hidden"></ul>
+    <div class="pd-strip" id="pd-strip"></div>
+  </div>
+</main>
+
+<div id="lightbox" class="hidden">
+  <div class="lb-stage">
+    <img id="lb-img" alt="Full-size IRL photo">
+    <div class="lb-bar">
+      <button id="lb-prev">◀ Prev</button>
+      <button id="lb-toggle-ann" class="on">Annotated</button>
+      <button id="lb-next">Next ▶</button>
+      <button id="lb-open-raw">Open Full-Res Original ↗</button>
+      <button id="lb-close" class="primary">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-side" id="lb-side"></div>
+</div>
+
+<aside id="right">
+  <div class="right-head">
+    <div class="tabs">
+      <button data-tab="leaf" class="on">Failure Modes <span id="cnt-leaf"></span></button>
+      <button data-tab="compound">Compound <span id="cnt-comp"></span></button>
+    </div>
+    <div class="row" style="margin-top:0">
+      <select id="sort-select" style="flex:1">
+        <option value="priority">Sort: Priority Rank (#1 → #30)</option>
+        <option value="severity">Sort: Severity (Critical → Low)</option>
+        <option value="ttf">Sort: Soonest to Fail (Time to Failure)</option>
+        <option value="risk">Sort: Risk Score (S × L)</option>
+        <option value="status">Sort: Status (Confirmed → Cleared)</option>
+      </select>
+    </div>
+    <div class="row">
+      <input type="text" id="search-input" placeholder="Filter by mode, part, cable (e.g. USB, P10, E4)…">
+    </div>
+    <div class="filter-bar" id="status-filters">
+      <button data-f="active" class="on">Active (Conf/Susp)</button>
+      <button data-f="all">All</button>
+      <button data-f="soon">Immediate / Short</button>
+      <button data-f="cables">Cables &amp; Elec</button>
+      <button data-f="cleared">Cleared</button>
+    </div>
+    <div id="picked-pill" class="hidden">
+      <span id="picked-text">Filtered to 3D item</span>
+      <button class="mini" id="picked-clear">Clear</button>
+    </div>
+  </div>
+  <div class="right-body" id="fm-list">
+    <div class="sub">Loading 3D robot, traced cables, and inspection report…</div>
+  </div>
+</aside>
+
+<script type="module" src="failures.js"></script>
+</body>
+</html>

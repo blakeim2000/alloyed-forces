@@ -1,0 +1,1329 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-032405",
+  "generated_at": "2026-12-05T03:24:05.879088+00:00",
+  "prompt": "broad exhaustive assessment of all failure modes priority ranked by severity and time to failure",
+  "counts": {
+    "images_tagged": 37,
+    "images_assessed": 35,
+    "modes_targeted": 27,
+    "tree_modes_covered": 27,
+    "tree_modes_total": 27,
+    "entries_total": 30,
+    "confirmed": 7,
+    "suspected": 8,
+    "inconclusive": 12,
+    "cleared": 3,
+    "critical": 4,
+    "high_severity": 14,
+    "immediate_ttf": 4,
+    "short_term_ttf": 9
+  },
+  "executive_summary": "Across all 27 canonical SO-101 failure modes evaluated against 37 multi-angle as-built photos (batches 1 and 2, verified directly across key close-ups), the primary 3D-printed structural links (P1, P3\u2013P9) are structurally sound and cleanly printed (~0.2 mm flat orientation confirmed on P5 and supported on P10), and the Waveshare Bus Servo Adapter (A) V1.1 jumper is visually cleared in position B (USB~SERVO). However, the robot carries severe immediate wiring, electronics, and retention hazards that will fail within the first few active teleoperation sessions if uncorrected: (1) an unclipped camera USB cable threaded loosely through P5's upper-arm slot pulling directly on an unstrained 4-pin JST header on a bare front-mounted UVC camera PCB (E2-1, E1-3), (2) an exposed M5->M6 3-pin bus loop bypassing P9's molded clip notch across the rotating wrist_roll gap alongside sharp unstrained connector exits at M6 and M2 (E4-2, M-8), and (3) the Waveshare driver board overhanging the rear table edge with unstrained USB-C, DC barrel-jack, and below-table bus cables (E1-3, E4-1). Secondary short-term priorities are verifying a suspected hairline crack on the P10 M6 horn plate (135650), replacing four soft grey putty blobs retaining C2 on C1 with M2 metal hex nuts (F2-1), securing the empty front base flange holes to prevent forward-reach tipping despite the two rear Delixi C-clamps (F3-1), confirming the unphotographed PSU voltage/current rating (E3-2, E3-1), and verifying the deeply shadowed horn-centre screws on M2, M3, and M4 (F1-1). Multi-angle reconciliation also filtered major single-image false positives\u2014confirming all 4 M3 elbow horn screws (135500), all 4 C2 corner screws (135703), the M6 horn-centre screw (135650), and both rear base clamps (135241, 135715).",
+  "targeted_failure_modes": [
+    {
+      "id": "M-1",
+      "title": "Gear train wear/stripping",
+      "category": "servo",
+      "mechanism": "Metal gear teeth shear or wear under shock load or sustained overload; backlash grows"
+    },
+    {
+      "id": "M-2",
+      "title": "Output horn/shaft coupling loosens",
+      "category": "servo",
+      "mechanism": "Horn screw backs out or horn spline strips; lost motion between shaft and bracket"
+    },
+    {
+      "id": "M-3",
+      "title": "Magnetic encoder drift/misread",
+      "category": "servo",
+      "mechanism": "Magnet shifts on shaft, dirt/EMI corrupts the 12-bit reading; wrong reported position"
+    },
+    {
+      "id": "M-4",
+      "title": "Winding overheat/burnout",
+      "category": "servo",
+      "mechanism": "Sustained near-stall current exceeds the ~2A/2s protection threshold repeatedly, or protection fails to trip"
+    },
+    {
+      "id": "M-5",
+      "title": "Driver IC / H-bridge failure",
+      "category": "servo",
+      "mechanism": "ESD, reversed polarity, or overvoltage damages the onboard driver; can pull the shared bus rail down"
+    },
+    {
+      "id": "M-6",
+      "title": "EEPROM/firmware corruption",
+      "category": "servo",
+      "mechanism": "ID or calibration offset corrupted by a mid-write power loss or ESD"
+    },
+    {
+      "id": "M-7",
+      "title": "Output shaft/bushing play",
+      "category": "servo",
+      "mechanism": "Side-load from a misaligned bracket wears the shaft bushing; wobble, positional noise"
+    },
+    {
+      "id": "M-8",
+      "title": "Bus connector fatigue",
+      "category": "servo",
+      "mechanism": "Repeated flex at a high-cycle joint fatigues the 3-pin connector; intermittent comms downstream too"
+    },
+    {
+      "id": "M-9",
+      "title": "Mechanical stall against a hard limit",
+      "category": "servo",
+      "mechanism": "Motion beyond travel drives the servo into a hard stop; current spike, risk of simultaneous gear + horn damage"
+    },
+    {
+      "id": "P-1",
+      "title": "Layer delamination / crack propagation",
+      "category": "printed",
+      "mechanism": "Fatigue from cyclic loading or a single overload at a thin cross-section or screw boss"
+    },
+    {
+      "id": "P-2",
+      "title": "Heat-induced warp/creep",
+      "category": "printed",
+      "mechanism": "Servo waste heat softens the adjacent PLA+ bracket, which slowly deforms"
+    },
+    {
+      "id": "P-3",
+      "title": "Screw-hole wear/stripping",
+      "category": "printed",
+      "mechanism": "Repeated assembly or vibration enlarges the printed bore; fastener no longer clamps"
+    },
+    {
+      "id": "P-4",
+      "title": "Press-fit/snap-fit loosening",
+      "category": "printed",
+      "mechanism": "Motor pocket or snap tab loses retention after many duty cycles"
+    },
+    {
+      "id": "P-5",
+      "title": "Print-defect brittle fracture",
+      "category": "printed",
+      "mechanism": "Under-infill void or poor layer adhesion from the print itself; no visible warning"
+    },
+    {
+      "id": "P-6",
+      "title": "Impact fracture",
+      "category": "printed",
+      "mechanism": "Drop, collision, or unlimited motion driving a link into a hard mechanical stop"
+    },
+    {
+      "id": "E1-1",
+      "title": "Driver board \u2014 half-duplex circuit fails",
+      "category": "electronics",
+      "mechanism": "TX/RX contend on the shared line, every motor's traffic garbles"
+    },
+    {
+      "id": "E1-2",
+      "title": "Driver board \u2014 A/B jumper wrong position",
+      "category": "electronics",
+      "mechanism": "Board enumerates on USB but cannot reach any servo"
+    },
+    {
+      "id": "E1-3",
+      "title": "Driver board \u2014 connector/regulator fault",
+      "category": "electronics",
+      "mechanism": "USB-C receptacle wear, solder-joint crack, onboard regulator failure, ESD on an I/O pin, barrel-jack crack"
+    },
+    {
+      "id": "E2-1",
+      "title": "USB cable fault",
+      "category": "electronics",
+      "mechanism": "Conductor fatigue at a flex point, oxidised contacts, or a host-side driver/enumeration crash"
+    },
+    {
+      "id": "E3-1",
+      "title": "Power supply sag",
+      "category": "electronics",
+      "mechanism": "Output sags under simultaneous multi-servo stall current; brownout"
+    },
+    {
+      "id": "E3-2",
+      "title": "Wrong-voltage supply fitted",
+      "category": "electronics",
+      "mechanism": "7.4V vs 12V servo variant mismatch overvoltages every servo on that arm at once"
+    },
+    {
+      "id": "E4-1",
+      "title": "Bus cable cut/shorted/unseated",
+      "category": "electronics",
+      "mechanism": "Kills power and data to every motor chained after it \u2014 the bus is power rail and data line at once"
+    },
+    {
+      "id": "E4-2",
+      "title": "Bus cable pinch/crush",
+      "category": "electronics",
+      "mechanism": "Worst at the wrist/gripper, which flexes the cable every cycle"
+    },
+    {
+      "id": "E4-3",
+      "title": "Duplicate motor ID on the bus",
+      "category": "electronics",
+      "mechanism": "Careless swap/reassembly leaves two servos sharing one ID; looks like a random whole-bus fault"
+    },
+    {
+      "id": "F1-1",
+      "title": "Horn screws back out",
+      "category": "fastener",
+      "mechanism": "Vibration backs the screw out; horn slips on shaft (feeds M-2)"
+    },
+    {
+      "id": "F2-1",
+      "title": "Structural screws strip",
+      "category": "fastener",
+      "mechanism": "Strips the plastic thread (feeds P-3), or wrong screw length over/under-clamps"
+    },
+    {
+      "id": "F3-1",
+      "title": "Table clamp loosens",
+      "category": "fastener",
+      "mechanism": "Loosens under reaction torque at full reach; whole base shifts mid-task"
+    }
+  ],
+  "validated_failure_modes": [
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Consistently confirmed across 10+ multi-angle images spanning batch 1 (132719\u2013132738) and batch 2 (135407, 135618, 135643, 135650): zero clips exist anywhere along P8, P6, P5, or P3, and 135643 directly shows the cable rubbing against P5's rectangular slot rim.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_135407.jpg",
+        "20261205_135618.jpg",
+        "20261205_135643.jpg",
+        "20261205_135650.jpg"
+      ],
+      "failure_mode_id": "E2-1",
+      "failure_mode_title": "USB cable fault (unclipped camera USB through P5 slot & unstrained JST)",
+      "joint": "elbow_flex / shoulder_lift / gripper",
+      "likelihood_score": 9,
+      "part_id": "C2, P5, P6, P3",
+      "part_name": "Camera USB 2.0 cable across C2, Upper arm (P5), Under arm (P6), and Shoulder (P3)",
+      "priority_rank": 1,
+      "recommended_action": "Pull the camera USB cable out of P5's internal slot, zip-tie/clamp the cable jacket directly to C1 within ~20 mm of the JST plug, and clip it cleanly along P6, P5, and P3 with controlled slack loops at wrist, elbow, and shoulder; verify zero disconnects in host USB logs (D-HOST).",
+      "risk_score": 81,
+      "severity": "critical",
+      "severity_score": 9,
+      "status": "confirmed",
+      "summary": "The ~3.5 mm round black camera USB cable runs completely unclipped along the entire arm, threads loosely through the rectangular top slot of P5 (rubbing on the printed edge and creating an elbow scissor-pinch zone), hangs freely past shoulder_pan off the table edge, and pulls directly on four thin unjacketed leads exiting C2's white 4-pin JST plug.",
+      "time_to_failure_estimate": "Immediate (first 1\u201320 motion cycles / <0.5 hr)",
+      "ttf_bucket": "immediate",
+      "ttf_hours_min": 0.25,
+      "ttf_rationale": "A single rapid shoulder_pan sweep, elbow flexion pinch inside P5's slot, or table-edge snag transfers full cable tension directly into the thin unstrained 4-pin JST wires, causing immediate camera disconnect or wire shear."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Confirmed from rear views (132734, 132738, 135650) showing bare solder-side SMDs, flux/dust, and sharply bent 4-pin JST wires, and front views (132808, 132814, 132819, 135703) showing C2 mounted ~5 mm forward on C1's front face with exposed gold edges and SMD pads.",
+      "evidence_photos": [
+        "20261205_132728.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_135650.jpg",
+        "20261205_135703.jpg"
+      ],
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Connector/regulator fault (bare UVC camera PCB & unstrained SMD JST header)",
+      "joint": "gripper",
+      "likelihood_score": 8,
+      "part_id": "C2",
+      "part_name": "32x32 UVC camera module (PCB & 4-pin JST receptacle)",
+      "priority_rank": 2,
+      "recommended_action": "Strain-relieve the USB heat-shrink junction onto C1 immediately, insulate the rear PCB window with Kapton tape or a printed rear cover, and fit a front bezel/shroud (or relocate C2 behind C1 per CAD) to protect SMD pads from ESD and mechanical contact.",
+      "risk_score": 72,
+      "severity": "critical",
+      "severity_score": 9,
+      "status": "confirmed",
+      "summary": "Because C2 is front-mounted on C1 with no rear cover or front bezel, both faces of the 32x32 UVC PCB are completely exposed to ESD, debris, and strikes, while the surface-mount 4-pin JST header absorbs all cyclic tug and torque from the unclipped USB cable\u2014risking ripped PCB pads or board shorts.",
+      "time_to_failure_estimate": "Immediate (first 5\u201330 cycles / <1 hr)",
+      "ttf_bucket": "immediate",
+      "ttf_hours_min": 0.5,
+      "ttf_rationale": "Unstrained lever loads on fine-pitch SMD JST header solder pads combined with bare handling/workpiece contact can lift pads or ESD-damage the camera module within the first session."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Batch-2 close-ups 135545 and 135631 decisively confirm that the M5->M6 bus cable exits M6 cleanly but completely skips P9's rectangular molded cable-clip notch right beside the port, hanging across the wrist_roll interface; 132723/132732/132744 confirm additional protruding loops at elbow and wrist_flex.",
+      "evidence_photos": [
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_135407.jpg",
+        "20261205_135545.jpg",
+        "20261205_135631.jpg"
+      ],
+      "failure_mode_id": "E4-2",
+      "failure_mode_title": "Bus cable pinch/crush (wrist-roll clip bypassed & protruding joint loops)",
+      "joint": "wrist_roll / wrist_flex / elbow_flex / shoulder_lift",
+      "likelihood_score": 8,
+      "part_id": "E4, P9, P8, P6, P5",
+      "part_name": "3-pin Feetech servo bus harnesses across wrist_roll, wrist_flex, elbow, and shoulder",
+      "priority_rank": 3,
+      "recommended_action": "Seat the M5->M6 bus cable into P9's molded clip notch, dress excess elbow/wrist slack clear of pinch seams, enforce software wrist_roll limits (CAD range -157 deg to +163 deg), sweep all joints slowly by hand to verify clearance, and monitor D-BUS per-ID checksum errors.",
+      "risk_score": 64,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "confirmed",
+      "summary": "The M5->M6 3-pin bus cable bypasses P9's integrated clip slot and arches loosely across the rotating wrist_roll seam (hugging sharp printed corners on P9/P8), while loose M3->M4 and M2->M3 loops protrude near the forearm/elbow yokes\u2014creating active pinch, wrap, and abrasion hazards across high-cycle joints.",
+      "time_to_failure_estimate": "Immediate to short-term (10\u201350 full wrist/elbow cycles / 0.5\u20135 hrs)",
+      "ttf_bucket": "immediate",
+      "ttf_hours_min": 0.5,
+      "ttf_rationale": "Large wrist_roll rotations or tight elbow flexion can immediately wrap or pinch the unclipped 3-wire bus loop between P8 and P9, shorting the shared power/data rail or dropping M6."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Batch-2 base views (135241, 135305, 135618, 135712, 135715) show the Waveshare Bus Servo Adapter (A) V1.1 mounted cleanly via 4 silver screws on P11, but cantilevered completely past the tabletop edge with vertical downward gravity loads on both the white USB-C plug and black DC barrel plug.",
+      "evidence_photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg",
+        "20261205_135618.jpg",
+        "20261205_135712.jpg",
+        "20261205_135715.jpg"
+      ],
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Driver board \u2014 connector/regulator fault (overhanging unstrained USB-C & DC jack)",
+      "joint": "base",
+      "likelihood_score": 7,
+      "part_id": "E1, P11",
+      "part_name": "Waveshare Bus Servo Adapter (A) V1.1 & Driver mounting plate (P11)",
+      "priority_rank": 4,
+      "recommended_action": "Anchor the white USB-C cable and black DC power cord to the tabletop or rear C-clamp body with adhesive clips/zip-ties to eliminate downward cantilever load on the board receptacles, and inspect solder joints and host USB disconnect logs (D-HOST).",
+      "risk_score": 56,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "confirmed",
+      "summary": "The Waveshare driver board hangs off the rear edge of the table on P11 with both the white USB-C data cable and black DC barrel-jack power cord dropping vertically off the edge without strain relief, placing continuous bending stress and snag-tug exposure directly on the SMD USB-C receptacle and barrel-jack solder joints.",
+      "time_to_failure_estimate": "Short-term (~2\u201320 operating hrs, or immediate on foot/chair snag)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 2.0,
+      "ttf_rationale": "Unsupported cable weight plus accidental knee/chair snags beneath the overhanging table edge rapidly fatigue USB-C and DC barrel-jack solder joints, triggering whole-arm power/USB drops (C-3)."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Sharp close-ups 132756, 135545, and 135631 show M6's white 3-pin JST plug seated but subjected to an immediate ~90-degree unstrained bend over P9's hard edge; 132723 and 132728 show an equivalent tight exit bend at M2 into the swinging shoulder service loop.",
+      "evidence_photos": [
+        "20261205_132723.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_135545.jpg",
+        "20261205_135631.jpg"
+      ],
+      "failure_mode_id": "M-8",
+      "failure_mode_title": "Bus connector fatigue (unstrained sharp exit bends at M6, M5, M2)",
+      "joint": "gripper / wrist_roll / shoulder_lift",
+      "likelihood_score": 7,
+      "part_id": "M6, M5, M2, M3",
+      "part_name": "STS3215 3-pin bus connectors on M6, M5, M2, and M3",
+      "priority_rank": 5,
+      "recommended_action": "Route M6's cable through P9's clip and add gentle strain-relief anchors within 15 mm of M6, M5, and M2 exits so joint flex occurs in a wide loop rather than at the 3-pin crimps; run a wiggle-while-polling test tracking per-ID timeout/checksum errors (D-BUS).",
+      "risk_score": 56,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "confirmed",
+      "summary": "Unstrained 3-wire bus harnesses exit M6 and M2 at acute ~90-degree bends immediately outside the 3-pin JST housings, transmitting cyclic wrist_roll and shoulder_lift flexure directly into the fine-gauge crimps and pin contacts (where an upstream M2/M5 fault cascades to every downstream servo).",
+      "time_to_failure_estimate": "Short-term (~5\u201325 operating hrs / 100\u2013500 cycles)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 5.0,
+      "ttf_rationale": "Cyclic bending concentrated directly at unsupported 3-pin JST crimps fatigues strands and loosens pin tension within hundreds of high-angle wrist and shoulder cycles."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Confirmed across 132744, 132752, 132808, 132814, 132819, and 135407 that C1 cantilevers unbraced off P9 with C2 mounted ~5 mm forward of CAD and an unlocked knurled focus ring. Note 135703 shows a black dust cap fitted during storage, which must be removed in operation, leaving the lens bare during teleop.",
+      "evidence_photos": [
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_135407.jpg",
+        "20261205_135703.jpg"
+      ],
+      "failure_mode_id": "P-6",
+      "failure_mode_title": "Impact fracture (cantilevered C1 camera bracket & unprotected front-mounted C2)",
+      "joint": "gripper",
+      "likelihood_score": 7,
+      "part_id": "C1, C2",
+      "part_name": "Wrist camera mount (C1) & 32x32 UVC camera module (C2)",
+      "priority_rank": 6,
+      "recommended_action": "Print a protective front bezel/hood around C2 with a clear window, lock the focus ring with nail varnish once calibrated, update URDF camera extrinsics (+5 mm forward), verify jaw clearance at full open/close, and treat C1/C2 as a collision keep-out envelope.",
+      "risk_score": 49,
+      "severity": "high",
+      "severity_score": 7,
+      "status": "confirmed",
+      "summary": "C1 projects laterally from P9 as an unbraced ~3\u20134 mm PLA+ cantilever carrying C2 mounted on its front face (~5 mm further forward than CAD) with an unprotected lens and bare PCB edges right beside the jaws\u2014making it the primary strike point during table or workpiece collisions.",
+      "time_to_failure_estimate": "Short-term (~2\u201320 operating hrs; event-driven on first collision)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 2.0,
+      "ttf_rationale": "Because the cantilevered mount and forward-shifted lens sit immediately beside the gripper tips with no bumper, a single misjudged reach or table tap during teleop can snap C1 at its 90-degree fillet or shatter the lens/PCB."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "Batch-2 close-up 135650 reveals a distinct thin dark radial line on P10's horn plate between the centre hole and right silver screws (could be crack or stray fiber); companion shots 132756, 132808, 132814, 132819, 135631, and 135703 also show localized pale whitish scuffs/potential early stress-whitening on P9/P10 near M6.",
+      "evidence_photos": [
+        "20261205_135650.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_135631.jpg",
+        "20261205_135703.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation (suspected P10 M6 horn-plate crack & jaw-root scuffs)",
+      "joint": "gripper",
+      "likelihood_score": 6,
+      "part_id": "P10, P9",
+      "part_name": "Moving jaw (P10) horn plate & Gripper body (P9) jaw root",
+      "priority_rank": 7,
+      "recommended_action": "Wipe the P10 M6 horn plate and inspect under a loupe/torch from two angles immediately; if the radial line in 135650 is a crack rather than a stray fiber, reprint P10 before heavy gripping and avoid over-tightening the 4 horn self-tappers. Also wipe and baseline the pale marks near M6 on P9/P10.",
+      "risk_score": 48,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "suspected",
+      "summary": "Photo 135650 shows a sharp thin dark line running radially from the M6 centre access hole across the printed P10 horn web between the right-hand silver screws, alongside whitish scuffs/possible stress-whitening near the M6 pocket and jaw root across multiple views.",
+      "time_to_failure_estimate": "Short-term (~3\u201320 operating hrs / 50\u2013300 heavy grasps if crack confirmed)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 3.0,
+      "ttf_rationale": "P10 carries 100% of grasp reaction torque across a thin 4-screw horn web; if the radial line in 135650 is a true fastener-induced crack, cyclic pinching will propagate it to sudden jaw failure within dozens to hundreds of grasps."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "high",
+      "cross_image_notes": "Batch-2 views 135241, 135313, 135618, 135712, and 135715 definitively resolve batch-1 uncertainty by showing two black Delixi C-clamps holding the rear base flanges\u2014while also confirming both front base flange holes are completely empty and the board overhangs the rear table edge.",
+      "evidence_photos": [
+        "20261205_135241.jpg",
+        "20261205_135313.jpg",
+        "20261205_135618.jpg",
+        "20261205_135712.jpg",
+        "20261205_135715.jpg"
+      ],
+      "failure_mode_id": "F3-1",
+      "failure_mode_title": "Table clamp loosens / asymmetric rear-only base clamping",
+      "joint": "shoulder_pan",
+      "likelihood_score": 6,
+      "part_id": "P1",
+      "part_name": "Base (Base_SO101) & rear table clamps",
+      "priority_rank": 8,
+      "recommended_action": "Add a third clamp or bolt through the unused front base flange holes before high-speed or full-reach teleoperation, perform a pre-task clamp-tightness check (D-PROC), and verify base rigidity against a fixed fiducial (D-VIS).",
+      "risk_score": 48,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "suspected",
+      "summary": "Two black Delixi C-clamps secure only the rear flanges of P1 at the table edge while both front flange mounting holes are empty; adequate for slow moves, but fast forward reaches or reverse dynamic deceleration can lift/rock the front flange, shift the base frame (C-9), or tug overhanging board cables (C-3).",
+      "time_to_failure_estimate": "Short-term (~2\u201315 operating hrs; immediate front lift on fast full-reach moves)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 2.0,
+      "ttf_rationale": "Without front-flange hold-down, dynamic reaction pitch moments at extended reach concentrate leverage on the rear clamps and can rock or slip the base during vigorous teleoperation."
+    },
+    {
+      "assessment_basis": "visual_confirmed",
+      "confidence": "high",
+      "cross_image_notes": "Confirmed across 132728, 132734, 132738, 132814, 135531, and high-res macro 135650: all 4 front M2 screw heads are present (135703), but the rear tips are retained solely by soft matte-grey putty blobs instead of metal M2 hex nuts seated in C1's hex-nut recesses.",
+      "evidence_photos": [
+        "20261205_132728.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132814.jpg",
+        "20261205_135531.jpg",
+        "20261205_135650.jpg"
+      ],
+      "failure_mode_id": "F2-1",
+      "failure_mode_title": "Structural screws strip / non-mechanical putty retention on camera mount C1",
+      "joint": "gripper",
+      "likelihood_score": 8,
+      "part_id": "C1, C2",
+      "part_name": "Wrist camera mount (C1) & 32x32 UVC camera fasteners",
+      "priority_rank": 9,
+      "recommended_action": "Remove the four grey putty blobs from C1's rear face and install M2 metal hex nuts (or nyloc nuts; never use liquid threadlocker on PLA) seated cleanly in the printed hex recesses, then verify rigid clamping with a wiggle check (D-MAN).",
+      "risk_score": 48,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "confirmed",
+      "summary": "All four M2 screws securing C2 to the front of C1 are capped on the back with amorphous grey putty blobs instead of captive M2 hex nuts; putty has negligible clamping preload and creeps/crumbles under servo vibration and USB-cable tug, risking camera shift, defocus, or PCB detachment.",
+      "time_to_failure_estimate": "Short-term (~5\u201330 operating hrs / 100\u2013400 cycles)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 5.0,
+      "ttf_rationale": "Soft putty offers no true mechanical clamping preload and cold-flows or detaches quickly under cyclic gripper vibration and unstrained USB cable tugs."
+    },
+    {
+      "assessment_basis": "unphotographed_gap",
+      "confidence": "low",
+      "cross_image_notes": "The DC power brick and its label are unphotographed. Note that the Waveshare board PWR LED is illuminated in 135241 and M6's red LED is lit in 132814\u2014showing the arm has been powered without instant smoke\u2014but exact supply voltage (5V/7.4V vs 12V) vs installed STS3215 servo variant remains unverified visually.",
+      "evidence_photos": [
+        "20261205_135241.jpg",
+        "20261205_132814.jpg"
+      ],
+      "failure_mode_id": "E3-2",
+      "failure_mode_title": "Wrong-voltage supply fitted (PSU rating unphotographed)",
+      "joint": "all_joints",
+      "likelihood_score": 4,
+      "part_id": "E3",
+      "part_name": "DC power supply (E3) & shared servo supply rail",
+      "priority_rank": 10,
+      "recommended_action": "Check and photograph the PSU label and measure barrel-jack voltage with a multimeter before extended power-on (D-PROC), confirm match to the STS3215 variant (7.4V/5V vs 12V), and verify D-TEL Current_voltage and Servo_status bit0 at startup.",
+      "risk_score": 40,
+      "severity": "critical",
+      "severity_score": 10,
+      "status": "inconclusive",
+      "summary": "Because all six STS3215 servos share one supply rail through E1, fitting a 12V supply to 7.4V servos destroys every servo simultaneously; although powered LEDs in 135241/132814 reduce the chance of an active gross overvoltage right now, the PSU label is unphotographed and remains critical to verify before bench swaps or full runs.",
+      "time_to_failure_estimate": "Immediate on first power-on if mismatched (<0.1 hr)",
+      "ttf_bucket": "immediate",
+      "ttf_hours_min": 0.1,
+      "ttf_rationale": "Overvoltage destroys all six shared-rail STS3215 driver ICs within seconds of energization if a mismatched supply is ever plugged in without label/voltage verification."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "135241 and 135715 show the board->M1 3-pin bus cable dipping in a free loop below the table edge right past the black C-clamp; 132723 and 135545 show additional exposed bus loops at shoulder and wrist. Insulation currently looks intact and M6 LED glows in 132814, so no active cut/open exists today.",
+      "evidence_photos": [
+        "20261205_135241.jpg",
+        "20261205_135715.jpg",
+        "20261205_132723.jpg",
+        "20261205_132752.jpg",
+        "20261205_135545.jpg"
+      ],
+      "failure_mode_id": "E4-1",
+      "failure_mode_title": "Bus cable cut/shorted/unseated (exposed below-table & wrist snag loops)",
+      "joint": "shoulder_pan / shoulder_lift / wrist_roll",
+      "likelihood_score": 5,
+      "part_id": "E4, M1, M2, M5, M6",
+      "part_name": "Daisy-chain 3-pin servo bus cables (board->M1, M2->M3, M5->M6)",
+      "priority_rank": 11,
+      "recommended_action": "Tuck and restrain the board->M1 loop above the table edge clear of the rear C-clamp, secure the shoulder and wrist service loops, and verify chain continuity via a D-BUS chain-position scan across full motion.",
+      "risk_score": 40,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "suspected",
+      "summary": "Because SO-101's 3-pin daisy-chain carries both power and data, a snag or pull on the loose board->M1 loop hanging below the table edge (135241) drops all 6 servos simultaneously (C-2/C-3), while snags on the M2->M3 or M5->M6 loops drop all downstream joints.",
+      "time_to_failure_estimate": "Short-term (~10\u201340 operating hrs; immediate cascading bus loss on snag)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 10.0,
+      "ttf_rationale": "An exposed power/data bus loop hanging below the table edge beside a clamp and operator knees is highly vulnerable to an accidental snag that unseats or severs the shared chain."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "Batch-2 straight-on horn views (135443 for M2, 135500 for M3, 135407 for M4, 135715 for M1) confirm all 4 perimeter black Phillips screws are installed on every joint (refuting batch-1 missing-screw alerts on M3), but the central shaft-screw bores on M2, M3, and M4 remain dark/unverified; mixed black (M1\u2013M4) vs silver (M5\u2013M6) horn screws also suggest two screw batches whose lengths should be verified.",
+      "evidence_photos": [
+        "20261205_135443.jpg",
+        "20261205_135500.jpg",
+        "20261205_135407.jpg",
+        "20261205_135715.jpg"
+      ],
+      "failure_mode_id": "F1-1",
+      "failure_mode_title": "Horn screws back out (M2/M3/M4 centre screws unverified & mixed screw batches)",
+      "joint": "shoulder_lift / elbow_flex / wrist_flex",
+      "likelihood_score": 5,
+      "part_id": "M2, M3, M4, P5, P6, P8",
+      "part_name": "Servo horn screws on M2 (shoulder_lift), M3 (elbow_flex), and M4 (wrist_flex)",
+      "priority_rank": 12,
+      "recommended_action": "Shine a torch into the M2, M3, and M4 horn-centre holes (highest priority on M2 carrying full arm torque) to confirm centre spline screws are installed and snug, verify screw lengths between black and silver batches, and apply alignment witness marks (never use liquid threadlocker on PLA).",
+      "risk_score": 40,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "suspected",
+      "summary": "All four perimeter horn screws are confirmed present on M1\u2013M4, but presence and tightness of the central shaft-retaining screws on M2, M3, and M4 could not be verified visually in deep shadow, and no alignment witness marks exist to catch early back-out under cyclic gravity load.",
+      "time_to_failure_estimate": "Short-term (~10\u201350 operating hrs / 150\u2013600 cycles, highest risk on M2)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 10.0,
+      "ttf_rationale": "If M2's unverified centre spline screw is absent or loose, cyclic cantilever torque on shoulder_lift can walk the horn off the output spline within a few sessions."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "132744, 132756, 132808, and 132814 show bare PLA jaws (all grip-pad attachment holes unpopulated) closed tip-to-tip resting directly against the wooden table with M6 powered (red LED lit in 132814), plus tight clearance between P10's horn flange and M6's white bus connector; no active hard-stop chips are visible yet.",
+      "evidence_photos": [
+        "20261205_132744.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg"
+      ],
+      "failure_mode_id": "M-9",
+      "failure_mode_title": "Mechanical stall against a hard limit (bare PLA jaws & software limits unverified)",
+      "joint": "gripper / shoulder_lift",
+      "likelihood_score": 5,
+      "part_id": "M6, M2, P9, P10",
+      "part_name": "Gripper servo (M6), Moving/fixed jaws (P9/P10), and travel stops",
+      "priority_rank": 13,
+      "recommended_action": "Install compliant TPU/grip-tape pads in the jaw hole rows, verify calibrated software travel and torque/current limits before teleop, confirm P10 horn clearance to M6's JST plug across full sweep, and log D-TEL Current_load / Servo_status bit3/bit5 stall spikes.",
+      "risk_score": 35,
+      "severity": "high",
+      "severity_score": 7,
+      "status": "suspected",
+      "summary": "Bare PLA jaw faces without compliant pads close rigidly against each other or the table surface; without verified software travel and current limits, teleop over-closing or wrist-roll overtravel can drive M6 or arm joints into hard stops, risking simultaneous gear (M-1) and horn (M-2) damage.",
+      "time_to_failure_estimate": "Short-term (~5\u201330 operating hrs; event-driven on hard-stop overtravel)",
+      "ttf_bucket": "short_term",
+      "ttf_hours_min": 5.0,
+      "ttf_rationale": "Rigid PLA-on-PLA gripper closure or uncalibrated teleop limit hits spike STS3215 stall current immediately and rapidly overload gears and horn splines."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "All visible metal output horns sit flush and concentric (132719, 132723, 132752, 135443, 135500, 135650), and M6's centre screw is confirmed present (135650), but unverified M2/M3/M4 centre screws and absent witness paint marks leave progressive spline slip unmonitored.",
+      "evidence_photos": [
+        "20261205_135443.jpg",
+        "20261205_135500.jpg",
+        "20261205_135407.jpg",
+        "20261205_135650.jpg"
+      ],
+      "failure_mode_id": "M-2",
+      "failure_mode_title": "Output horn/shaft coupling loosens",
+      "joint": "shoulder_lift / elbow_flex / wrist_flex / gripper",
+      "likelihood_score": 5,
+      "part_id": "M2, M3, M4, M5, M6",
+      "part_name": "STS3215 output horns and spline couplings (M2\u2013M6)",
+      "priority_rank": 14,
+      "recommended_action": "Perform an unpowered wiggle/backlash test on each joint (D-MAN), add paint witness lines across every horn-to-bracket interface, verify M2\u2013M4 centre screws, and watch D-TEL for Target vs Current position drift without status faults.",
+      "risk_score": 35,
+      "severity": "high",
+      "severity_score": 7,
+      "status": "suspected",
+      "summary": "No horn tilt or active spline separation is visible today, but unverified centre shaft screws on M2\u2013M4 and lack of alignment marks create latent risk of silent horn slip and lost motion feeding end-effector positional drift (C-4).",
+      "time_to_failure_estimate": "Medium-term (~30\u2013120 operating hrs / 400\u20131,500 cycles)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 30.0,
+      "ttf_rationale": "Under repeated directional reversals and gravity torque, minor horn screw loosening progresses into spline play and silent position drift over several sessions if unchecked."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "medium",
+      "cross_image_notes": "Static photos show M2 supporting the raised upper arm and forearm in tight PLA+ pockets (132719, 132728, 135604) with no external burn/melt marks, but winding temperature and stall current require live D-TEL and IR inspection.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132728.jpg",
+        "20261205_135604.jpg"
+      ],
+      "failure_mode_id": "M-4",
+      "failure_mode_title": "Winding overheat/burnout",
+      "joint": "shoulder_lift / elbow_flex / gripper",
+      "likelihood_score": 4,
+      "part_id": "M2, M3, M6",
+      "part_name": "High-duty STS3215 servos (M2 shoulder_lift, M3 elbow_flex, M6 gripper)",
+      "priority_rank": 15,
+      "recommended_action": "Poll STS3215 Current_temperature (0x3F) and Servo_status bit2 (overheating) during sustained holds (D-TEL), spot-check M2/M3/M6 case temperatures with an IR thermometer (D-THERM), and park the arm at a low-torque posture when idle.",
+      "risk_score": 32,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "inconclusive",
+      "summary": "Winding thermal state cannot be measured from static photos; M2 (full-arm gravity hold), M3, and M6 (clamping stall) face the highest thermal load and risk mid-task thermal shutdown causing gravity sag and secondary impact damage (C-6).",
+      "time_to_failure_estimate": "Medium-term (~30\u2013150 operating hrs; minutes under sustained >2A stall)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 30.0,
+      "ttf_rationale": "Repeated near-stall holds above the ~2A/2s protection band thermally degrade motor windings and trigger passive shutdown/sag cascades during heavy teleop sessions."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "135241 confirms power enters via the Waveshare DC barrel jack, but the external power brick current rating and rail voltage under multi-servo load are unphotographed and require electrical/telemetry load testing.",
+      "evidence_photos": [
+        "20261205_135241.jpg"
+      ],
+      "failure_mode_id": "E3-1",
+      "failure_mode_title": "Power supply sag (brownout under simultaneous multi-servo load)",
+      "joint": "all_joints",
+      "likelihood_score": 4,
+      "part_id": "E3",
+      "part_name": "DC power supply (E3) & shared bus power rail",
+      "priority_rank": 16,
+      "recommended_action": "Verify PSU continuous current capacity (>=5A recommended for 6x STS3215), monitor simultaneous Current_voltage (0x3E) drops across M1\u2013M6 during rapid multi-joint moves (D-TEL), and log supply rail droop inline (D-ELEC) if brownouts occur.",
+      "risk_score": 28,
+      "severity": "high",
+      "severity_score": 7,
+      "status": "inconclusive",
+      "summary": "An undersized DC supply sags when multiple servos accelerate or stall simultaneously, causing simultaneous brownouts, servo resets, or whole-arm power drops (C-3) invisible in static photos.",
+      "time_to_failure_estimate": "Medium-term (~30\u2013200 operating hrs; immediate brownout on peak multi-joint load if <5A)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 30.0,
+      "ttf_rationale": "Voltage droop only manifests dynamically when simultaneous multi-joint current peaks exceed the unverified PSU's current limit or barrel-jack resistance."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "All photographed PLA+ motor pockets (P3 around M2, P5 around M3, P7/P8 around M4/M5, P9 around M6) appear crisp, straight, and undistorted today (132719, 132728, 132744, 132819); flagged as latent medium-term thermal creep exposure due to snug PLA+ enclosures around heat-generating servos.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132728.jpg",
+        "20261205_132744.jpg",
+        "20261205_132819.jpg"
+      ],
+      "failure_mode_id": "P-2",
+      "failure_mode_title": "Heat-induced warp/creep of PLA+ motor brackets",
+      "joint": "shoulder_lift / wrist_flex / gripper",
+      "likelihood_score": 4,
+      "part_id": "P3, P5, P7, P9",
+      "part_name": "PLA+ motor pockets (P3 shoulder, P5 elbow, P7 wrist, P9 gripper)",
+      "priority_rank": 17,
+      "recommended_action": "Spot-check bracket surface temperatures adjacent to M2, M4, and M6 after sustained holds using an IR thermometer (D-THERM) and periodically re-check pocket fit with the repo print gauges (D-MAN).",
+      "risk_score": 24,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "suspected",
+      "summary": "No active thermal warping or sagging is visible on any teal PLA+ bracket today, but PLA+ softens near ~55\u201360 C; sustained static holding torque in tight pockets (especially M2 in P3 and M6 in P9) creates gradual creep and alignment drift risk.",
+      "time_to_failure_estimate": "Medium-term (~50\u2013250 operating hrs of warm duty cycles)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 50.0,
+      "ttf_rationale": "PLA+ creeps gradually once adjacent STS3215 case heat pushes bracket walls near glass-transition temperature during repeated extended holds."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "Metal gear trains are completely enclosed inside the black ABS STS3215 cases; external visual inspection cannot assess tooth wear or internal backlash.",
+      "evidence_photos": [],
+      "failure_mode_id": "M-1",
+      "failure_mode_title": "Gear train wear/stripping",
+      "joint": "all_joints",
+      "likelihood_score": 3,
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "part_name": "STS3215 1/345 metal gear trains (M1\u2013M6)",
+      "priority_rank": 18,
+      "recommended_action": "Perform periodic unpowered backlash wiggle checks on M2, M3, and M6 (D-MAN), listen for grinding/clicking during motion (D-ACOU), and track D-TEL Current_load spikes and reversal position error over time.",
+      "risk_score": 21,
+      "severity": "high",
+      "severity_score": 7,
+      "status": "inconclusive",
+      "summary": "Internal metal gear condition cannot be observed photographically; under normal loads the 1/345 follower gearboxes wear slowly, though hard-stop stalls (M-9) or collisions can shear teeth abruptly on M2, M3, or M6.",
+      "time_to_failure_estimate": "Long-term (~300\u20131,000 operating hrs under normal load)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 300.0,
+      "ttf_rationale": "Metal gear wear is a slow cumulative fatigue process unless accelerated by acute hard-stop shock loads or collisions."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "Batch-2 macro 135643 confirms P5 was printed flat (45 deg top-skin on broad face, ~0.2 mm layers on side wall), and end-on macro 135631 shows fine longitudinal layers along P10's side faces supporting official flat orientation; however, coarse crosswise striping on P10 in 132819/132834 and lack of a ruler in frame leave exact layer height and internal infill void status partially unverified.",
+      "evidence_photos": [
+        "20261205_135631.jpg",
+        "20261205_135643.jpg",
+        "20261205_132819.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-5",
+      "failure_mode_title": "Print-defect brittle fracture (jaw orientation & uncalibrated layer height check)",
+      "joint": "gripper / elbow_flex",
+      "likelihood_score": 3,
+      "part_id": "P10, P5",
+      "part_name": "Moving jaw (P10) & Upper arm (P5) print quality",
+      "priority_rank": 19,
+      "recommended_action": "Take ruler-calibrated raking-light close-ups of P10's side face and P5's wall to lock exact layer height and definitively confirm flat jaw orientation; inspect any future fracture surface for under-infill voids (D-PROC).",
+      "risk_score": 18,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "suspected",
+      "summary": "Visible exterior print quality is uniform (~0.2 mm estimated layers, flat orientation confirmed on P5 and supported on P10 in 135631), reducing brittle-layer risk, but lack of a scale reference and internal infill visibility keeps print-defect fracture unverified.",
+      "time_to_failure_estimate": "Medium-term (~100\u2013500 operating hrs; pending ruler verification)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 100.0,
+      "ttf_rationale": "Flat orientation significantly strengthens bending resistance, leaving only latent internal infill voids or minor adhesion defects as medium-term fatigue initiators."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "medium",
+      "cross_image_notes": "All visible structural and horn screws across P4, P5, P6, P8, P9, P10, and P11 sit flush with tight seams (135407, 135443, 135500, 135545, 135241), though black vs silver screw batches on M1\u2013M4 vs M5\u2013M6 warrant length verification and PLA self-tapper thread grip cannot be judged visually.",
+      "evidence_photos": [
+        "20261205_135443.jpg",
+        "20261205_135500.jpg",
+        "20261205_135407.jpg",
+        "20261205_135545.jpg"
+      ],
+      "failure_mode_id": "P-3",
+      "failure_mode_title": "Screw-hole wear/stripping in PLA+ bosses",
+      "joint": "all_joints",
+      "likelihood_score": 3,
+      "part_id": "P1, P4, P5, P6, P8, P9, P10",
+      "part_name": "Printed PLA+ screw bores across structural links and horns",
+      "priority_rank": 20,
+      "recommended_action": "Check structural screw tightness gently by hand without over-torquing (D-MAN), verify screw lengths match between black and silver batches, and repair any stripped PLA bore with a drop of CA glue or slightly longer screw (never liquid threadlocker).",
+      "risk_score": 18,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "inconclusive",
+      "summary": "No stripped or visibly proud structural screws are seen on the primary PLA+ links today, but self-tapping bores in PLA+ wear progressively under vibration and repeated disassembly and require tactile torque checks.",
+      "time_to_failure_estimate": "Medium-term (~80\u2013250 operating hrs or after 3\u20135 reassemblies)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 80.0,
+      "ttf_rationale": "PLA+ threads hold well initially when undisturbed, typically stripping only after repeated teardown cycles or sustained high-vibration loosening."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "12-bit magnetic encoders sit sealed inside each STS3215 case and cannot be visually inspected.",
+      "evidence_photos": [],
+      "failure_mode_id": "M-3",
+      "failure_mode_title": "Magnetic encoder drift/misread",
+      "joint": "all_joints",
+      "likelihood_score": 3,
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "part_name": "STS3215 12-bit magnetic encoders (M1\u2013M6)",
+      "priority_rank": 21,
+      "recommended_action": "Poll Servo_status (0x41) bit1 (\"magnetic encoder abnormal\") continuously via D-TEL and periodically cross-check reported joint angles against camera/fiducial ground truth (D-VIS) to catch silent multi-joint drift (C-4).",
+      "risk_score": 18,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "inconclusive",
+      "summary": "Internal magnetic encoder alignment and EMI noise are completely unobservable in photographs; magnet shift or read corruption causes silent pose error across the serial chain (C-4) until flagged by bit1 or external vision.",
+      "time_to_failure_estimate": "Long-term (~400\u20131,500 operating hrs unless magnet slips)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 400.0,
+      "ttf_rationale": "Contactless magnetic encoders do not wear mechanically under normal use, drifting primarily after thermal cycling, shock, or EMI disturbances."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "Internal servo PCBs are enclosed; powered LEDs on E1 (135241) and M6 (132814) suggest no dead short pulling down the shared bus rail at the time of photography, but functional per-ID bus verification is required.",
+      "evidence_photos": [],
+      "failure_mode_id": "M-5",
+      "failure_mode_title": "Driver IC / H-bridge failure",
+      "joint": "all_joints",
+      "likelihood_score": 2,
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "part_name": "STS3215 onboard driver ICs / H-bridges (M1\u2013M6)",
+      "priority_rank": 22,
+      "recommended_action": "Verify all 6 IDs respond on a D-BUS scan, handle exposed electronics with ESD precautions, verify PSU polarity/voltage before power-on, and use inline current sensing (D-ELEC) to distinguish a shorted driver from an open bus fault.",
+      "risk_score": 18,
+      "severity": "critical",
+      "severity_score": 9,
+      "status": "inconclusive",
+      "summary": "An onboard H-bridge failure from ESD, overvoltage, or reversed polarity kills that servo and can short the shared bus rail down across all downstream joints (C-2); cannot be predicted visually without electrical/bus testing.",
+      "time_to_failure_estimate": "Unknown (random event-driven ESD/overvoltage fault; no wear clock)",
+      "ttf_bucket": "unknown",
+      "ttf_hours_min": 9999.0,
+      "ttf_rationale": "Semiconductor H-bridge burnout is triggered unpredictably by transient electrical overstress rather than cumulative mechanical cycles."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "135241 shows the Waveshare Bus Servo Adapter (A) V1.1 PCB physically intact with PWR LED lit and no scorch marks, but half-duplex TX/RX bus arbitration health requires live serial bus polling.",
+      "evidence_photos": [
+        "20261205_135241.jpg"
+      ],
+      "failure_mode_id": "E1-1",
+      "failure_mode_title": "Driver board \u2014 half-duplex circuit fails",
+      "joint": "base",
+      "likelihood_score": 2,
+      "part_id": "E1",
+      "part_name": "Waveshare Bus Servo Adapter (A) V1.1 half-duplex transceiver",
+      "priority_rank": 23,
+      "recommended_action": "Run a full D-BUS scan across IDs 1\u20136 to confirm zero simultaneous garbled/checksum-failed responses on all motors, and protect the exposed board from ESD and conductive bench debris.",
+      "risk_score": 16,
+      "severity": "high",
+      "severity_score": 8,
+      "status": "inconclusive",
+      "summary": "The Waveshare adapter board appears physically undamaged with power active in 135241, but half-duplex direction-control IC faults can only be detected functionally when every servo on the bus returns garbled traffic simultaneously (C-2).",
+      "time_to_failure_estimate": "Unknown (random IC/ESD failure; verify via D-BUS scan)",
+      "ttf_bucket": "unknown",
+      "ttf_hours_min": 9999.0,
+      "ttf_rationale": "Transceiver direction-control failure is a random electronic/ESD event rather than a time-dependent wearout mechanism."
+    },
+    {
+      "assessment_basis": "visual_suspected",
+      "confidence": "medium",
+      "cross_image_notes": "Motor housings sit tightly flush inside P3 (M2), P5 (M3), P7/P8 (M4/M5), and P9 (M6) across 132723, 132744, and 135715; only a minor visible idler-side clearance gap appears on M6 in 132808, and P2 (Base_motor_holder_SO101) inside the base underside has not been photographed.",
+      "evidence_photos": [
+        "20261205_132723.jpg",
+        "20261205_132744.jpg",
+        "20261205_132808.jpg",
+        "20261205_135715.jpg"
+      ],
+      "failure_mode_id": "P-4",
+      "failure_mode_title": "Press-fit/snap-fit loosening (motor pockets & unphotographed base holder P2)",
+      "joint": "all_joints",
+      "likelihood_score": 3,
+      "part_id": "P2, P3, P5, P7, P8, P9",
+      "part_name": "Printed motor pockets across Base (P2), Shoulder (P3), Upper arm (P5), Wrist (P7/P8), and Gripper (P9)",
+      "priority_rank": 24,
+      "recommended_action": "Perform an unpowered motor-rock/wiggle check on M6 inside P9 and all arm pockets (D-MAN), and capture the true base underside (E5) to inspect P2 pocket retention around M1.",
+      "risk_score": 15,
+      "severity": "medium",
+      "severity_score": 5,
+      "status": "inconclusive",
+      "summary": "Visible motor pockets on M2\u2013M6 currently seat squarely without splaying (aside from minor nominal idler-bearing clearance on M6 in 132808), while P2 inside the base underside remains unphotographed and physical pocket retention requires a manual rock test.",
+      "time_to_failure_estimate": "Medium-term (~150\u2013400 operating hrs; currently snug where visible)",
+      "ttf_bucket": "medium_term",
+      "ttf_hours_min": 150.0,
+      "ttf_rationale": "Snug PLA+ motor pockets typically loosen gradually only after hundreds of cyclic torque reversals and mild thermal relaxation."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "medium",
+      "cross_image_notes": "External silver output/idler bearing rings on M2, M3, and M6 appear concentric and parallel to their yokes (132719, 132723, 132752, 132808) with no gross shaft skew, but microscopic radial bushing wear requires physical and telemetry checks.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132752.jpg",
+        "20261205_132808.jpg"
+      ],
+      "failure_mode_id": "M-7",
+      "failure_mode_title": "Output shaft/bushing play",
+      "joint": "all_joints",
+      "likelihood_score": 3,
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "part_name": "STS3215 output shafts and radial bushings (M1\u2013M6)",
+      "priority_rank": 25,
+      "recommended_action": "Perform an unpowered radial wiggle test on each joint (D-MAN) and track held-setpoint Current_position variance in D-TEL to catch early bushing wear.",
+      "risk_score": 15,
+      "severity": "medium",
+      "severity_score": 5,
+      "status": "inconclusive",
+      "summary": "Visible servo bearing rings show no gross angular misalignment today, but radial bushing play caused by bracket side-loads cannot be quantified from static images and requires unpowered palpation and telemetry variance tracking.",
+      "time_to_failure_estimate": "Long-term (~350\u20131,200 operating hrs; rings visibly concentric today)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 350.0,
+      "ttf_rationale": "Shaft bushing wear progresses slowly over thousands of loaded cycles when brackets are properly aligned without gross axial skew."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "EEPROM IDs and calibration offsets reside in non-volatile servo memory and cannot be inspected visually.",
+      "evidence_photos": [],
+      "failure_mode_id": "M-6",
+      "failure_mode_title": "EEPROM/firmware corruption",
+      "joint": "all_joints",
+      "likelihood_score": 2,
+      "part_id": "M1, M2, M3, M4, M5, M6",
+      "part_name": "STS3215 EEPROM IDs and calibration offsets (M1\u2013M6)",
+      "priority_rank": 26,
+      "recommended_action": "Enforce write-then-read-back verification after any ID or calibration write (D-PROC), audit all IDs/offsets via D-BUS after reassembly, and record exact Batch D joint calibration values.",
+      "risk_score": 12,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "inconclusive",
+      "summary": "EEPROM ID or zero-offset corruption occurs from power loss during writes or ESD, producing wrong zero points or teleop desynchronization (C-7/C-8) detectable only via D-BUS/D-PROC audits.",
+      "time_to_failure_estimate": "Unknown (event-driven during EEPROM write/brownout or ESD)",
+      "ttf_bucket": "unknown",
+      "ttf_hours_min": 9999.0,
+      "ttf_rationale": "Non-volatile EEPROM corruption has no runtime mechanical wear clock and occurs primarily during interrupted calibration writes or power glitches."
+    },
+    {
+      "assessment_basis": "telemetry_or_functional_only",
+      "confidence": "low",
+      "cross_image_notes": "Servo bus IDs cannot be read from exterior photos; requires active D-BUS bus enumeration.",
+      "evidence_photos": [],
+      "failure_mode_id": "E4-3",
+      "failure_mode_title": "Duplicate motor ID on the bus",
+      "joint": "all_joints",
+      "likelihood_score": 2,
+      "part_id": "E4, M1, M2, M3, M4, M5, M6",
+      "part_name": "Daisy-chain bus ID table (IDs 1\u20136)",
+      "priority_rank": 27,
+      "recommended_action": "Execute a D-BUS bus scan confirming exactly six distinct IDs (1\u20136) answer cleanly with zero packet collisions and command each joint individually to verify 1-to-1 physical motion (D-PROC).",
+      "risk_score": 12,
+      "severity": "medium",
+      "severity_score": 6,
+      "status": "inconclusive",
+      "summary": "Two servos sharing one bus ID after a swap or reassembly cause colliding bus frames or simultaneous dual-joint motion (C-8); undetectable visually and must be cleared by a quick D-BUS enumeration scan.",
+      "time_to_failure_estimate": "Unknown (setup/reassembly event; verify via D-BUS scan)",
+      "ttf_bucket": "unknown",
+      "ttf_hours_min": 9999.0,
+      "ttf_rationale": "Duplicate IDs are purely a configuration/reassembly error rather than an operating wearout mode."
+    },
+    {
+      "assessment_basis": "visual_cleared",
+      "confidence": "high",
+      "cross_image_notes": "Batch-2 close-ups 135545, 135631, and especially 135650 definitively clear batch-1 uncertainty by showing all 4 silver Phillips pan-head perimeter screws seated flush AND the central horn retaining screw head fitted down inside the P10 access hole.",
+      "evidence_photos": [
+        "20261205_135650.jpg",
+        "20261205_135545.jpg",
+        "20261205_135631.jpg",
+        "20261205_132756.jpg"
+      ],
+      "failure_mode_id": "F1-1",
+      "failure_mode_title": "Horn screws back out (M6 gripper horn \u2014 all 4 perimeter + centre screw confirmed)",
+      "joint": "gripper",
+      "likelihood_score": 2,
+      "part_id": "M6, P10",
+      "part_name": "M6 gripper servo horn screws on Moving jaw (P10)",
+      "priority_rank": 28,
+      "recommended_action": "Add paint witness marks across the horn screw heads and P10 hub during routine maintenance (and verify the separate suspected P10 horn-plate hairline line in 135650).",
+      "risk_score": 6,
+      "severity": "low",
+      "severity_score": 3,
+      "status": "not_detected",
+      "summary": "All four silver Phillips perimeter screws and the central M6 horn-shaft retaining screw are visually confirmed present and cleanly seated in 135650, clearing missing-fastener risk at the gripper horn.",
+      "time_to_failure_estimate": "Long-term (~500+ operating hrs; all fasteners verified fitted)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 500.0,
+      "ttf_rationale": "With all four perimeter screws and the central spline screw properly fitted and flush, horn screw back-out is a slow long-term vibration maintenance item."
+    },
+    {
+      "assessment_basis": "visual_cleared",
+      "confidence": "high",
+      "cross_image_notes": "Multi-angle batch-1 and batch-2 photos plus raking-light macro 135643 confirm uniform ~0.2 mm FDM extrusion, intact diamond ventilation lattices, and tight seams across P1, P3, P4, P5, P6, P7, P8, and P9 with zero cracks or layer delamination.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132744.jpg",
+        "20261205_135643.jpg",
+        "20261205_135715.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation (primary links P1, P3\u2013P9 visually cleared)",
+      "joint": "all_joints",
+      "likelihood_score": 2,
+      "part_id": "P1, P3, P4, P5, P6, P7, P8, P9",
+      "part_name": "Primary 3D-printed structural links and brackets (excluding suspected P10 horn plate)",
+      "priority_rank": 29,
+      "recommended_action": "No structural repair needed on P1 or P3\u2013P9; continue routine raking-light checks after any collision or overload.",
+      "risk_score": 6,
+      "severity": "low",
+      "severity_score": 3,
+      "status": "not_detected",
+      "summary": "All primary structural PLA+ links and brackets (P1, P3, P4, P5, P6, P7, P8, and main body of P9) show crisp, well-bonded ~0.2 mm layers with no visible cracks, delamination, or print fractures.",
+      "time_to_failure_estimate": "Long-term (>1,000 operating hrs; structurally intact)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 1000.0,
+      "ttf_rationale": "Cleanly printed flat-oriented PLA+ structural links with zero visible defects have a long fatigue life under normal SO-101 manipulation loads."
+    },
+    {
+      "assessment_basis": "visual_cleared",
+      "confidence": "high",
+      "cross_image_notes": "Batch-2 square-on shot 135241 (and overview 135305, 135618) clearly shows the yellow jumper cap on the Waveshare Bus Servo Adapter (A) V1.1 seated on position B (USB~SERVO) with the red PWR LED lit\u2014completely clearing E1-2.",
+      "evidence_photos": [
+        "20261205_135241.jpg",
+        "20261205_135305.jpg",
+        "20261205_135618.jpg"
+      ],
+      "failure_mode_id": "E1-2",
+      "failure_mode_title": "Driver board \u2014 A/B jumper wrong position (visually cleared on B / USB~SERVO)",
+      "joint": "base",
+      "likelihood_score": 1,
+      "part_id": "E1",
+      "part_name": "Waveshare Bus Servo Adapter (A) V1.1 A/B channel jumper",
+      "priority_rank": 30,
+      "recommended_action": "No action needed; keep the yellow jumper seated on B (USB~SERVO) whenever controlling the arm over USB-C.",
+      "risk_score": 2,
+      "severity": "low",
+      "severity_score": 2,
+      "status": "not_detected",
+      "summary": "Photo 135241 directly confirms the yellow A/B channel jumper is correctly installed on position B (USB~SERVO) on the Waveshare adapter board, ruling out wrong-jumper bus isolation.",
+      "time_to_failure_estimate": "Long-term (cleared visually; >2,000 hrs unless manually moved)",
+      "ttf_bucket": "long_term",
+      "ttf_hours_min": 2000.0,
+      "ttf_rationale": "The jumper is verified in the correct USB-to-servo position and cannot fail on its own unless manually removed or bumped during handling."
+    }
+  ],
+  "compound_rollups": [
+    {
+      "compound_id": "C-1",
+      "title": "Single-joint motion loss",
+      "why": "Simplest case: one part family fails at one joint. Arm keeps the other 4-5 DOF.",
+      "risk_level": "high",
+      "max_risk_score": 64,
+      "soonest_ttf_hours": 0.5,
+      "highest_leaf_status": "confirmed",
+      "affected_parts": [
+        "C1, C2",
+        "E4, M1, M2, M5, M6",
+        "E4, P9, P8, P6, P5",
+        "M2, M3, M4, P5, P6, P8",
+        "M6, M2, P9, P10",
+        "P10, P9"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "E4-1",
+          "part_id": "E4, M1, M2, M5, M6",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~10\u201340 operating hrs; immediate cascading bus loss on snag)",
+          "summary": "Because SO-101's 3-pin daisy-chain carries both power and data, a snag or pull on the loose board->M1 loop hanging below the table edge (135241) drops all 6 servos simultaneously (C-2/C-3), while snags on the M2->M3 or M5->M6 loops drop all downstream joints."
+        },
+        {
+          "failure_mode_id": "E4-2",
+          "part_id": "E4, P9, P8, P6, P5",
+          "status": "confirmed",
+          "severity": "high",
+          "time_to_failure_estimate": "Immediate to short-term (10\u201350 full wrist/elbow cycles / 0.5\u20135 hrs)",
+          "summary": "The M5->M6 3-pin bus cable bypasses P9's integrated clip slot and arches loosely across the rotating wrist_roll seam (hugging sharp printed corners on P9/P8), while loose M3->M4 and M2->M3 loops protrude near the forearm/elbow yokes\u2014creating active pinch, wrap, and abrasion hazards across high-cycle joints."
+        },
+        {
+          "failure_mode_id": "F1-1",
+          "part_id": "M2, M3, M4, P5, P6, P8",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~10\u201350 operating hrs / 150\u2013600 cycles, highest risk on M2)",
+          "summary": "All four perimeter horn screws are confirmed present on M1\u2013M4, but presence and tightness of the central shaft-retaining screws on M2, M3, and M4 could not be verified visually in deep shadow, and no alignment witness marks exist to catch early back-out under cyclic gravity load."
+        },
+        {
+          "failure_mode_id": "M-9",
+          "part_id": "M6, M2, P9, P10",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~5\u201330 operating hrs; event-driven on hard-stop overtravel)",
+          "summary": "Bare PLA jaw faces without compliant pads close rigidly against each other or the table surface; without verified software travel and current limits, teleop over-closing or wrist-roll overtravel can drive M6 or arm joints into hard stops, risking simultaneous gear (M-1) and horn (M-2) damage."
+        },
+        {
+          "failure_mode_id": "P-1",
+          "part_id": "P10, P9",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~3\u201320 operating hrs / 50\u2013300 heavy grasps if crack confirmed)",
+          "summary": "Photo 135650 shows a sharp thin dark line running radially from the M6 centre access hole across the printed P10 horn web between the right-hand silver screws, alongside whitish scuffs/possible stress-whitening near the M6 pocket and jaw root across multiple views."
+        },
+        {
+          "failure_mode_id": "P-6",
+          "part_id": "C1, C2",
+          "status": "confirmed",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~2\u201320 operating hrs; event-driven on first collision)",
+          "summary": "C1 projects laterally from P9 as an unbraced ~3\u20134 mm PLA+ cantilever carrying C2 mounted on its front face (~5 mm further forward than CAD) with an unprotected lens and bare PCB edges right beside the jaws\u2014making it the primary strike point during table or workpiece collisions."
+        }
+      ],
+      "recommended_checks": [
+        "D-BUS: Full scan shows exactly one ID failing its checks while every other ID is nominal \u2014 isolate further with that joint's own leaf-level methods"
+      ]
+    },
+    {
+      "compound_id": "C-3",
+      "title": "Whole-arm power loss",
+      "why": "All 6 servos on an arm share one supply rail; a power-path fault drops holding torque at every joint simultaneously.",
+      "risk_level": "high",
+      "max_risk_score": 56,
+      "soonest_ttf_hours": 2.0,
+      "highest_leaf_status": "confirmed",
+      "affected_parts": [
+        "E1, P11",
+        "P1"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "E1-3",
+          "part_id": "E1, P11",
+          "status": "confirmed",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~2\u201320 operating hrs, or immediate on foot/chair snag)",
+          "summary": "The Waveshare driver board hangs off the rear edge of the table on P11 with both the white USB-C data cable and black DC barrel-jack power cord dropping vertically off the edge without strain relief, placing continuous bending stress and snag-tug exposure directly on the SMD USB-C receptacle and barrel-jack solder joints."
+        },
+        {
+          "failure_mode_id": "F3-1",
+          "part_id": "P1",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~2\u201315 operating hrs; immediate front lift on fast full-reach moves)",
+          "summary": "Two black Delixi C-clamps secure only the rear flanges of P1 at the table edge while both front flange mounting holes are empty; adequate for slow moves, but fast forward reaches or reverse dynamic deceleration can lift/rock the front flange, shift the base frame (C-9), or tug overhanging board cables (C-3)."
+        }
+      ],
+      "recommended_checks": [
+        "D-BUS / D-TEL: All 6 IDs on one arm go simultaneously non-responsive while D-HOST shows the USB connection itself still enumerated \u2014 distinguishes this from E1-1/E1-2"
+      ]
+    },
+    {
+      "compound_id": "C-6",
+      "title": "Thermal-overload shutdown mid-task",
+      "why": "Time-dependent cascade: no part is defective at task start, but a sustained near-stall hold trips thermal/overcurrent protection, and the resulting sag then damages otherwise-healthy parts.",
+      "risk_level": "high",
+      "max_risk_score": 49,
+      "soonest_ttf_hours": 2.0,
+      "highest_leaf_status": "confirmed",
+      "affected_parts": [
+        "C1, C2"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "P-6",
+          "part_id": "C1, C2",
+          "status": "confirmed",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~2\u201320 operating hrs; event-driven on first collision)",
+          "summary": "C1 projects laterally from P9 as an unbraced ~3\u20134 mm PLA+ cantilever carrying C2 mounted on its front face (~5 mm further forward than CAD) with an unprotected lens and bare PCB edges right beside the jaws\u2014making it the primary strike point during table or workpiece collisions."
+        }
+      ],
+      "recommended_checks": [
+        "D-TEL: Current temperature trending upward through a sustained hold, then Servo status bit2 trips and Current position freezes while Target position keeps changing"
+      ]
+    },
+    {
+      "compound_id": "C-9",
+      "title": "Structural base instability",
+      "why": "A low-level mounting fault imposes unplanned loads on every downstream joint at once, accelerating wear across the whole chain faster than normal use (feeds back into C-1 and C-4).",
+      "risk_level": "high",
+      "max_risk_score": 48,
+      "soonest_ttf_hours": 2.0,
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "P1"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "F3-1",
+          "part_id": "P1",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~2\u201315 operating hrs; immediate front lift on fast full-reach moves)",
+          "summary": "Two black Delixi C-clamps secure only the rear flanges of P1 at the table edge while both front flange mounting holes are empty; adequate for slow moves, but fast forward reaches or reverse dynamic deceleration can lift/rock the front flange, shift the base frame (C-9), or tug overhanging board cables (C-3)."
+        }
+      ],
+      "recommended_checks": [
+        "D-VIS: The same repeatable base-frame-offset check as F3-1, appearing together with an accelerated drift rate across multiple joints' D-TEL/D-VIS checks at once"
+      ]
+    },
+    {
+      "compound_id": "C-5",
+      "title": "Grasp / end-effector failure",
+      "why": "Failure confined to the last link, triggered by exceeding stall torque or impact force while gripping.",
+      "risk_level": "high",
+      "max_risk_score": 48,
+      "soonest_ttf_hours": 3.0,
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "M2, M3, M4, M5, M6",
+        "P10, P9"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "M-2",
+          "part_id": "M2, M3, M4, M5, M6",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Medium-term (~30\u2013120 operating hrs / 400\u20131,500 cycles)",
+          "summary": "No horn tilt or active spline separation is visible today, but unverified centre shaft screws on M2\u2013M4 and lack of alignment marks create latent risk of silent horn slip and lost motion feeding end-effector positional drift (C-4)."
+        },
+        {
+          "failure_mode_id": "P-1",
+          "part_id": "P10, P9",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~3\u201320 operating hrs / 50\u2013300 heavy grasps if crack confirmed)",
+          "summary": "Photo 135650 shows a sharp thin dark line running radially from the M6 centre access hole across the printed P10 horn web between the right-hand silver screws, alongside whitish scuffs/possible stress-whitening near the M6 pocket and jaw root across multiple views."
+        }
+      ],
+      "recommended_checks": [
+        "D-VIS: Task-level outcome check: object dropped or crushed",
+        "D-TEL: Current load spike on M6 at the moment of failure"
+      ]
+    },
+    {
+      "compound_id": "C-2",
+      "title": "Cascading bus failure",
+      "why": "The bus is one shared half-duplex daisy-chain. A fault anywhere propagates to every later motor ID, not just the one that failed.",
+      "risk_level": "moderate",
+      "max_risk_score": 40,
+      "soonest_ttf_hours": 10.0,
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "E4, M1, M2, M5, M6"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "E4-1",
+          "part_id": "E4, M1, M2, M5, M6",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~10\u201340 operating hrs; immediate cascading bus loss on snag)",
+          "summary": "Because SO-101's 3-pin daisy-chain carries both power and data, a snag or pull on the loose board->M1 loop hanging below the table edge (135241) drops all 6 servos simultaneously (C-2/C-3), while snags on the M2->M3 or M5->M6 loops drop all downstream joints."
+        }
+      ],
+      "recommended_checks": [
+        "D-BUS: Scan shows a contiguous run of IDs from some point to the end of the chain all non-responsive at once, not an isolated single ID"
+      ]
+    },
+    {
+      "compound_id": "C-7",
+      "title": "Leader-follower teleop mismatch",
+      "why": "Leader and follower deliberately use different gear ratios (follower all 1/345, leader mixed 1/147-1/191-1/345 for backdrivability). Any asymmetric drift or bus hiccup desyncs the mapping.",
+      "risk_level": "moderate",
+      "max_risk_score": 40,
+      "soonest_ttf_hours": 10.0,
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "E4, M1, M2, M5, M6"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "E4-1",
+          "part_id": "E4, M1, M2, M5, M6",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Short-term (~10\u201340 operating hrs; immediate cascading bus loss on snag)",
+          "summary": "Because SO-101's 3-pin daisy-chain carries both power and data, a snag or pull on the loose board->M1 loop hanging below the table edge (135241) drops all 6 servos simultaneously (C-2/C-3), while snags on the M2->M3 or M5->M6 loops drop all downstream joints."
+        }
+      ],
+      "recommended_checks": [
+        "D-TELEOP: Real-time comparison of the leader's commanded pose stream vs. the follower's achieved pose stream, flagged once divergence exceeds a tolerance band"
+      ]
+    },
+    {
+      "compound_id": "C-4",
+      "title": "Positional drift / silent miscalibration at end-effector",
+      "why": "Serial kinematic chain: small independent errors at each joint add up link by link, so the gripper shows the largest error even though no single joint is \"broken\".",
+      "risk_level": "moderate",
+      "max_risk_score": 35,
+      "soonest_ttf_hours": 30.0,
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "M2, M3, M4, M5, M6"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "M-2",
+          "part_id": "M2, M3, M4, M5, M6",
+          "status": "suspected",
+          "severity": "high",
+          "time_to_failure_estimate": "Medium-term (~30\u2013120 operating hrs / 400\u20131,500 cycles)",
+          "summary": "No horn tilt or active spline separation is visible today, but unverified centre shaft screws on M2\u2013M4 and lack of alignment marks create latent risk of silent horn slip and lost motion feeding end-effector positional drift (C-4)."
+        }
+      ],
+      "recommended_checks": [
+        "D-VIS: End-effector pose vs. external fiducial ground truth diverges gradually over many task cycles even though each joint's own D-TEL checks pass individually"
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    "Base underside (E5 true bottom view): 20261205_135712.jpg and 20261205_135715.jpg show the base side and top, leaving P2 (Base_motor_holder_SO101) retention and M1 bottom-side fasteners unphotographed.",
+    "Power supply (E3) and off-arm USB/host ends: the DC power brick rating label (7.4V/5V vs 12V, max current), mains/DC cable strain relief, and host USB port/hub topology are not photographed.",
+    "Horn-centre shaft screws on M2 (shoulder_lift), M3 (elbow_flex), and M4 (wrist_flex): straight-on shots (135443, 135500, 135407) confirm all 4 perimeter black Phillips screws on each joint, but deep shadow hides the central spline screw bores.",
+    "M6 horn-plate suspected hairline crack (20261205_135650.jpg): single-angle close-up shows a thin dark radial line from the centre hole toward the right edge that could be a crack or a stray fiber; requires wipe and two-angle macro confirmation.",
+    "Ruler-calibrated layer macros: 20261205_135631.jpg (P10 moving jaw) and 20261205_135643.jpg (P5 upper arm) lack a physical ruler/caliper in frame, keeping layer height at an estimated 0.2 +/- 0.05 mm.",
+    "Live servo telemetry, bus diagnostics, and thermal/manual checks (D-TEL, D-BUS, D-THERM, D-MAN, D-HOST): static photos cannot directly measure internal gear wear (M-1), magnetic encoder health (M-3), winding temperature (M-4), driver IC/half-duplex state (M-5, E1-1), EEPROM integrity (M-6), duplicate IDs (E4-3), PSU droop (E3-1), or radial bushing play (M-7)."
+  ],
+  "part_statuses": {
+    "P1": "suspected",
+    "P2": "inconclusive",
+    "P3": "confirmed",
+    "P4": "inconclusive",
+    "P5": "confirmed",
+    "P6": "confirmed",
+    "P7": "suspected",
+    "P8": "confirmed",
+    "P9": "confirmed",
+    "P10": "suspected",
+    "P11": "confirmed",
+    "C1": "confirmed",
+    "C2": "confirmed",
+    "M1": "suspected",
+    "M2": "confirmed",
+    "M3": "confirmed",
+    "M4": "suspected",
+    "M5": "confirmed",
+    "M6": "confirmed",
+    "E1": "confirmed",
+    "E2": "inconclusive",
+    "E3": "inconclusive",
+    "E4": "confirmed",
+    "F1": "inconclusive",
+    "F2": "inconclusive",
+    "F3": "not_visible"
+  }
+}

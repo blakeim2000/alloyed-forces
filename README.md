@@ -33,10 +33,10 @@ CONTRIBUTING.md     workstreams + how to pick one up
 cp .env.example .env            # fill in keys (never commit .env)
 
 # API  → http://localhost:8000  (docs at /docs)
-cd apps/api
-python -m venv .venv
+cd apps/api                      # Python 3.12 exactly (alloy-sdk does not install on 3.11/3.13)
+uv venv --python 3.12 .venv     # or: py -3.12 -m venv .venv
 .venv/Scripts/activate          # Windows; use `source .venv/bin/activate` on macOS/Linux
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 pytest -q
 

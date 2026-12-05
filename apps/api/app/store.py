@@ -12,6 +12,7 @@ class Store:
         self.failure_maps: dict[str, FailureMap] = {}
         self.syncs: dict[str, list[SyncEvent]] = defaultdict(list)
         self.diagnoses: dict[str, list[Diagnosis]] = defaultdict(list)
+        self.pushes: dict[str, list[dict]] = defaultdict(list)  # integration push receipts
 
 
 store = Store()

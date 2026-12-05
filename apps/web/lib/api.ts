@@ -1,5 +1,5 @@
 import type {
-  DashboardItem, Device, Diagnosis, FailureMap, FleetReport, IntegrationStatus, SyncEvent,
+  DashboardItem, Device, Diagnosis, FailureMap, FleetReport, IntegrationStatus, PushReceipt, SyncEvent,
 } from "./types";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -27,5 +27,6 @@ export const api = {
   integrations: () => req<IntegrationStatus[]>("/integrations"),
   artifactUrl: (id: string) => `${API_URL}/devices/${id}/artifact`,
   pushArtifact: (id: string, name: string) =>
-    req<unknown>(`/devices/${id}/integrations/${name}/push`, { method: "POST" }),
+    req<PushReceipt>(`/devices/${id}/integrations/${name}/push`, { method: "POST" }),
+  pushes: (id: string) => req<PushReceipt[]>(`/devices/${id}/integrations/pushes`),
 };

@@ -15,7 +15,7 @@ Search the code for `WORKSTREAM: <name>` to find its files.
 | 7 | **dashboard** | `routers/dashboard.py` | `app/dashboard/` | Severity × probability ranking, acknowledge/snooze, suggestions |
 | 8 | **debug** ("I have this problem") | `routers/debug.py` | `app/devices/[id]/debug/` | Guided follow-up questions, select component on twin, mark resolved |
 | 9 | **reports** | `routers/reports.py` | `app/reports/` | Time series, per-model fleet breakdown, MTBF, export |
-| 10 | **alloy-integration** | `integrations/alloy.py` | `app/integrations/` | MCP client, map TwinArtifact → Alloy, idempotent upsert |
+| 10 | **alloy-integration** | `integrations/alloy.py` | `components/IntegrationsPanel.tsx` | Done: push the artifact to Alloy Storage. Next: write syncs as `recording.mcap` so pushes become Alloy missions, and pull Alloy telemetry back with `alloy.sql` |
 | 11 | **antioch-integration** | `integrations/antioch.py` | `app/integrations/` | Push artifact for sim, pull sim results back as syncs |
 | 12 | **platform** | `store.py`, `main.py` | `lib/` | Real DB + migrations, auth/orgs, CI, deploy, generated TS types from OpenAPI |
 

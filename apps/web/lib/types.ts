@@ -41,3 +41,8 @@ export interface DashboardItem { device_id: string; device_name: string; suspect
 export interface FleetReport { device_count: number; diagnosis_count: number; top_failure_modes: [string, number][] }
 
 export interface IntegrationStatus { name: string; configured: boolean }
+
+export interface PushReceipt {
+  integration: string; path: string; prefix: string; files: string[];
+  bytes: number; pushed_at: string; app_url?: string;
+}

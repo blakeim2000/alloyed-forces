@@ -29,6 +29,16 @@ async def push(device_id: str, name: str) -> dict:
     if not integ.is_configured():
         raise HTTPException(400, f"{name} is not configured")
     try:
-        return await integ.push_artifact(artifact(device_id))
+        receipt = await integ.push_artifact(artifact(device_id))
     except NotImplementedError as e:
         raise HTTPException(501, str(e))
+    except Exception as e:  # SDK/network errors -> surface the message to the UI
+        raise HTTPException(502, f"{name} push failed: {type(e).__name__}: {e}")
+    store.pushes[device_id].append(receipt)
+    return receipt
+
+
+@router.get("/devices/{device_id}/integrations/pushes")
+def pushes(device_id: str) -> list[dict]:
+    get_device(device_id)
+    return list(reversed(store.pushes[device_id]))

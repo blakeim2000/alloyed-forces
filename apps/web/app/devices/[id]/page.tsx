@@ -6,6 +6,7 @@
  */
 import { use, useState } from "react";
 import { DeviceTabs } from "@/components/DeviceTabs";
+import { IntegrationsPanel } from "@/components/IntegrationsPanel";
 import { SuspectList } from "@/components/SuspectList";
 import { Todo } from "@/components/Todo";
 import { TwinViewer } from "@/components/TwinViewer";
@@ -38,6 +39,7 @@ export default function DevicePage({ params }: { params: Promise<{ id: string }>
         <button onClick={() => api.diagnose(id).then(setDiag)}>Diagnose from syncs</button>
         {diag && <SuspectList suspects={diag.suspects} limit={5} />}
       </div>
+      <IntegrationsPanel deviceId={id} />
       <Todo>live websocket sync stream, signal charts, component detail panel</Todo>
     </>
   );

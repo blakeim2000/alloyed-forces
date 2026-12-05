@@ -33,6 +33,20 @@
 
 Interactive docs are served at `http://localhost:8000/docs` while the API is running.
 
+## Alloy integration
+
+The app talks to Alloy through `alloy-sdk` (Storage API), authenticated with `ALLOY_API_KEY`. The Alloy MCP server is for AI agents and the app doesn't use it. Each push of a device writes one append-only folder:
+
+```
+uploads/sdk-uploads/alloyed-forces/<device_id>/v<failure_map_version>-<UTC timestamp>/
+  twin_artifact.json   full TwinArtifact
+  metadata.json        flat sidecar: device_id, robot_model, top_suspect, ...
+```
+
+- **Uploads can't be overwritten** (`overwrite=True` raises, and the SDK has no delete), so every push gets a new version folder. Delete old folders in the Alloy app under Storage → Data.
+- **Only `.mcap`, `.json` and `.yaml` files are accepted.** Only MCAP gets ingested into SQL tables or becomes a mission. When syncs are added as MCAP, type every JSON Schema leaf and never change a field's type afterwards, because all topics share one `data` struct per org.
+- **A file is read as a sidecar only if its name contains `metadata`.** Its keys appear as `sidecar.<key>` filters on MCAPs in the same folder or below.
+
 ## Open decisions
 
 - Database: Postgres vs SQLite to start. Time-series storage for syncs (Timescale?).

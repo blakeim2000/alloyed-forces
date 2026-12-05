@@ -6,6 +6,7 @@ const links = [
   ["/onboarding", "Add robot"],
   ["/reports", "Reports"],
   ["/integrations", "Integrations"],
+  ["/settings", "Settings"],
 ] as const;
 
 export function Nav() {

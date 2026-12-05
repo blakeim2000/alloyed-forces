@@ -3,7 +3,10 @@
 WORKSTREAM: alloy-integration
 
 How it works (alloy-sdk, Storage API — the MCP server is for agents, not this app):
-  - Auth: ALLOY_API_KEY (Storage -> Data -> API keys in the Alloy app).
+  - Auth: each workspace saves its own Alloy key on the Settings page
+    (Alloy app -> Storage -> Data -> API keys). The server's ALLOY_API_KEY is used
+    as a fallback only when ALLOW_SHARED_ALLOY_KEY=true, so visitors can't push
+    into the host's Alloy org by default.
   - Each push writes one folder to Storage at
         uploads/sdk-uploads/alloyed-forces/<device_id>/<version>/
     containing
@@ -31,7 +34,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..models import TwinArtifact
+from ..models import TwinArtifact, WorkspaceSettings
 from .base import Integration
 
 DEFAULT_DATA_URL = "https://data.usealloy.ai"
@@ -61,11 +64,29 @@ def sidecar_metadata(artifact: TwinArtifact) -> dict[str, str | int | float]:
 class AlloyIntegration(Integration):
     name = "alloy"
 
-    def _key(self) -> str | None:
-        return os.getenv("ALLOY_API_KEY") or None
+    def api_key(self, settings: WorkspaceSettings) -> str | None:
+        if settings.alloy_api_key:
+            return settings.alloy_api_key
+        if os.getenv("ALLOW_SHARED_ALLOY_KEY", "").lower() in ("1", "true", "yes"):
+            return os.getenv("ALLOY_API_KEY") or None
+        return None
 
-    def is_configured(self) -> bool:
-        return bool(self._key())
+    @staticmethod
+    def _storage():
+        try:
+            from alloy import storage
+        except ImportError as e:  # most often: venv is not Python 3.12
+            raise RuntimeError("alloy-sdk is not installed (it requires Python 3.12)") from e
+        return storage
+
+    def _connect(self, key: str):
+        return self._storage().async_connect(
+            api_key=key, base_url=os.getenv("ALLOY_DATA_URL", DEFAULT_DATA_URL))
+
+    async def verify(self, key: str) -> None:
+        """Cheap authenticated call so bad keys fail at save time, not at push time."""
+        async with self._connect(key) as store:
+            await store.list_files(path=ROOT_PATH, max_keys=1)
 
     def storage_path(self, artifact: TwinArtifact, now: datetime | None = None) -> str:
         now = now or datetime.now(timezone.utc)
@@ -84,19 +105,14 @@ class AlloyIntegration(Integration):
             out.append(p)
         return out
 
-    async def push_artifact(self, artifact: TwinArtifact) -> dict:
-        try:
-            from alloy import storage
-        except ImportError as e:  # most often: venv is not Python 3.12
-            raise RuntimeError("alloy-sdk is not installed (it requires Python 3.12)") from e
-
+    async def push_artifact(self, artifact: TwinArtifact, settings: WorkspaceSettings) -> dict:
+        key = self.api_key(settings)
+        if not key:
+            raise RuntimeError("no Alloy API key for this workspace")
         path = self.storage_path(artifact)
         with tempfile.TemporaryDirectory(prefix="alloy-push-") as tmp:
             self.write_bundle(artifact, Path(tmp))
-            async with storage.async_connect(
-                api_key=self._key(),
-                base_url=os.getenv("ALLOY_DATA_URL", DEFAULT_DATA_URL),
-            ) as store:
+            async with self._connect(key) as store:
                 result = await store.upload_folder(tmp, path=path, overwrite=False)
 
         return {

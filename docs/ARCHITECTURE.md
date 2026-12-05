@@ -2,8 +2,12 @@
 
 ## Components
 
-- **apps/api**: FastAPI. Owns the data model, all processing (mapping, failure trees, diagnosis), and integrations. Currently backed by an in-memory store (`app/store.py`), so restarting the API clears all data.
-- **apps/web**: Next.js App Router with react-three-fiber. Thin client over the API (`lib/api.ts`).
+- **apps/api**: FastAPI. Owns the data model, all processing (mapping, failure trees, diagnosis), and integrations. Data is stored in SQLite (`app/store.py`), one table of JSON records, in `DATA_DIR` along with uploaded photos.
+- **apps/web**: Next.js App Router with react-three-fiber. Thin client over the API (`lib/api.ts`). The browser only talks to `/api/*` on the web origin, and `app/api/[...path]/route.ts` forwards those requests to the API (`API_INTERNAL_URL`).
+
+## Workspaces (hacky multi-tenancy)
+
+There are no accounts. Each browser creates a random workspace ID (`lib/workspace.ts`) and sends it as `X-Workspace-Id`. Plain links use `?ws=` instead. Every record in the API is scoped to a workspace (`app/workspace.py` dependency). Holding the ID is the only access control, so the Settings page has a share link and a warning. Integration API keys are stored per workspace and are only ever returned masked. To add real auth later, replace the `workspace()` dependency and `lib/workspace.ts`. Nothing else needs to change.
 
 ## Data model (`apps/api/app/models.py`)
 
@@ -29,13 +33,16 @@
 | POST | `/devices/{id}/problems` | debug |
 | GET | `/dashboard/top-problems?limit=N` | dashboard |
 | GET | `/reports/fleet` | reports |
-| GET | `/integrations` · `/devices/{id}/artifact` · POST `/devices/{id}/integrations/{name}/push` | integrations |
+| GET | `/integrations` · `/devices/{id}/artifact` · POST `/devices/{id}/integrations/{name}/push` · GET `/devices/{id}/integrations/pushes` | integrations |
+| GET/PUT | `/settings` | per-workspace API keys (masked) |
+
+Every route except `/health` requires `X-Workspace-Id` (or `?ws=`).
 
 Interactive docs are served at `http://localhost:8000/docs` while the API is running.
 
 ## Alloy integration
 
-The app talks to Alloy through `alloy-sdk` (Storage API), authenticated with `ALLOY_API_KEY`. The Alloy MCP server is for AI agents and the app doesn't use it. Each push of a device writes one append-only folder:
+The app talks to Alloy through `alloy-sdk` (Storage API), authenticated with the workspace's own Alloy key, which is saved in Settings and checked against Alloy on save. The server's `ALLOY_API_KEY` is only a fallback, and only when `ALLOW_SHARED_ALLOY_KEY=true`. The Alloy MCP server is for AI agents and the app doesn't use it. Each push of a device writes one append-only folder:
 
 ```
 uploads/sdk-uploads/alloyed-forces/<device_id>/v<failure_map_version>-<UTC timestamp>/
@@ -49,8 +56,8 @@ uploads/sdk-uploads/alloyed-forces/<device_id>/v<failure_map_version>-<UTC times
 
 ## Open decisions
 
-- Database: Postgres vs SQLite to start. Time-series storage for syncs (Timescale?).
+- Database: SQLite JSON records work for the demo. Move to Postgres with real tables, and time-series storage for syncs, before scaling the API beyond one replica.
 - Background jobs for mapping and failure-map generation (RQ, Celery, or Arq).
-- Auth and multi-tenant orgs (fleets belong to orgs).
+- Real auth (Clerk, Auth.js or Supabase) to replace share-link workspaces. Encrypt stored API keys.
 - 3D assets: a URDF catalog for known models vs. reconstruction from photos.
 - Generating `web/lib/types.ts` from OpenAPI (`openapi-typescript`).

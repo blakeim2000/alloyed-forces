@@ -1,10 +1,11 @@
-"""WORKSTREAM: reports — problems over time + across the fleet."""
+"""WORKSTREAM: reports — problems over time + across the fleet (= this workspace)."""
 from collections import Counter
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from ..store import store
+from ..workspace import workspace
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
@@ -17,11 +18,12 @@ class FleetReport(BaseModel):
 
 
 @router.get("/fleet", response_model=FleetReport)
-def fleet() -> FleetReport:
+def fleet(ws: str = Depends(workspace)) -> FleetReport:
+    devices = store.list_devices(ws)
     c: Counter[str] = Counter()
-    for diags in store.diagnoses.values():
-        if diags:
-            c.update({s.title for s in diags[-1].suspects[:3]})
-    return FleetReport(device_count=len(store.devices),
-                       diagnosis_count=sum(len(d) for d in store.diagnoses.values()),
+    for dev in devices:
+        diag = store.latest_diagnosis(ws, dev.id)
+        if diag:
+            c.update({s.title for s in diag.suspects[:3]})
+    return FleetReport(device_count=len(devices), diagnosis_count=store.count_diagnoses(ws),
                        top_failure_modes=c.most_common(10))

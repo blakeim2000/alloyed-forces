@@ -17,9 +17,10 @@ export default function Integrations() {
       {data?.map((i) => (
         <div key={i.name} className="panel">
           <strong style={{ textTransform: "capitalize" }}>{i.name}</strong>{" "}
-          <span className="muted">{i.configured ? "configured" : "not configured: set its API key in .env"}</span>
+          <span className="muted">{i.configured ? "configured" : "not configured"}</span>
         </div>
       ))}
+      <p className="muted">Add or change API keys in <a href="/settings">Settings</a>. Push from a device page.</p>
       <Todo>connect flow, per-device push, push history</Todo>
     </>
   );

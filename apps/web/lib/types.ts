@@ -46,3 +46,9 @@ export interface PushReceipt {
   integration: string; path: string; prefix: string; files: string[];
   bytes: number; pushed_at: string; app_url?: string;
 }
+
+export interface WorkspaceSettingsView {
+  workspace_id: string;
+  alloy_api_key: string | null;    // masked, e.g. "ak_…903H"
+  antioch_api_key: string | null;
+}

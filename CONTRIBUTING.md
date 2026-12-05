@@ -17,7 +17,7 @@ Search the code for `WORKSTREAM: <name>` to find its files.
 | 9 | **reports** | `routers/reports.py` | `app/reports/` | Time series, per-model fleet breakdown, MTBF, export |
 | 10 | **alloy-integration** | `integrations/alloy.py` | `components/IntegrationsPanel.tsx` | Done: push the artifact to Alloy Storage. Next: write syncs as `recording.mcap` so pushes become Alloy missions, and pull Alloy telemetry back with `alloy.sql` |
 | 11 | **antioch-integration** | `integrations/antioch.py` | `app/integrations/` | Push artifact for sim, pull sim results back as syncs |
-| 12 | **platform** | `store.py`, `main.py` | `lib/` | Real DB + migrations, auth/orgs, CI, deploy, generated TS types from OpenAPI |
+| 12 | **platform** | `store.py`, `workspace.py`, `main.py` | `lib/`, `app/api/` proxy | Done: SQLite store, share-link workspaces, Railway deploy (`docs/DEPLOY.md`). Next: real auth, Postgres, encrypted keys, CI, generated TS types from OpenAPI |
 
 ## Ground rules
 

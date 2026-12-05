@@ -142,3 +142,17 @@ class TwinArtifact(BaseModel):
     device: Device
     failure_map: FailureMap
     latest_diagnosis: Diagnosis | None = None
+
+
+# ---------- Workspaces ----------
+
+class WorkspaceSettings(BaseModel):
+    """Per-workspace config. Stored server-side; keys are never returned unmasked."""
+    alloy_api_key: str | None = None
+    antioch_api_key: str | None = None
+
+
+def mask_key(key: str | None) -> str | None:
+    if not key:
+        return None
+    return f"{key[:3]}…{key[-4:]}" if len(key) > 8 else "…"

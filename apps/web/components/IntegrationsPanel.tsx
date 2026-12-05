@@ -26,12 +26,15 @@ export function IntegrationsPanel({ deviceId }: { deviceId: string }) {
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {integrations?.map((i) => (
           <button key={i.name} onClick={() => push(i.name)} disabled={!i.configured || busy !== null}
-            title={i.configured ? "" : "Set this integration's API key in .env"}>
+            title={i.configured ? "" : "Add an API key in Settings"}>
             {busy === i.name ? `Pushing to ${i.name}…` : `Push artifact to ${i.name}`}
           </button>
         ))}
         <a href={api.artifactUrl(deviceId)} target="_blank" rel="noreferrer" style={{ alignSelf: "center" }}>View artifact JSON</a>
       </div>
+      {integrations?.some((i) => !i.configured) && (
+        <p className="muted">Add API keys in <a href="/settings">Settings</a> to enable pushes.</p>
+      )}
       {err && <p className="muted">Error: {err}</p>}
       {pushes && pushes.length > 0 && (
         <table style={{ marginTop: 12 }}>

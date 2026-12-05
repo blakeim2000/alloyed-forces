@@ -1,9 +1,10 @@
-"""WORKSTREAM: dashboard — top-N likely problems across devices (things to address)."""
-from fastapi import APIRouter
+"""WORKSTREAM: dashboard — top-N likely problems across this workspace's devices."""
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from ..models import Suspect
 from ..store import store
+from ..workspace import workspace
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
@@ -15,13 +16,11 @@ class DashboardItem(BaseModel):
 
 
 @router.get("/top-problems", response_model=list[DashboardItem])
-def top_problems(limit: int = 10) -> list[DashboardItem]:
+def top_problems(limit: int = 10, ws: str = Depends(workspace)) -> list[DashboardItem]:
     items = []
-    for device_id, diags in store.diagnoses.items():
-        if not diags:
-            continue
-        dev = store.devices[device_id]
-        items += [DashboardItem(device_id=device_id, device_name=dev.name, suspect=s)
-                  for s in diags[-1].suspects]
+    for dev in store.list_devices(ws):
+        diag = store.latest_diagnosis(ws, dev.id)
+        if diag:
+            items += [DashboardItem(device_id=dev.id, device_name=dev.name, suspect=s) for s in diag.suspects]
     items.sort(key=lambda i: i.suspect.probability, reverse=True)
     return items[:limit]

@@ -24,6 +24,7 @@ apps/
   web/   Next.js + react-three-fiber: pages for each feature
 docs/
   ARCHITECTURE.md   data model, API surface, design decisions
+  DEPLOY.md         Railway deployment
 CONTRIBUTING.md     workstreams + how to pick one up
 ```
 
@@ -40,7 +41,11 @@ uv pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 pytest -q
 
-# Web  → http://localhost:3000
+# Web  → http://localhost:3000   (proxies /api/* to the API above)
 npm install                     # from repo root
 npm run dev:web
 ```
+
+There are no accounts. Each browser gets a private **workspace**, which you can share with a link from Settings. Users add their own Alloy API key in **Settings**.
+
+Deploying: see [docs/DEPLOY.md](docs/DEPLOY.md) (Railway, two services plus a volume).

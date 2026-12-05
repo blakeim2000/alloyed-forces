@@ -1,13 +1,11 @@
-from pathlib import Path
+from dotenv import find_dotenv, load_dotenv
 
-from dotenv import load_dotenv
-
-load_dotenv(Path(__file__).resolve().parents[3] / ".env")  # repo-root .env
+load_dotenv(find_dotenv(usecwd=True))  # nearest .env walking up from cwd (repo root locally)
 
 from fastapi import FastAPI  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from .routers import dashboard, debug, devices, diagnose, failure_map, integrations, onboarding, reports, sync  # noqa: E402
+from .routers import dashboard, debug, devices, diagnose, failure_map, integrations, onboarding, reports, settings, sync  # noqa: E402
 
 app = FastAPI(title="Alloyed Forces API", version="0.1.0")
 
@@ -18,7 +16,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (onboarding, devices, sync, failure_map, diagnose, dashboard, debug, reports, integrations):
+for r in (settings, onboarding, devices, sync, failure_map, diagnose, dashboard, debug, reports, integrations):
     app.include_router(r.router)
 
 

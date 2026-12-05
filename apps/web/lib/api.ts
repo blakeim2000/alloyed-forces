@@ -1,16 +1,25 @@
+import { getWorkspaceId } from "./workspace";
 import type {
-  DashboardItem, Device, Diagnosis, FailureMap, FleetReport, IntegrationStatus, PushReceipt, SyncEvent,
+  DashboardItem, Device, Diagnosis, FailureMap, FleetReport, IntegrationStatus, PushReceipt, SyncEvent, WorkspaceSettingsView,
 } from "./types";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Same-origin proxy (app/api/[...path]/route.ts) forwards to the FastAPI service.
+export const API_URL = "/api";
 
-async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, init);
-  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set("X-Workspace-Id", getWorkspaceId());
+  const res = await fetch(`${API_URL}${path}`, { ...init, headers });
+  if (!res.ok) {
+    const text = await res.text();
+    let msg = text;
+    try { msg = JSON.parse(text).detail ?? text; } catch {}
+    throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+  }
   return res.json() as Promise<T>;
 }
-const json = (body: unknown): RequestInit => ({
-  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+const json = (body: unknown, method = "POST"): RequestInit => ({
+  method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
 });
 
 export const api = {
@@ -25,7 +34,10 @@ export const api = {
   topProblems: (limit = 10) => req<DashboardItem[]>(`/dashboard/top-problems?limit=${limit}`),
   fleetReport: () => req<FleetReport>("/reports/fleet"),
   integrations: () => req<IntegrationStatus[]>("/integrations"),
-  artifactUrl: (id: string) => `${API_URL}/devices/${id}/artifact`,
+  artifactUrl: (id: string) => `${API_URL}/devices/${id}/artifact?ws=${getWorkspaceId()}`,
+  settings: () => req<WorkspaceSettingsView>("/settings"),
+  updateSettings: (body: { alloy_api_key?: string; antioch_api_key?: string }) =>
+    req<WorkspaceSettingsView>("/settings", json(body, "PUT")),
   pushArtifact: (id: string, name: string) =>
     req<PushReceipt>(`/devices/${id}/integrations/${name}/push`, { method: "POST" }),
   pushes: (id: string) => req<PushReceipt[]>(`/devices/${id}/integrations/pushes`),

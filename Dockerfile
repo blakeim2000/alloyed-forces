@@ -25,4 +25,6 @@ COPY apps/api/app api/app
 COPY --from=web /repo/apps/web/.next/standalone web/
 COPY --from=web /repo/apps/web/.next/static web/apps/web/.next/static
 COPY deploy/start.sh /srv/start.sh
+# Fallback: if Railway still has an old "npm start" start command, it lands here.
+COPY deploy/package.json /srv/package.json
 CMD ["bash", "/srv/start.sh"]

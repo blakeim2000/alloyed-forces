@@ -17,7 +17,7 @@
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const demo = { stash: null, ready: null, onboarded: false, synced: false, syncing: false, photosAdded: false, revealed: false, diagAnimated: false, forecastShown: false };
 const MEDIA = '../data/SO-ARM100/media/';
-const ALLOY_LOGO = `<span class="alloy-logo"><img src="assets/alloy-logo.png" alt="Alloy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>`;
+const ALLOY_LOGO = `<span class="alloy-logo"><img src="assets/alloy-logo.svg" alt="Alloy" onerror="this.parentNode.classList.add('fallback');this.remove()"></span>`;
 
 // ---------- empty starting state ----------
 state.fleet = [];

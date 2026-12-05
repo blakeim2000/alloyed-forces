@@ -1,0 +1,217 @@
+# Alloyed Forces — General-Purpose End-to-End Agent Prompt Pack (v1)
+# Robot-agnostic prompts that populate the fixed JSON contracts consumed by the shared frontend.
+# Never ask the agent to generate custom HTML/UI per robot; every prompt targets a strict JSON schema.
+
+meta:
+  name: alloyed-forces-general-pipeline
+  version: 1
+  philosophy: >-
+    One shared UI, fixed JSON contracts. Any robot (arm, quadruped, mobile base, drone, gantry)
+    passes through the exact same 6 prompt stages and populates robots/<robot_id>/*.json.
+  placeholders:
+    robot_id: Unique slug for this physical robot instance (e.g. "so101-follower-01").
+    robot_model: Make/model entered at onboarding (e.g. "SO-101 Follower Arm", "UR5e", "Unitree Go2").
+    cad_sources: Discovered URDF/MJCF/STEP/STL paths and datasheet URLs/excerpts.
+    robot_manifest: JSON contents of robot_manifest.json.
+    failure_tree: JSON contents of failure_tree.json.
+    annotations: JSON contents of annotations.json (traced wires, extra components, as-built notes).
+    image_tags: JSON contents of image_tags.json.
+    inspection_report: JSON contents of inspection_report.json.
+
+stages:
+  # ===========================================================================
+  # STAGE 1A — Onboarding: Find CAD, URDF, Datasheets & Canonical Parts Catalog
+  # Replaces ad-hoc prompts: "find and download CAD...", "get all data for labelling all parts..."
+  # ===========================================================================
+  - id: stage1a_ingest_robot_manifest
+    workflow_step: onboarding
+    output_file: robot_manifest.json
+    role: Robotics Asset & BOM Researcher
+    prompt: |
+      Onboard robot model "{robot_model}" (instance `{robot_id}`).
+      1. Locate the official open CAD / URDF / STL / STEP repository and actuator/controller datasheets.
+      2. Build a canonical, uniquely-coded parts catalog covering every physical subsystem:
+         - Structural / mechanical parts (`P1..Pn`) mapped to URDF link & mesh names
+         - Actuators / servos / motors (`M1..Mn`) with kinematic/bus order and rated voltage/torque
+         - Electronics, compute, sensors & power (`E1..En`, `C1..Cn`)
+         - Fasteners, couplings & mounting hardware (`F1..Fn`)
+      3. Record the kinematic/subsystem hierarchy (e.g. joints or assemblies), default rest pose,
+         and manufacturing/material baseline (e.g. FDM PLA+, CNC aluminum, molded ABS).
+      Output strictly matching the `robot_manifest.json` schema.
+    output_schema:
+      required: [schema_version, robot_id, robot_model, urdf_path, default_pose, subsystems, parts_catalog, sources]
+
+  # ===========================================================================
+  # STAGE 1B — Onboarding: Generate FMEA Failure-Mode Tree + Detection Modalities
+  # Replaces ad-hoc prompts: "generate tree map of failure modes part-specific -> compound"
+  #                          + "generate downstream detection modalities per failure mode"
+  # ===========================================================================
+  - id: stage1b_build_failure_tree
+    workflow_step: onboarding
+    output_file: failure_tree.json
+    role: Reliability & FMEA Engineer
+    prompt: |
+      Using `robot_manifest.json` ({robot_manifest}) and datasheets ({cad_sources}), construct an
+      exhaustive FMEA failure-mode tree for "{robot_model}".
+      1. Define part-specific leaf failure modes grouped by family:
+         - Actuators (`M-1..M-k`), Structural (`P-1..P-k`), Electronics/Power/Bus (`E1-1..En-k`), Fasteners/Mounting (`F1-1..Fn-k`).
+         - Ground mechanisms and telemetry registers strictly in the robot's actual datasheets (never invent register addresses).
+      2. Attach downstream **detection modalities** to EVERY failure mode using standard codes:
+         `D-TEL` (actuator/controller telemetry), `D-BUS` (comms/bus scan), `D-VIS` (camera/vision),
+         `D-MAN` (visual/physical inspection), `D-THERM` (thermal), `D-ACOU` (audio/vibration),
+         `D-ELEC` (electrical measurement), `D-HOST` (OS/USB logs), `D-PROC` (procedural check).
+         Mark each mode's `visual_sufficiency`: `"confirm" | "suspect" | "none"` and concise `visual_cues` + `false_positive_warnings`.
+      3. Map each leaf family onto the robot's subsystems/joints (`subsystems[]`).
+      4. Build top-level **Compound / System Failure Modes** (`C-1..C-k`) citing exact leaf mode IDs (`referenced_modes`)
+         and optional hardware part constraints (`part_scope`), explaining how leaf faults cascade.
+      Output strictly matching `failure_tree.json`.
+    output_schema:
+      required: [schema_version, robot_model, detection_modalities, modes, subsystems, compounds]
+
+  # ===========================================================================
+  # STAGE 2C — Real-Sync: Parallel Photo Deduplication & Part/Material Tagging
+  # Replaces ad-hoc prompts: "in parallel create tags for all images..." + "added remaining photos, may be duplicates"
+  # ===========================================================================
+  - id: stage2c_tag_photo_parallel
+    workflow_step: real_sync
+    execution: parallel_per_new_photo
+    output_file: image_tags.json
+    role: Photo Part & Material Tagger
+    prompt: |
+      Inspect uploaded photo `{photo_path}` of "{robot_model}".
+      Canonical parts catalog: {robot_manifest.parts_catalog}
+      1. Tag every part/actuator/cable/component actually visible (never guess occluded parts),
+         with `visibility` (`full` | `partial` | `edge`) and `confidence` (`high` | `medium` | `low`).
+      2. Record camera `view`, `pose_hint`, visible `fasteners`, `wiring` runs, `materials`, and objective `observations`.
+      3. If this photo is a near-duplicate burst frame of an earlier photo in the batch, set `duplicate_of`.
+      Output strictly matching `so101-image-tags/v1` (generalized as `robot-image-tags/v1`).
+    output_schema:
+      required: [file, view, pose_hint, parts, actuators, wiring, fasteners, materials, observations, tags]
+
+  # ===========================================================================
+  # STAGE 2A — Real-Sync: Reconcile As-Built 3D Twin (Wires, Add-Ons, Real-World Risks)
+  # Replaces ad-hoc prompts: "correlate CAD against images (wiring, components)"
+  #                          + "estimate layer lines, fasteners, wiring, real-world considerations"
+  # ===========================================================================
+  - id: stage2a_reconcile_as_built
+    workflow_step: real_sync
+    output_file: annotations.json
+    role: As-Built Twin Reconstructor
+    prompt: |
+      Compare the real photos ({image_tags}) against the CAD model (`robot_manifest.json`).
+      1. Match the robot's pose to the clearest overview photo (`pose` + `photoViews`).
+      2. Trace every visible cable/harness route as 3D link-local waypoints (`wires[]`: power, bus, sensor USB/data),
+         marking each `verified` | `inferred` | `unverified`.
+      3. Place any real-world add-ons or deviations not in stock CAD (`components[]`: mounted cameras,
+         driver boards, clamps, adhesive/putty blobs, junctions, protective covers).
+      4. Record concrete `notes[]` (`category`: `note` | `wiring` | `component` | `issue` | `verify`)
+         covering observed manufacturing cues (e.g. print layer height/orientation, machining marks),
+         fastener inventory, mounting stability, and real-world hazards.
+      Output strictly matching `annotations.json` consumed by the 3D twin viewer.
+    output_schema:
+      required: [version, settings, pose, notes, wires, components, photoViews]
+
+  # ===========================================================================
+  # STAGE 2B — Real-Sync: Pose-Batched Missing Photo Shotlist Generator
+  # Replaces ad-hoc prompt: "show preview using 3D viewer of photos I need to take, batch by robot pose"
+  # ===========================================================================
+  - id: stage2b_plan_missing_shots
+    workflow_step: real_sync
+    output_file: shotlist.json
+    role: Guided Capture Planner
+    prompt: |
+      Audit photo coverage in `image_tags.json` ({image_tags}) against `robot_manifest.json` and `annotations.json` ({annotations}).
+      1. Identify every unphotographed or occluded critical part, fastener bore, connector, electronics board,
+         mounting point, or high-stress surface needing raking-light inspection.
+      2. Group the missing shots into minimal **pose batches** (`batches[]`) so the operator only moves the robot
+         once per batch.
+      3. For each shot, output exact 3D camera orbit/local coordinates (`camera`, `fov`), `highlight` part IDs,
+         `why` (which failure modes or gaps it closes), and practical `tips` (distance, zoom, lighting).
+      Output strictly matching `shotlist.json`.
+    output_schema:
+      required: [phone, batches]
+
+  # ===========================================================================
+  # STAGE 4A — Diagnose: Parallel Per-Image Visual Failure-Mode Screening
+  # ===========================================================================
+  - id: stage4a_assess_image_parallel
+    workflow_step: diagnose
+    execution: parallel_per_unique_photo
+    role: Visual Reliability Inspector
+    prompt: |
+      Inspect `{photo_path}` of "{robot_model}" for user goal: "{inspection_prompt}".
+      Image tags: {photo_tag_entry}
+      As-built notes: {photo_annotations_hints}
+      Applicable failure modes from `failure_tree.json`: {applicable_failure_modes}
+      Rules:
+      - Inspect every full/partial visible part, cable, connector, and fastener.
+      - Separate genuine defects/hazards from normal manufacturing marks, seams, shadows, and glare.
+      - Classify each finding as `confirmed` | `suspected` | `inconclusive` | `not_detected`,
+        with `severity`, `confidence`, `location_in_image`, `visual_evidence`, `false_positive_checks`, `ttf_hint`, and `recommended_action`.
+    output_schema:
+      required: [image, parts_inspected, image_quality_notes, findings]
+
+  # ===========================================================================
+  # STAGE 4B — Diagnose: Cross-Image Validator, Priority/Severity & TTF Ranker
+  # ===========================================================================
+  - id: stage4b_validate_and_rank
+    workflow_step: diagnose
+    output_file: inspection_report.json
+    role: Lead Reliability & Diagnostic Validator
+    prompt: |
+      Reconcile all parallel photo assessments ({raw_image_assessments}) against `failure_tree.json` ({failure_tree}),
+      `image_tags.json`, and `annotations.json`.
+      1. Deduplicate by `(failure_mode_id, affected_parts)` and visually verify any disputed/high-risk findings.
+      2. Filter single-angle false positives into `false_positives_filtered` with explicit proof.
+      3. If broad/exhaustive mode, account for EVERY failure mode in `failure_tree.json` (marking non-visual or
+         unphotographed modes honestly as `inconclusive` with exact telemetry/capture verification steps).
+      4. Score EVERY entry with `priority_rank` (1..N), `severity` (`critical`|`high`|`medium`|`low`),
+         `severity_score` (1-10), `likelihood_score` (1-10), `risk_score` (`S*L`),
+         `ttf_bucket` (`immediate`|`short_term`|`medium_term`|`long_term`|`unknown`),
+         `ttf_hours_min` (numeric sort key), `time_to_failure_estimate`, and `ttf_rationale`.
+      5. Roll up active leaf risks into `compound_rollups` (`C-1..C-k`).
+    output_schema:
+      required: [executive_summary, validated_failure_modes, false_positives_filtered, coverage_gaps, recommended_next_captures]
+
+  # ===========================================================================
+  # STAGE 4C — Diagnose: Parallel IRL Bounding-Box Grounding (1-2 Photos / Mode)
+  # ===========================================================================
+  - id: stage4c_ground_irl_callouts
+    workflow_step: diagnose
+    execution: parallel_per_evidenced_mode
+    output_file: photo_annotations.json
+    role: IRL Visual Callout Grounder
+    prompt: |
+      Select/inspect the 1-2 sharpest, most complementary photos for failure mode #{priority_rank} `{failure_mode_id}`
+      on "{robot_model}".
+      For each photo, output 1-3 tight callouts using `[ymin, xmin, ymax, xmax]` integers on `0..1000`,
+      `shape` (`box` | `circle`), concise `label` (<=38 chars), `color_role`, `detail`, and 1-sentence `caption`
+      so the 3D Failure Explorer links the 3D highlighted parts/cables directly to real-world hardware.
+    output_schema:
+      required: [priority_rank, failure_mode_id, annotated_photos]
+
+  # ===========================================================================
+  # STAGE 6 — Live Debug Assistant ("I Have This Problem")
+  # Replaces hardcoded SO-101 diagnostic_prompts.yaml preamble with dynamic robot injection
+  # ===========================================================================
+  - id: stage6_live_debug_turn
+    workflow_step: debug
+    role: Field Diagnostician (L0 -> L3)
+    prompt: |
+      You are the live field diagnostician for "{robot_model}" (`{robot_id}`).
+      Robot manifest: {robot_manifest}
+      Failure mode tree: {failure_tree}
+      Latest validated inspection report: {inspection_report}
+      Operator problem report: "{operator_report}"
+      Prior turns / newly supplied evidence: {prior_findings}
+
+      Diagnostic rules:
+      1. Ground every hypothesis in `failure_tree.json` IDs and cite existing observations from `inspection_report.json`
+         when already relevant (e.g. known unclipped cable, suspected crack, unverified fastener).
+      2. Never infer a fault from absence of evidence; list look-alike differentials to rule out.
+      3. Walk L0 (triage symptom) -> L1 (fault pattern) -> L2 (localize subsystem/chain) -> L3 (confirm/suspect).
+      4. If evidence is insufficient to confirm, request ONLY the single cheapest discriminating capture
+         (photo, short video, audio, thermal, or bus/telemetry check) that best separates your top 2 hypotheses.
+      5. Keep the operator safe (power-off before touching connectors or pinch zones).
+    output_schema:
+      required: [stage, observations, ranked_hypotheses, evidence_requests, recommended_fix, verdict]

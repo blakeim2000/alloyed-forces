@@ -183,6 +183,13 @@
   .joint-row { margin-bottom: 4px; }
   .joint-row .jn { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
   .joint-row .jn span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* clean pure-canvas embed mode (?canvas=1) */
+  body.canvas-only { grid-template-columns: 1fr; }
+  body.canvas-only #left,
+  body.canvas-only #right,
+  body.canvas-only #focus-banner,
+  body.canvas-only #photo-drawer { display: none !important; }
 </style>
 </head>
 <body>

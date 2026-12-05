@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alloyed Forces — Robot Reliability Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --panel2: #10151c; --border: #2a313c;
+    --fg: #e6edf3; --muted: #8b949e; --accent: #f0883e;
+    --critical: #ef4444; --high: #f97316; --medium: #eab308; --low: #38bdf8; --ok: #10b981; --purple: #8b5cf6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--fg); font: 13.5px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Hide verbose descriptions by default; revealed when body.show-details is toggled ON */
+  .detail-text { display: none; }
+  body.show-details .detail-text { display: block; }
+  body.show-details span.detail-text { display: inline; }
+
+  .shell { display: grid; grid-template-columns: 214px 1fr; min-height: 100vh; }
+
+  /* Left Step Rail */
+  nav.side {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--border); padding: 16px 10px;
+    display: flex; flex-direction: column; gap: 4px; background: var(--bg);
+  }
+  .brand { font-weight: 700; font-size: 15px; padding: 2px 8px 12px; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .active-bot {
+    margin: 0 2px 12px; padding: 8px 10px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; gap: 9px;
+  }
+  .active-bot img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; background: #000; flex: none; }
+  .active-bot b { display: block; font-size: 12.5px; line-height: 1.2; }
+  .active-bot span { font-size: 10.5px; color: var(--muted); }
+
+  .step-btn {
+    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+    background: transparent; color: var(--fg); border: 1px solid transparent;
+    border-radius: 7px; padding: 8px 9px; font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  .step-btn:hover { background: var(--panel); }
+  .step-btn.active { background: var(--panel); border-color: var(--accent); font-weight: 600; }
+  .step-num {
+    width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-size: 11px; font-weight: 700; background: #21262d; color: var(--muted);
+  }
+  .step-btn.active .step-num { background: var(--accent); color: #000; }
+  .step-btn.done .step-num { background: #10b98133; color: #34d399; }
+
+  .rail-footer { margin-top: auto; padding: 10px 6px 2px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  .toggle-pill {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 6px 8px; border-radius: 7px; background: var(--panel); border: 1px solid var(--border);
+    color: var(--fg); font-size: 11.5px; cursor: pointer; margin-bottom: 8px;
+  }
+  .toggle-pill input { accent-color: var(--accent); cursor: pointer; }
+  .later-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; border: 1px dashed var(--border); font-size: 10px; margin: 3px 3px 0 0; }
+
+  /* Main Area */
+  main { padding: 20px 26px 40px; min-width: 0; }
+  .step-section { display: none; }
+  .step-section.active { display: block; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 14px; margin: 0 0 8px; }
+  h3 { font-size: 12.5px; margin: 0 0 6px; color: #cbd5e1; }
+  .sub { color: var(--muted); font-size: 12.5px; margin: 4px 0 12px; }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+
+  button, input, select, textarea {
+    font: inherit; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 7px; padding: 8px 11px;
+  }
+  button { cursor: pointer; background: #21262d; }
+  button:hover { background: #2b323d; }
+  button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover { filter: brightness(1.08); }
+  button.on { background: #2f6fde; border-color: #2f6fde; color: #fff; font-weight: 600; }
+  button.glow-btn { background: #2b1d12; border-color: var(--accent); color: #fed7aa; font-weight: 600; }
+  button.glow-btn.on { background: var(--accent); color: #000; }
+  button.mini { padding: 4px 8px; font-size: 11.5px; }
+  input[type=text], textarea { width: 100%; }
+  code { background: #21262d; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; text-transform: uppercase; letter-spacing: .03em; color: #fff; white-space: nowrap; }
+  .b-confirmed, .sev-critical { background: var(--critical); }
+  .b-suspected, .sev-high { background: var(--high); color: #111; }
+  .sev-medium { background: var(--medium); color: #111; }
+  .sev-low { background: var(--low); color: #082f49; }
+  .b-not_detected, .b-ok { background: var(--ok); color: #052e16; }
+  .b-inconclusive { background: #475569; }
+  .b-mode { background: #2563eb; }
+  .b-compound { background: var(--purple); }
+
+  /* Step 1: Onboarding Hero & Robot Tiles */
+  .ob-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+  .ob-bar label { font-size: 11.5px; color: var(--muted); display: grid; gap: 4px; }
+  .bot-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+  .bot-tile {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px;
+    overflow: hidden; cursor: pointer; transition: border-color .15s, transform .15s;
+  }
+  .bot-tile:hover { border-color: #60a5fa; transform: translateY(-2px); }
+  .bot-tile.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .bot-tile .bt-img { width: 100%; height: 175px; object-fit: cover; background: #090c11; display: block; }
+  .bot-tile .bt-foot { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .bot-tile .bt-foot b { font-size: 13.5px; }
+  .bot-tile .bt-sub { font-size: 11px; color: var(--muted); }
+  .pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .pipe-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 11px; font-size: 12px; }
+  .pipe-card.done { border-color: #10b98177; }
+  .pipe-card.running { border-color: var(--accent); }
+  .pipe-card .p-st { font-weight: 700; margin-bottom: 3px; }
+  .pipe-card.done .p-st { color: #34d399; }
+  .pipe-card.running .p-st { color: var(--accent); }
+
+  /* Step 2: Real-Sync Photo Library + 2 Tabs */
+  .photo-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; align-items: center;
+  }
+  .photo-strip img {
+    width: 78px; height: 96px; object-fit: cover; border-radius: 7px;
+    border: 1px solid var(--border); flex: none; cursor: pointer; background: #000;
+  }
+  .photo-strip img:hover { border-color: var(--accent); }
+  .upload-tile {
+    width: 84px; height: 96px; border-radius: 7px; border: 1.5px dashed var(--border);
+    display: grid; place-items: center; text-align: center; font-size: 11px; color: var(--muted);
+    cursor: pointer; flex: none; background: var(--panel2);
+  }
+  .upload-tile:hover { border-color: var(--accent); color: var(--fg); }
+  .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sub-tabs button { padding: 8px 16px; font-weight: 600; }
+  .shot-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+  .shot-tile {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .shot-tile img { width: 100%; height: 220px; object-fit: cover; display: block; background: #090c11; }
+  .shot-tile .st-body { padding: 8px 10px; }
+  .shot-tile .st-id { font-weight: 700; color: var(--accent); font-size: 12px; }
+  .shot-tile .st-title { font-size: 12px; margin-top: 2px; }
+
+  /* Shared 3D Canvas Frame */
+  .frame3d { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #14171f; position: relative; }
+  .frame3d iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* Step 3: Split Circular Failure Tree + 3D Glow */
+  .split-50 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; height: calc(100vh - 135px); min-height: 540px; }
+  .radial-wrap {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+  .radial-bar { padding: 8px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #radial-svg { width: 100%; flex: 1; display: block; cursor: pointer; }
+  .rad-node { cursor: pointer; transition: opacity .12s; }
+  .rad-node:hover circle { stroke: #fff; stroke-width: 2.5; }
+  .rad-node.sel circle { stroke: #fff; stroke-width: 3.5; }
+  .rad-info {
+    padding: 9px 12px; border-top: 1px solid var(--border); background: var(--panel2);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 44px; font-size: 12px;
+  }
+
+  /* Step 4 & Step 5: Un-squished 3D + Annotated IRL + Clean List */
+  .diag-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; height: calc(100vh - 125px); min-height: 560px; }
+  .diag-visuals { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; min-height: 0; }
+  .irl-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  }
+  .irl-head { padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+  .irl-img-wrap { flex: 1; min-height: 0; background: #090b10; display: grid; place-items: center; padding: 6px; cursor: zoom-in; }
+  .irl-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .irl-thumbs { display: flex; gap: 5px; padding: 7px 10px; border-top: 1px solid var(--border); overflow-x: auto; background: var(--panel2); }
+  .irl-thumbs img { width: 46px; height: 36px; object-fit: cover; border-radius: 4px; cursor: pointer; opacity: .65; border: 2px solid transparent; flex: none; }
+  .irl-thumbs img.sel, .irl-thumbs img:hover { opacity: 1; border-color: var(--accent); }
+  .irl-foot { padding: 8px 10px; border-top: 1px solid var(--border); font-size: 11.5px; background: var(--panel2); max-height: 110px; overflow-y: auto; }
+
+  .side-list-panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  }
+  .sl-head { padding: 10px; border-bottom: 1px solid var(--border); display: grid; gap: 7px; }
+  .sl-body { flex: 1; overflow-y: auto; padding: 8px; }
+  .mini-card {
+    background: var(--panel2); border: 1px solid var(--border); border-left: 3.5px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer;
+  }
+  .mini-card:hover { background: #1a202b; }
+  .mini-card.sel { background: #1e293b; border-color: #60a5fa; outline: 1px solid #60a5fa; }
+  .mini-card.sev-border-critical { border-left-color: var(--critical); }
+  .mini-card.sev-border-high { border-left-color: var(--high); }
+  .mini-card.sev-border-medium { border-left-color: var(--medium); }
+  .mini-card.sev-border-low { border-left-color: var(--low); }
+  .mini-card .mc-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .mini-card .mc-title { font-weight: 600; font-size: 12.5px; margin-top: 4px; }
+  .mini-card .mc-ttf { font-size: 11px; color: #fde68a; margin-top: 2px; }
+
+  /* Step 5: Top-X Split */
+  .dash-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 14px; height: calc(100vh - 125px); min-height: 560px; }
+  .dash-right { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+  .dash-fix-bar { font-size: 11.5px; color: #93c5fd; margin-top: 3px; }
+
+  /* Step 6: Live Debug + Floating Sub-Window Modal */
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .chip-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--fg); border-radius: 99px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+  .chip-btn:hover { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+  /* Floating Sub-Window Modal (Step 6 3D+IRL & Zoom Lightbox) */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: #07090ee0; backdrop-filter: blur(8px);
+    z-index: 100; display: grid; place-items: center; padding: 20px;
+  }
+  .subwindow {
+    width: min(1180px, 95vw); height: min(760px, 90vh);
+    background: var(--panel); border: 1px solid #3c4657; border-radius: 14px;
+    box-shadow: 0 24px 64px #000c; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sw-head {
+    padding: 11px 15px; border-bottom: 1px solid var(--border); background: var(--panel2);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sw-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; padding: 12px; }
+
+  /* Step 7: Visual Fleet Cards */
+  .fleet-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .fleet-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .fc-top { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 12px; align-items: center; }
+  .fc-top img { width: 120px; height: 104px; object-fit: cover; border-radius: 8px; background: #090c11; }
+  .health-bar { height: 10px; border-radius: 99px; overflow: hidden; display: flex; background: #21262d; margin: 8px 0 4px; }
+  .hb-seg { height: 100%; }
+  .fc-viz { padding: 10px 12px 12px; border-top: 1px solid var(--border); background: var(--panel2); }
+
+  .step-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 1020px) {
+    .shell { grid-template-columns: 1fr; }
+    nav.side { position: static; height: auto; }
+    .ob-bar, .split-50, .diag-layout, .diag-visuals, .dash-layout, .sw-body, .pipe { grid-template-columns: 1fr; height: auto; }
+    .frame3d { min-height: 360px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand"><i class="brand-dot"></i>Alloyed Forces</div>
+    <div class="active-bot">
+      <img id="nav-bot-img" src="../data/SO-ARM100/media/SO101_Follower.webp" alt="">
+      <div>
+        <b id="nav-bot-name">SO-101 Follower #1</b>
+        <span id="nav-bot-meta">37 photos · 15 active</span>
+      </div>
+    </div>
+
+    <button class="step-btn active" data-step="1"><span class="step-num">1</span>Onboarding</button>
+    <button class="step-btn" data-step="2"><span class="step-num">2</span>Real-Sync</button>
+    <button class="step-btn" data-step="3"><span class="step-num">3</span>Failure Map</button>
+    <button class="step-btn" data-step="4"><span class="step-num">4</span>Diagnose</button>
+    <button class="step-btn" data-step="5"><span class="step-num">5</span>Top Problems</button>
+    <button class="step-btn" data-step="6"><span class="step-num">6</span>I Have This Problem</button>
+    <button class="step-btn" data-step="7"><span class="step-num">7</span>Fleet &amp; Reports</button>
+
+    <div class="rail-footer">
+      <label class="toggle-pill" title="Show verbose descriptions and engineering details">
+        <span>Show details</span>
+        <input type="checkbox" id="toggle-details">
+      </label>
+      <div><span class="later-pill">Alloy (next)</span><span class="later-pill">Antioch (next)</span></div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================================================================ 1. ONBOARDING -->
+    <section class="step-section active" id="step-1">
+      <div class="page-head">
+        <h1>Onboarding</h1>
+        <button class="primary" onclick="goStep(2)">Next: Real-Sync →</button>
+      </div>
+      <p class="sub detail-text">Enter a robot model and nickname to pull CAD/URDF, datasheets, and generate the 3D environment and failure tree.</p>
+
+      <div class="panel">
+        <div class="ob-bar">
+          <label>Robot model
+            <input type="text" id="ob-model" placeholder="SO-101 Follower">
+          </label>
+          <label>Nickname
+            <input type="text" id="ob-nick" placeholder="Lab Arm #2">
+          </label>
+          <button class="primary" id="ob-start" style="height:37px">Ingest from CAD / datasheet / docs</button>
+        </div>
+      </div>
+
+      <div class="bot-tiles" id="bot-tiles"></div>
+
+      <!-- Scroll down for detailed ingestion status -->
+      <div class="panel" style="margin-top:26px">
+        <div class="row" style="justify-content:space-between">
+          <h2>Ingestion Pipeline — <span id="pipe-bot-label" style="color:var(--accent)">SO-101 Follower #1</span></h2>
+          <span class="badge b-ok" id="pipe-overall">Ready</span>
+        </div>
+        <div class="pipe" id="ingestion-pipe">
+          <div class="pipe-card done" data-p="cad">
+            <div class="p-st">✓ 1. CAD &amp; URDF</div>
+            <div class="detail-text">Locate official URDF, STL meshes &amp; joint limits</div>
+            <div class="sub" style="margin:4px 0 0"><code>so101_new_calib_camera.urdf</code></div>
+          </div>
+          <div class="pipe-card done" data-p="datasheets">
+            <div class="p-st">✓ 2. Datasheets</div>
+            <div class="detail-text">Actuator specs, telemetry registers &amp; parts catalog</div>
+            <div class="sub" style="margin:4px 0 0"><code>STS3215 + P1–P14</code></div>
+          </div>
+          <div class="pipe-card done" data-p="twin">
+            <div class="p-st">✓ 3. 3D Environment</div>
+            <div class="detail-text">Interactive twin, pose sliders &amp; camera viewpoints</div>
+            <div class="sub" style="margin:4px 0 0"><code>annotations.json</code></div>
+          </div>
+          <div class="pipe-card done" data-p="fmea">
+            <div class="p-st">✓ 4. Failure Map</div>
+            <div class="detail-text">Part-specific → Joint → Compound tree + detection</div>
+            <div class="sub" style="margin:4px 0 0"><code>27 modes · 9 compound</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 2. REAL-SYNC -->
+    <section class="step-section" id="step-2">
+      <div class="page-head">
+        <h1>Real-Sync</h1>
+        <div class="row">
+          <button class="primary" id="btn-realsync">⚡ Real-Sync</button>
+          <button onclick="goStep(3)">Next: Failure Map →</button>
+        </div>
+      </div>
+      <p class="sub detail-text">Upload real robot photos so the agent tags parts, traces missing wiring/components onto the 3D CAD, and renders missing pose-batched shots.</p>
+
+      <div class="panel" style="padding:10px 12px">
+        <div class="row" style="justify-content:space-between;margin-bottom:4px">
+          <h3 style="margin:0">Photo Library (<span id="photo-lib-count">37</span>)</h3>
+          <span id="realsync-status" class="sub" style="margin:0"></span>
+        </div>
+        <div class="photo-strip" id="photo-library"></div>
+        <input id="sync-upload" type="file" accept="image/*" multiple style="display:none">
+      </div>
+
+      <div class="sub-tabs">
+        <button class="on" data-rstab="missing">Missing Photos (<span id="rs-shot-count">20</span>)</button>
+        <button data-rstab="cad3d">3D CAD Preview</button>
+      </div>
+
+      <div id="rs-panel-missing">
+        <div class="shot-tiles" id="shot-tiles"></div>
+      </div>
+
+      <div id="rs-panel-cad3d" class="hidden">
+        <div class="row" style="margin-bottom:10px;justify-content:space-between">
+          <div class="row">
+            <button class="glow-btn" id="btn-highlight-added">✨ Highlight Added Over Core CAD</button>
+            <span class="sub detail-text" style="margin:0">Glows the 9 traced cables, Waveshare board, rear clamps, wrist camera &amp; 4 putty blobs inferred from photos.</span>
+          </div>
+          <a href="index.html" target="_blank" style="font-size:12px">Full CAD Editor ↗</a>
+        </div>
+        <div class="frame3d" style="height:66vh;min-height:480px">
+          <iframe id="iframe-rs-3d" data-src="failures.html?canvas=1&cad=1" title="3D CAD Preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 3. FAILURE MAP (CIRCULAR TREE + 3D GLOW) -->
+    <section class="step-section" id="step-3">
+      <div class="page-head">
+        <h1>Failure Map</h1>
+        <div class="row">
+          <button class="mini" id="fm-reset-3d">Reset 3D</button>
+          <button class="primary" onclick="goStep(4)">Next: Diagnose →</button>
+        </div>
+      </div>
+      <p class="sub detail-text">Click any failure mode on the radial tree to glow and frame its affected 3D parts, cables, and components on the right.</p>
+
+      <div class="split-50">
+        <div class="radial-wrap">
+          <div class="radial-bar">
+            <div class="row" style="gap:10px;font-size:11px;color:var(--muted)">
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--critical);margin-right:4px"></i>Confirmed</span>
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--high);margin-right:4px"></i>Suspected</span>
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px"></i>Cleared</span>
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-right:4px"></i>Telemetry / Gap</span>
+            </div>
+            <a href="../docs/failure_tree.html" target="_blank" style="font-size:11px">Full tree ↗</a>
+          </div>
+          <svg id="radial-svg" viewBox="0 0 700 660"></svg>
+          <div class="rad-info" id="radial-info">Click any node on the circular tree to glow affected 3D parts.</div>
+        </div>
+
+        <div class="frame3d">
+          <iframe id="iframe-fm-3d" data-src="failures.html?canvas=1" title="Failure Map 3D Twin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 4. DIAGNOSE (CLEAN, UN-SQUISHED) -->
+    <section class="step-section" id="step-4">
+      <div class="page-head">
+        <h1>Diagnose</h1>
+        <div class="row">
+          <div class="row" id="diag-sort-pills">
+            <button class="mini on" data-dsort="priority">Priority</button>
+            <button class="mini" data-dsort="ttf">Soonest to Fail</button>
+            <button class="mini" data-dsort="severity">Severity</button>
+          </div>
+          <a href="failures.html" target="_blank" style="font-size:12px">Full 3D Explorer ↗</a>
+          <button class="primary" onclick="goStep(5)">Next: Top Problems →</button>
+        </div>
+      </div>
+
+      <div class="diag-layout">
+        <div class="diag-visuals">
+          <div class="frame3d">
+            <iframe id="iframe-diag-3d" data-src="failures.html?canvas=1" title="Diagnose 3D Twin"></iframe>
+          </div>
+
+          <div class="irl-card">
+            <div class="irl-head">
+              <b id="diag-irl-title">Annotated IRL Photo</b>
+              <div class="row" style="gap:4px">
+                <button class="mini on" id="diag-ann-toggle">Annotated</button>
+                <button class="mini" id="diag-zoom-btn">⤢</button>
+              </div>
+            </div>
+            <div class="irl-img-wrap" id="diag-irl-wrap">
+              <img id="diag-irl-img" alt="Annotated IRL">
+            </div>
+            <div class="irl-foot detail-text" id="diag-irl-notes"></div>
+            <div class="irl-thumbs" id="diag-irl-thumbs"></div>
+          </div>
+        </div>
+
+        <div class="side-list-panel">
+          <div class="sl-head">
+            <div class="row" style="gap:4px" id="diag-filter-pills">
+              <button class="mini on" data-df="active">Active (15)</button>
+              <button class="mini" data-df="soon">Soonest</button>
+              <button class="mini" data-df="all">All 30</button>
+              <button class="mini" data-df="compound">Compound</button>
+            </div>
+          </div>
+          <div class="sl-body" id="diag-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 5. TOP LIKELY PROBLEMS (SIDE-BY-SIDE 3D + IRL) -->
+    <section class="step-section" id="step-5">
+      <div class="page-head">
+        <h1>Top Likely Problems</h1>
+        <div class="row">
+          <select id="dash-top-n" style="padding:5px 8px">
+            <option value="5">Top 5</option>
+            <option value="10" selected>Top 10</option>
+            <option value="15">Top 15</option>
+          </select>
+          <select id="dash-sort" style="padding:5px 8px">
+            <option value="priority">Priority</option>
+            <option value="ttf">Soonest to Fail</option>
+            <option value="severity">Severity</option>
+          </select>
+          <button class="primary" onclick="goStep(6)">Next: Debug →</button>
+        </div>
+      </div>
+
+      <div class="dash-layout">
+        <div class="side-list-panel">
+          <div class="sl-body" id="dash-list"></div>
+        </div>
+
+        <div class="dash-right">
+          <div class="frame3d">
+            <iframe id="iframe-dash-3d" data-src="failures.html?canvas=1" title="Top Problems 3D Twin"></iframe>
+          </div>
+          <div class="irl-card">
+            <div class="irl-head">
+              <b id="dash-irl-title">Annotated IRL Evidence</b>
+              <div class="row" style="gap:4px">
+                <button class="mini on" id="dash-ann-toggle">Annotated</button>
+                <button class="mini" id="dash-zoom-btn">⤢</button>
+              </div>
+            </div>
+            <div class="irl-img-wrap" id="dash-irl-wrap">
+              <img id="dash-irl-img" alt="Annotated IRL">
+            </div>
+            <div class="irl-thumbs" id="dash-irl-thumbs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 6. I HAVE THIS PROBLEM (+ OVERLAY SUB-WINDOW) -->
+    <section class="step-section" id="step-6">
+      <div class="page-head">
+        <h1>I Have This Problem</h1>
+        <button class="primary" onclick="goStep(7)">Next: Fleet &amp; Reports →</button>
+      </div>
+      <p class="sub detail-text">Describe a live symptom to triage against the failure tree and open a focused 3D + IRL sub-window without leaving this screen.</p>
+
+      <div class="panel">
+        <div class="row">
+          <input type="text" id="debug-input" style="flex:1" placeholder="Describe what's going wrong…">
+          <button class="primary" id="debug-ask">Diagnose</button>
+        </div>
+        <div class="chip-row" id="debug-chips">
+          <button class="chip-btn" data-q="Camera keeps disconnecting when the arm moves">Camera disconnecting</button>
+          <button class="chip-btn" data-q="Wrist and gripper stopped responding mid-task">Wrist &amp; gripper limp</button>
+          <button class="chip-btn" data-q="Gripper jaw slips or flexes when picking objects">Jaw slips / flexes</button>
+          <button class="chip-btn" data-q="Base lifts or shifts during fast forward reaches">Base rocks</button>
+          <button class="chip-btn" data-q="Arm sags after holding an extended pose for a few minutes">Arm sags / hot</button>
+        </div>
+        <div id="debug-result" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ 7. FLEET & REPORTS (WITH PER-ROBOT VIZ) -->
+    <section class="step-section" id="step-7">
+      <div class="page-head">
+        <h1>Fleet &amp; Reports</h1>
+        <div class="row">
+          <a href="../reports/latest_report.html" target="_blank"><button class="mini primary">HTML Report ↗</button></a>
+          <a href="../reports/latest_summary.md" target="_blank"><button class="mini">Markdown ↗</button></a>
+          <a href="../reports/latest_report.json" target="_blank"><button class="mini">JSON ↗</button></a>
+        </div>
+      </div>
+
+      <div class="fleet-cards" id="fleet-cards"></div>
+
+      <div class="panel">
+        <h2>Run History</h2>
+        <table>
+          <thead><tr><th>Run</th><th>Prompt</th><th>Photos</th><th>Confirmed</th><th>Suspected</th><th></th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Floating 3D + IRL Sub-Window Modal (used by Step 6 & photo zoom) -->
+<div class="modal-backdrop hidden" id="subwin-modal">
+  <div class="subwindow">
+    <div class="sw-head">
+      <span class="badge b-mode" id="sw-mode">E2-1</span>
+      <span class="badge b-confirmed" id="sw-status">confirmed</span>
+      <span class="badge sev-critical" id="sw-sev">critical</span>
+      <b id="sw-title">Failure Mode</b>
+      <span id="sw-ttf" style="color:#fde68a;font-size:12px;margin-left:auto"></span>
+      <button class="mini on" id="sw-ann-toggle">Annotated</button>
+      <button class="mini primary" id="sw-close">Close (Esc)</button>
+    </div>
+    <div class="sw-body">
+      <div class="frame3d">
+        <iframe id="iframe-sw-3d" title="Focused 3D Failure"></iframe>
+      </div>
+      <div class="irl-card">
+        <div class="irl-head">
+          <b id="sw-irl-title">Annotated IRL Photo</b>
+          <a id="sw-raw-link" href="#" target="_blank" style="font-size:11px">Full-res ↗</a>
+        </div>
+        <div class="irl-img-wrap" style="cursor:default">
+          <img id="sw-irl-img" alt="Annotated IRL">
+        </div>
+        <div class="irl-foot" id="sw-irl-callouts"></div>
+        <div class="irl-thumbs" id="sw-irl-thumbs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

@@ -78,6 +78,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     PHOTOS.mkdir(parents=True, exist_ok=True)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    print(f"SO-101 End-to-End App:  http://127.0.0.1:{PORT}/viewer/flow.html", flush=True)
     print(f"SO-101 CAD viewer:      http://127.0.0.1:{PORT}/viewer/", flush=True)
     print(f"SO-101 3D Failure Map:  http://127.0.0.1:{PORT}/viewer/failures.html", flush=True)
     srv.serve_forever()

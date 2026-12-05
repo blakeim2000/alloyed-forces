@@ -44,6 +44,11 @@ const ST_ORD = { confirmed: 0, suspected: 1, inconclusive: 2, not_detected: 3 };
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+const URL_PARAMS = new URLSearchParams(location.search);
+const IS_CANVAS_ONLY = URL_PARAMS.get('canvas') === '1';
+const START_CAD_MODE = URL_PARAMS.get('cad') === '1';
+if (IS_CANVAS_ONLY) document.body.classList.add('canvas-only');
+
 // ---------- state ----------
 let robot = null;
 let doc = { pose: {}, wires: [], components: [], notes: [] };
@@ -53,7 +58,7 @@ let showAnnotatedPhoto = true;
 let activePhotoItems = []; // [{ photo, annotated_path?, caption?, callouts?, isAnnotated }]
 let activePhotoIndex = 0;
 let activePhotoContextTitle = '';
-let vizMode = 'severity'; // 'severity' | 'ttf'
+let vizMode = START_CAD_MODE ? 'cad' : 'severity'; // 'severity' | 'ttf' | 'cad' | 'added'
 let activeTab = 'leaf'; // 'leaf' | 'compound'
 let statusFilter = 'active';
 let searchQuery = '';
@@ -68,6 +73,10 @@ const compMeshes = new Map();     // compId -> { mesh, comp, baseColor }
 const labelGroup = new THREE.Group();
 const wireGroup = new THREE.Group();
 const highlightedMats = [];       // materials currently pulsing
+// Demo hooks (driven by postMessage from flow-v3): progressive reveal + flashing
+let addedRevealCount = Infinity;  // 'added' mode: show only the first N added items (wires → components → C1/C2)
+let heatLimit = Infinity;         // heatmap mode: only failures with priority_rank <= N count
+let flashMode = false;            // strong blink instead of the soft pulse
 
 // Smooth camera tween
 let camTween = null;
@@ -315,6 +324,7 @@ function buildComponents() {
 function failuresForEntity(kind, id) {
   if (!report) return [];
   return (report.validated_failure_modes || []).filter(fm => {
+    if (!selectedKey && fm.priority_rank > heatLimit) return false;
     const t = fm._targets;
     if (!t) return false;
     if (kind === 'part') return t.parts.includes(id);
@@ -375,6 +385,102 @@ function applyVisualState() {
   let focusTargets = null;
   let focusColor = '#ef4444';
   let focusTitle = '';
+
+  // Special Real-Sync CAD & "Highlight Added Over Core CAD" modes
+  if (!selectedKey && (vizMode === 'cad' || vizMode === 'added')) {
+    const highlightAdded = vizMode === 'added';
+    const allWireIds = new Set(wireMeshes.keys());
+    updateWireGeometries(highlightAdded ? allWireIds : null);
+    robot.updateMatrixWorld(true);
+    // reveal order: wires, components, then camera parts C1/C2
+    const revealOrder = [...[...wireMeshes.keys()].map(k => 'w:' + k), ...[...compMeshes.keys()].map(k => 'c:' + k), 'p:C1', 'p:C2'];
+    const shown = k => !highlightAdded || revealOrder.indexOf(k) < addedRevealCount;
+    for (const [wid, entry] of wireMeshes) if (entry.tube) entry.tube.visible = shown('w:' + wid);
+    for (const [cid, entry] of compMeshes) entry.mesh.visible = shown('c:' + cid);
+    const basePrintColor = new THREE.Color(doc.settings?.printColor || '#3fc1d6');
+
+    for (const [pid, meshes] of partMeshes) {
+      const isAddedCam = pid === 'C1' || pid === 'C2';
+      for (const m of meshes) {
+        m.visible = !isAddedCam || shown('p:' + pid);
+        const isServo = m.userData.kind === 'servo';
+        const defaultCol = isServo ? new THREE.Color('#23262e') : pid === 'C2' ? new THREE.Color('#2b303a') : basePrintColor;
+        if (highlightAdded && !isAddedCam) {
+          m.material.color.copy(defaultCol).lerp(new THREE.Color('#2a2f3a'), 0.72);
+          m.material.emissive.set('#000000');
+          m.material.emissiveIntensity = 0;
+          m.material.transparent = true;
+          m.material.opacity = 0.2;
+          m.material.depthWrite = false;
+        } else if (highlightAdded && isAddedCam) {
+          m.material.color.set('#38bdf8');
+          m.material.emissive.set('#38bdf8');
+          m.material.emissiveIntensity = 0.45;
+          m.material.transparent = false;
+          m.material.opacity = 1;
+          m.material.depthWrite = true;
+          highlightedMats.push(m.material);
+        } else {
+          m.material.color.copy(defaultCol);
+          m.material.emissive.set('#000000');
+          m.material.emissiveIntensity = 0;
+          m.material.transparent = false;
+          m.material.opacity = 1;
+          m.material.depthWrite = true;
+        }
+        m.material.needsUpdate = true;
+      }
+      if (highlightAdded && isAddedCam && meshes[0] && shown('p:' + pid)) {
+        addLabel(meshWorldCenter(meshes[0]), 'ADDED', `${pid} ${meshes[0].userData.partName}`, '#38bdf8');
+      }
+    }
+
+    for (const [wid, entry] of wireMeshes) {
+      if (!entry.tube) continue;
+      const mat = entry.tube.material;
+      mat.transparent = false;
+      mat.opacity = 1;
+      if (highlightAdded) {
+        const isUsb = (entry.wire.name || '').toLowerCase().includes('usb');
+        const col = isUsb ? '#f0883e' : '#fb923c';
+        mat.color.set(col);
+        mat.emissive.set(col);
+        mat.emissiveIntensity = 0.65;
+        highlightedMats.push(mat);
+        if (entry.midPoint && shown('w:' + wid)) addLabel(entry.midPoint, 'CABLE', entry.wire.name.split('(')[0].trim(), col);
+      } else {
+        mat.color.set(entry.baseColor);
+        mat.emissive.set(entry.baseColor);
+        mat.emissiveIntensity = 0.12;
+      }
+      mat.needsUpdate = true;
+    }
+
+    for (const [cid, entry] of compMeshes) {
+      const mat = entry.mesh.material;
+      mat.transparent = false;
+      mat.opacity = 0.95;
+      if (highlightAdded) {
+        mat.color.set('#a855f7');
+        mat.emissive.set('#a855f7');
+        mat.emissiveIntensity = 0.55;
+        highlightedMats.push(mat);
+        const name = entry.comp.name || '';
+        if (shown('c:' + cid) && !name.includes('blob 2') && !name.includes('blob 3') && !name.includes('blob 4')) {
+          addLabel(meshWorldCenter(entry.mesh), 'ADDED', name.replace('blob 1', 'putty blobs (4x)'), '#c084fc');
+        }
+      } else {
+        mat.color.set(entry.baseColor);
+        mat.emissive.set('#000000');
+        mat.emissiveIntensity = 0;
+      }
+      mat.needsUpdate = true;
+    }
+    return;
+  }
+
+  for (const [, meshes] of partMeshes) for (const m of meshes) m.visible = true;
+  for (const [, entry] of compMeshes) entry.mesh.visible = true;
 
   if (selectedKey) {
     if (selectedKey.startsWith('leaf:')) {
@@ -551,7 +657,9 @@ function applyVisualState() {
 
   // In whole-robot heatmap mode, show top 5 critical/confirmed 3D labels
   if (!focusTargets) {
-    const topHot = (report.validated_failure_modes || []).filter(m => m.status === 'confirmed').slice(0, 6);
+    const topHot = Number.isFinite(heatLimit)
+      ? (report.validated_failure_modes || []).filter(m => (m.status === 'confirmed' || m.status === 'suspected') && m.priority_rank <= heatLimit).slice(-6)
+      : (report.validated_failure_modes || []).filter(m => m.status === 'confirmed').slice(0, 6);
     const placed = new Set();
     for (const fm of topHot) {
       const t = fm._targets;
@@ -1133,7 +1241,79 @@ manager.onLoad = async () => {
   renderList();
   applyVisualState();
   frameWholeRobot();
+  applyHashSelection();
 };
+
+function applyHashSelection() {
+  const m = location.hash.match(/select=([^&]+)/);
+  if (m && report) {
+    const key = decodeURIComponent(m[1]);
+    if (key.startsWith('leaf:')) {
+      statusFilter = 'all';
+      document.querySelectorAll('#status-filters button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
+      selectFailure(key);
+    } else if (key.startsWith('compound:')) {
+      activeTab = 'compound';
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'compound'));
+      selectFailure(key);
+    }
+  }
+}
+window.addEventListener('hashchange', applyHashSelection);
+
+function focusByModeId(modeId) {
+  if (!report) return;
+  if (!modeId) { selectFailure(null); frameWholeRobot(); return; }
+  // Compound mode?
+  const comp = (report.compound_rollups || []).find(c => c.compound_id === modeId);
+  if (comp) { selectFailure(`compound:${comp.compound_id}`); return; }
+  // Leaf mode: choose highest-risk entry for that failure_mode_id
+  let bestIdx = -1, bestScore = -1;
+  (report.validated_failure_modes || []).forEach((fm, idx) => {
+    if (fm.failure_mode_id === modeId && (fm.risk_score ?? 0) > bestScore) {
+      bestScore = fm.risk_score ?? 0;
+      bestIdx = idx;
+    }
+  });
+  if (bestIdx >= 0) {
+    selectFailure(`leaf:${bestIdx}`);
+  } else {
+    selectFailure(null);
+    frameWholeRobot();
+  }
+}
+
+window.addEventListener('message', ev => {
+  const msg = ev.data;
+  if (!msg || typeof msg !== 'object') return;
+  if ('flash' in msg) flashMode = !!msg.flash;
+  if (msg.type === 'focusFailure') {
+    selectFailure(msg.key || null);
+    if (!msg.key) frameWholeRobot();
+  } else if (msg.type === 'focusModeId') {
+    focusByModeId(msg.modeId);
+  } else if (msg.type === 'setVizMode') {
+    vizMode = msg.vizMode || 'severity';
+    selectedKey = null;
+    applyVisualState();
+    if (msg.frame !== false) frameWholeRobot();
+  } else if (msg.type === 'resetView') {
+    selectFailure(null);
+    frameWholeRobot();
+  } else if (msg.type === 'revealAdded') {
+    vizMode = 'added';
+    selectedKey = null;
+    addedRevealCount = msg.count ?? Infinity;
+    applyVisualState();
+    if (msg.frame) frameWholeRobot();
+  } else if (msg.type === 'setHeatLimit') {
+    heatLimit = msg.limit ?? Infinity;
+    vizMode = 'severity';
+    selectedKey = null;
+    applyVisualState();
+    if (msg.frame) frameWholeRobot();
+  }
+});
 
 // ---------- render loop ----------
 function resize() {
@@ -1162,7 +1342,10 @@ renderer.setAnimationLoop(time => {
     applyVisualState();
   }
 
-  if (el('opt-pulse').checked && highlightedMats.length) {
+  if (flashMode && highlightedMats.length) {
+    const blink = 0.05 + 1.15 * Math.pow(0.5 + 0.5 * Math.sin(time * 0.011), 2);
+    for (const mat of highlightedMats) mat.emissiveIntensity = blink;
+  } else if (el('opt-pulse').checked && highlightedMats.length) {
     const pulse = 0.25 + 0.32 * (0.5 + 0.5 * Math.sin(time * 0.005));
     for (const mat of highlightedMats) mat.emissiveIntensity = pulse;
   }

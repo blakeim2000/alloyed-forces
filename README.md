@@ -48,7 +48,7 @@ npm run dev:web
 
 There are no accounts. Each browser gets a private **workspace**, which you can share with a link from Settings. Users add their own Alloy API key in **Settings**.
 
-Deploying: see [docs/DEPLOY.md](docs/DEPLOY.md) (Railway, two services plus a volume).
+Deploying: see [docs/DEPLOY.md](docs/DEPLOY.md) (Railway, one service plus a volume; root `Dockerfile`).
 
 ## SO-101 Visual Failure-Mode Harness & 3D Explorer
 

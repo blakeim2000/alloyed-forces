@@ -1,9 +1,13 @@
-# Web image build context (repo root). Allow-list: only what apps/web/Dockerfile copies.
+# Build context allow-list (repo root): only what the Dockerfiles copy.
 *
 !package.json
 !package-lock.json
 !apps/web
+!apps/api/requirements.txt
+!apps/api/app
+!deploy
 apps/web/node_modules
 apps/web/.next
+**/__pycache__
 **/.env
 **/.env.*

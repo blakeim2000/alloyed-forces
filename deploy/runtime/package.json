@@ -1,0 +1,6 @@
+{
+  "name": "@alloyed-forces/web",
+  "private": true,
+  "description": "Shim workspace: matches the start command Railway's Node auto-build saved for this service.",
+  "scripts": { "start": "bash /srv/start.sh" }
+}

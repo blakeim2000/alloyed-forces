@@ -1,6 +1,7 @@
 {
   "name": "alloyed-forces-runtime",
   "private": true,
-  "description": "Fallback so a leftover `npm start` start command still launches the app.",
+  "description": "Lets any leftover Railway start command (`npm start`, `npm start --workspace=@alloyed-forces/web`) launch start.sh.",
+  "workspaces": ["runtime"],
   "scripts": { "start": "bash /srv/start.sh" }
 }

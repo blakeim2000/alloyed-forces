@@ -49,3 +49,23 @@ npm run dev:web
 There are no accounts. Each browser gets a private **workspace**, which you can share with a link from Settings. Users add their own Alloy API key in **Settings**.
 
 Deploying: see [docs/DEPLOY.md](docs/DEPLOY.md) (Railway, two services plus a volume).
+
+## SO-101 Visual Failure-Mode Harness & 3D Explorer
+
+This repo also includes the working SO-101 follower failure-mode tree, real robot photo set, prompt-driven parallel inspection harness, annotated IRL photos, and interactive 3D viewers:
+
+- **CAD + Cable/Component Viewer:** `viewer/index.html`
+- **3D Failure Mode Explorer (with cables, severity/TTF heatmaps & annotated IRL photos):** `viewer/failures.html`
+- **Sortable Inspection Reports:** `reports/latest_report.html`, `reports/latest_summary.md`, `reports/latest_report.json`
+- **Failure Mode Tree & As-Built Docs:** `docs/failure_tree.html`, `docs/FAILURE_MODE_TREE.md`, `docs/ROBOT_AS_BUILT.md`, `docs/PARTS_CATALOG.md`, `docs/DIAGNOSTIC_PROMPTS.md`
+- **Parallel Inspection & IRL Annotation Harness:** `harness/` (`failure_tree_parser.py`, `workflow.py`, `run_harness.py`, `annotate_workflow.py`, `render_annotations.py`, `report_builder.py`)
+
+```bash
+# Clone with SO-ARM100 URDF/STL CAD submodule
+git clone --recurse-submodules https://github.com/arfintr/alloyed-forces.git
+
+# Launch the 3D CAD viewer & 3D Failure Mode Explorer
+python viewer/serve.py 8765
+# → http://127.0.0.1:8765/viewer/
+# → http://127.0.0.1:8765/viewer/failures.html
+```

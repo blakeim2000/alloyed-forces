@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SO-101 failure mode tree</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --border:#e2e0da; --text:#1f1f1d; --muted:#6b6a64;
+    --compound:#7f77dd; --joint:#1d9e75; --part:#d85a30; --elec:#378ade; --fast:#ba7517; --root:#767672; --detect:#0891b2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#191919; --card:#232323; --border:#3a3a38; --text:#ececec; --muted:#a3a39c; }
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:24px;line-height:1.5}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  p.sub{color:var(--muted);font-size:13px;margin:0 0 16px;max-width:860px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  #root{max-width:1100px;margin:0 auto}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  button{font-family:inherit;font-size:12.5px;padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+  button:hover{background:var(--bg)}
+  button.active{background:var(--compound);color:#fff;border-color:var(--compound)}
+
+  /* list view */
+  details{background:var(--card);border:1px solid var(--border);border-radius:8px;margin:6px 0;padding:0}
+  details > summary{padding:10px 14px;cursor:pointer;font-weight:500;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+  details > summary::-webkit-details-marker{display:none}
+  details > summary::before{content:"\25B8";display:inline-block;transition:transform .15s;color:var(--muted);font-size:11px}
+  details[open] > summary::before{transform:rotate(90deg)}
+  details > summary .badge{font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;color:#fff;flex-shrink:0}
+  .b-compound{background:var(--compound)} .b-joint{background:var(--joint)} .b-part{background:var(--part)}
+  .b-elec{background:var(--elec)} .b-fast{background:var(--fast)} .b-root{background:var(--root)} .b-detect{background:var(--detect)}
+  .inner{padding:4px 14px 12px 30px}
+  .leaf{font-size:13px;padding:6px 10px;margin:4px 0;border-radius:6px;background:var(--bg);border:1px solid var(--border)}
+  .leaf b{font-weight:600}
+  .leaf .mech{color:var(--muted);display:block;margin-top:2px}
+  .why{font-size:12.5px;color:var(--muted);padding:8px 14px 0 14px;font-style:italic}
+  .detectwrap{margin-top:6px;padding-left:10px;border-left:2px solid var(--detect)}
+  .detect{font-size:12px;color:var(--muted);margin:3px 0}
+  .detect b{color:var(--detect);font-weight:600}
+
+  /* node map view */
+  #nm-wrap{display:none}
+  #nm-frame{position:relative;width:100%;height:600px;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:grab}
+  #nm-frame.dragging{cursor:grabbing}
+  #nm-viewport{position:absolute;top:0;left:0;transform-origin:0 0}
+  #nm-svg{position:absolute;top:0;left:0;overflow:visible}
+  .nmnode{position:absolute;border-radius:6px;border:1.5px solid var(--border);background:var(--card);padding:5px 8px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .nmnode:hover{border-color:var(--text)}
+  .nmnode.selected{outline:2px solid var(--text);outline-offset:1px}
+  .nmnode .nmtxt{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+  .nmnode .caret{flex-shrink:0;font-size:9px;color:var(--muted);width:9px}
+  .nm-root{background:var(--root);color:#fff;border-color:var(--root)}
+  .nm-compound{background:color-mix(in srgb, var(--compound) 18%, var(--card));border-color:var(--compound)}
+  .nm-joint{background:color-mix(in srgb, var(--joint) 18%, var(--card));border-color:var(--joint)}
+  .nm-part{background:color-mix(in srgb, var(--part) 18%, var(--card));border-color:var(--part)}
+  .nm-elec{background:color-mix(in srgb, var(--elec) 18%, var(--card));border-color:var(--elec)}
+  .nm-fast{background:color-mix(in srgb, var(--fast) 18%, var(--card));border-color:var(--fast)}
+  .nm-detect{background:color-mix(in srgb, var(--detect) 18%, var(--card));border-color:var(--detect)}
+  #nm-panel{margin-top:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:13px;min-height:20px}
+  #nm-panel b{display:block;margin-bottom:4px;font-size:13.5px}
+  #nm-panel span{color:var(--muted)}
+  #nm-hint{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div id="root">
+<h1>SO-101 failure mode tree</h1>
+<p class="sub">Data: <a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank">TheRobotStudio/SO-ARM100</a> + Feetech STS3215 datasheet. See <code>FAILURE_MODE_TREE.md</code> for the full tables.</p>
+<div class="legend">
+  <span><i class="dot" style="background:var(--root)"></i>Root / section</span>
+  <span><i class="dot" style="background:var(--compound)"></i>Compound / system</span>
+  <span><i class="dot" style="background:var(--joint)"></i>Joint</span>
+  <span><i class="dot" style="background:var(--part)"></i>Printed part / servo</span>
+  <span><i class="dot" style="background:var(--elec)"></i>Electronics / bus</span>
+  <span><i class="dot" style="background:var(--fast)"></i>Fastener</span>
+  <span><i class="dot" style="background:var(--detect)"></i>Detection method</span>
+</div>
+<div class="toolbar">
+  <button id="btn-list" class="active">List view</button>
+  <button id="btn-nodemap">Branch node map</button>
+  <span style="flex:1"></span>
+  <button id="btn-expand">Expand all</button>
+  <button id="btn-collapse">Collapse all</button>
+  <button id="btn-reset">Reset view</button>
+</div>
+<div id="list-wrap"><div id="tree"></div></div>
+<div id="nm-wrap">
+  <div id="nm-frame">
+    <div id="nm-viewport">
+      <svg id="nm-svg"></svg>
+      <div id="nm-nodes"></div>
+    </div>
+  </div>
+  <div id="nm-panel"><span>Click any node to see its detail here. Nodes with a caret expand/collapse.</span></div>
+  <p id="nm-hint">Drag to pan, scroll to zoom.</p>
+</div>
+</div>
+<script>
+const MOTOR_MODES = [
+  ["M-1","Gear train wear/stripping","Metal gear teeth shear or wear under shock load or sustained overload; backlash grows",
+    [["D-TEL","Current load spike + growing position error at direction reversal"],["D-ACOU","Grinding/clicking noise during motion"],["D-MAN","Backlash/play wiggle test"]]],
+  ["M-2","Output horn/shaft coupling loosens","Horn screw backs out or horn spline strips; lost motion between shaft and bracket",
+    [["D-TEL","Current position drifts from Target position with no status fault set"],["D-MAN","Alignment-mark check, wiggle test"]]],
+  ["M-3","Magnetic encoder drift/misread","Magnet shifts on shaft, dirt/EMI corrupts the 12-bit reading; wrong reported position",
+    [["D-TEL","Servo status bit1 \"magnetic encoder abnormal\" — a direct built-in fault flag"],["D-VIS","Cross-check reported position against camera/fiducial ground truth"]]],
+  ["M-4","Winding overheat/burnout","Sustained near-stall current exceeds the ~2A/2s protection threshold repeatedly, or protection fails to trip",
+    [["D-TEL","Current temperature register + Servo status bit2 \"overheating\""],["D-THERM","IR spot-check during/after a sustained hold"]]],
+  ["M-5","Driver IC / H-bridge failure","ESD, reversed polarity, or overvoltage damages the onboard driver; can pull the shared bus rail down",
+    [["D-BUS","That ID stops responding while upstream IDs still answer"],["D-ELEC","Inline current sensor still shows draw though the bus is silent"]]],
+  ["M-6","EEPROM/firmware corruption","ID or calibration offset corrupted by a mid-write power loss or ESD",
+    [["D-PROC","Write-then-read-back verification after every ID/offset write"],["D-BUS","Post-reassembly scan audited against the expected ID/offset table"]]],
+  ["M-7","Output shaft/bushing play","Side-load from a misaligned bracket wears the shaft bushing; wobble, positional noise",
+    [["D-TEL","Current position noise/variance grows at a held setpoint"],["D-MAN","Radial wiggle test, unpowered"]]],
+  ["M-8","Bus connector fatigue","Repeated flex at a high-cycle joint fatigues the 3-pin connector; intermittent comms downstream too",
+    [["D-BUS","Per-ID timeout/checksum error counters correlated with that joint's motion"],["D-MAN","Visual pin inspection, wiggle-while-polling test"]]],
+  ["M-9","Mechanical stall against a hard limit","Motion beyond travel drives the servo into a hard stop; current spike, risk of simultaneous gear + horn damage",
+    [["D-TEL","Current load/current spike while Current position stalls despite a nonzero Target position"]]],
+];
+const PRINT_MODES = [
+  ["P-1","Layer delamination / crack propagation","Fatigue from cyclic loading or a single overload at a thin cross-section or screw boss",
+    [["D-MAN","Raking-light visual inspection, periodic checklist"],["D-TEL","Indirect: a sudden compliance/noise change at that link"]]],
+  ["P-2","Heat-induced warp/creep","Servo waste heat softens the adjacent PLA+ bracket, which slowly deforms",
+    [["D-MAN","Re-run the README's gauge fit-check against the bracket"],["D-THERM","IR check of bracket surface near the motor"]]],
+  ["P-3","Screw-hole wear/stripping","Repeated assembly or vibration enlarges the printed bore; fastener no longer clamps",
+    [["D-MAN","Screw-torque check, visible seam gap"],["D-TEL","Indirect backlash test, same technique as M-1"]]],
+  ["P-4","Press-fit/snap-fit loosening","Motor pocket or snap tab loses retention after many duty cycles",
+    [["D-MAN","Wiggle/rock test, visible gap between motor case and printed pocket"]]],
+  ["P-5","Print-defect brittle fracture","Under-infill void or poor layer adhesion from the print itself; no visible warning",
+    [["D-MAN","Pre-assembly visual + gauge-fit check before first use"],["D-PROC","Fracture-surface inspection after any failure, to flag a bad print batch"]]],
+  ["P-6","Impact fracture","Drop, collision, or unlimited motion driving a link into a hard mechanical stop",
+    [["D-MAN","Post-collision visual inspection"],["D-TEL","Abrupt position/load discontinuity logged concurrent with the event"]]],
+];
+const ELEC_MODES = [
+  ["E1-1","Driver board — half-duplex circuit fails","TX/RX contend on the shared line, every motor's traffic garbles",
+    [["D-BUS","Every ID on that arm returns checksum-failed/garbled responses simultaneously"]]],
+  ["E1-2","Driver board — A/B jumper wrong position","Board enumerates on USB but cannot reach any servo",
+    [["D-HOST","USB enumerates fine"],["D-BUS","Full bus scan returns zero responding IDs"]]],
+  ["E1-3","Driver board — connector/regulator fault","USB-C receptacle wear, solder-joint crack, onboard regulator failure, ESD on an I/O pin, barrel-jack crack",
+    [["D-HOST","Repeated USB disconnect/reconnect in OS logs"],["D-MAN","Visual/continuity check of USB-C port and barrel-jack solder joints"]]],
+  ["E2-1","USB cable fault","Conductor fatigue at a flex point, oxidised contacts, or a host-side driver/enumeration crash",
+    [["D-HOST","Disconnect/reconnect events, driver errors"],["D-MAN","Continuity/wiggle test"]]],
+  ["E3-1","Power supply sag","Output sags under simultaneous multi-servo stall current; brownout",
+    [["D-ELEC","Inline voltage/current logger shows droop under load"],["D-TEL","Several servos report low Current voltage simultaneously during a shared high-load move"]]],
+  ["E3-2","Wrong-voltage supply fitted","7.4V vs 12V servo variant mismatch overvoltages every servo on that arm at once",
+    [["D-PROC","Label/voltage check before power-on"],["D-TEL","Current voltage out of expected range at power-up, Servo status bit0"]]],
+  ["E4-1","Bus cable cut/shorted/unseated","Kills power and data to every motor chained after it — the bus is power rail and data line at once",
+    [["D-BUS","Chain-position scan: every ID after a point is non-responsive, IDs before it are fine"]]],
+  ["E4-2","Bus cable pinch/crush","Worst at the wrist/gripper, which flexes the cable every cycle",
+    [["D-BUS","Intermittent errors correlated with specific joint motion, isolated via a chain-position scan"]]],
+  ["E4-3","Duplicate motor ID on the bus","Careless swap/reassembly leaves two servos sharing one ID; looks like a random whole-bus fault",
+    [["D-BUS","Scan returns colliding/corrupted responses for one ID, or two joints move together under one command"]]],
+];
+const FASTENER_MODES = [
+  ["F1-1","Horn screws back out","Vibration backs the screw out; horn slips on shaft (feeds M-2)",
+    [["D-MAN","Periodic torque check, alignment-mark check (same as M-2)"],["D-PROC","Maintenance schedule"]]],
+  ["F2-1","Structural screws strip","Strips the plastic thread (feeds P-3), or wrong screw length over/under-clamps",
+    [["D-MAN","Wiggle test at each structural joint, visible looseness check"]]],
+  ["F3-1","Table clamp loosens","Loosens under reaction torque at full reach; whole base shifts mid-task",
+    [["D-PROC","Pre-task clamp-tightness check"],["D-VIS","Repeatable base-frame offset vs. a fixed external fiducial across a session"]]],
+];
+const JOINTS = [
+  ["shoulder_pan","M1","P1, P2","1st (closest to driver board)"],
+  ["shoulder_lift","M2","P3, P4","2nd"],
+  ["elbow_flex","M3","P5","3rd"],
+  ["wrist_flex","M4","P6, P7","4th"],
+  ["wrist_roll","M5","P8","5th"],
+  ["gripper","M6","P9, P10","6th (end of chain)"],
+];
+const COMPOUND = [
+  {id:"C-1", title:"Single-joint motion loss", why:"Simplest case: one part family fails at one joint. Arm keeps the other 4-5 DOF.",
+    from:["Any one joint's servo faults (M-1..M-9)","That joint's printed bracket faults (P-1..P-6)","That joint's bus segment (E4-1/E4-2)","That joint's horn screw (F1-1)"],
+    detect:[["D-BUS","Full scan shows exactly one ID failing its checks while every other ID is nominal — isolate further with that joint's own leaf-level methods"]]},
+  {id:"C-2", title:"Cascading bus failure", why:"The bus is one shared half-duplex daisy-chain. A fault anywhere propagates to every later motor ID, not just the one that failed.",
+    from:["E4-1 bus cable cut/shorted/unseated at any motor","M-5 driver IC failure pulling the shared rail down","E1-1 driver board half-duplex circuit failure"],
+    detect:[["D-BUS","Scan shows a contiguous run of IDs from some point to the end of the chain all non-responsive at once, not an isolated single ID"]]},
+  {id:"C-3", title:"Whole-arm power loss", why:"All 6 servos on an arm share one supply rail; a power-path fault drops holding torque at every joint simultaneously.",
+    from:["E3-1 power supply sag under multi-servo stall draw","E3-2 wrong-voltage supply fitted (overvoltages every servo at once)","E1-3 barrel-jack solder joint crack","F3-1 table clamp loosens and yanks the power cable"],
+    detect:[["D-BUS / D-TEL","All 6 IDs on one arm go simultaneously non-responsive while D-HOST shows the USB connection itself still enumerated — distinguishes this from E1-1/E1-2"]]},
+  {id:"C-4", title:"Positional drift / silent miscalibration at end-effector", why:"Serial kinematic chain: small independent errors at each joint add up link by link, so the gripper shows the largest error even though no single joint is \"broken\".",
+    from:["M-3 encoder drift (any joint, compounds with each additional joint)","M-2 horn slip (any joint)","M-1 gear backlash growth (any joint)","M-6 EEPROM/calibration loss (any joint)"],
+    detect:[["D-VIS","End-effector pose vs. external fiducial ground truth diverges gradually over many task cycles even though each joint's own D-TEL checks pass individually"]]},
+  {id:"C-5", title:"Grasp / end-effector failure", why:"Failure confined to the last link, triggered by exceeding stall torque or impact force while gripping.",
+    from:["M-1/M-2 at M6 (gripper servo) from excess grasp force","P-1/P-6 at P10 (moving jaw) from excess force or impact","F1-1 at the jaw pivot screw"],
+    detect:[["D-VIS","Task-level outcome check: object dropped or crushed"],["D-TEL","Current load spike on M6 at the moment of failure"]]},
+  {id:"C-6", title:"Thermal-overload shutdown mid-task", why:"Time-dependent cascade: no part is defective at task start, but a sustained near-stall hold trips thermal/overcurrent protection, and the resulting sag then damages otherwise-healthy parts.",
+    from:["M-4 winding overheat at one or more joints (sustained holding torque)","Resulting joint goes passive -> arm sags under gravity","P-6 impact fracture on parts below the sagging joint"],
+    detect:[["D-TEL","Current temperature trending upward through a sustained hold, then Servo status bit2 trips and Current position freezes while Target position keeps changing"]]},
+  {id:"C-7", title:"Leader-follower teleop mismatch", why:"Leader and follower deliberately use different gear ratios (follower all 1/345, leader mixed 1/147-1/191-1/345 for backdrivability). Any asymmetric drift or bus hiccup desyncs the mapping.",
+    from:["M-6 independent calibration drift on either arm","E4-3 ID collision or E4-1 dropout on either arm's bus","Designed-in gear-ratio mismatch between leader and follower servos"],
+    detect:[["D-TELEOP","Real-time comparison of the leader's commanded pose stream vs. the follower's achieved pose stream, flagged once divergence exceeds a tolerance band"]]},
+  {id:"C-8", title:"Bus/ID misconfiguration fault", why:"Every part can be physically healthy and this still presents as \"bus dead\" (C-2) or \"one motor unresponsive\", purely from a skipped setup step.",
+    from:["M-6 motor ID/offset not re-flashed after swapping a replacement servo","E4-3 two servos left sharing one ID after reassembly"],
+    detect:[["D-PROC","Post-reassembly bus scan returns fewer unique IDs than expected, or an ID reports an unexpected default calibration"]]},
+  {id:"C-9", title:"Structural base instability", why:"A low-level mounting fault imposes unplanned loads on every downstream joint at once, accelerating wear across the whole chain faster than normal use (feeds back into C-1 and C-4).",
+    from:["F3-1 table clamp loosens under reaction torque at full reach","P-1 crack at P1/P2 (base / motor-1 holder)"],
+    detect:[["D-VIS","The same repeatable base-frame-offset check as F3-1, appearing together with an accelerated drift rate across multiple joints' D-TEL/D-VIS checks at once"]]},
+];
+
+// ---------- shared list-view rendering ----------
+function detectHtml(det){
+  if(!det || !det.length) return "";
+  return `<div class="detectwrap">${det.map(d => `<div class="detect"><b>${d[0]}</b> ${d[1]}</div>`).join("")}</div>`;
+}
+function leafHtml(mode){
+  return `<div class="leaf"><b>${mode[0]}</b> ${mode[1]}<span class="mech">${mode[2]}</span>${detectHtml(mode[3])}</div>`;
+}
+function jointDetail(j){
+  const [name, motor, brackets, pos] = j;
+  return `<details><summary><span class="badge b-joint">joint</span>${name} (${motor})</summary>
+    <div class="inner"><p class="why">Bracket(s): ${brackets} &middot; bus position: ${pos} &middot; inherits all generic servo and bracket failure modes above.</p></div>
+  </details>`;
+}
+const listEl = document.getElementById("tree");
+listEl.innerHTML = `
+  <details open><summary><span class="badge b-root">1</span>Part-specific failure modes</summary>
+    <div class="inner">
+      <details><summary><span class="badge b-part">servo</span>Servo motors (M1-M6, STS3215)</summary><div class="inner">${MOTOR_MODES.map(leafHtml).join("")}</div></details>
+      <details><summary><span class="badge b-part">printed</span>Printed structural parts (P1-P14)</summary><div class="inner">${PRINT_MODES.map(leafHtml).join("")}</div></details>
+      <details><summary><span class="badge b-elec">electronics</span>Electronics & power (E1-E4)</summary><div class="inner">${ELEC_MODES.map(leafHtml).join("")}</div></details>
+      <details><summary><span class="badge b-fast">fastener</span>Fasteners & mounting (F1-F3)</summary><div class="inner">${FASTENER_MODES.map(leafHtml).join("")}</div></details>
+    </div>
+  </details>
+  <details><summary><span class="badge b-root">2</span>Joint-level aggregation</summary>
+    <div class="inner">${JOINTS.map(jointDetail).join("")}</div>
+  </details>
+  <details><summary><span class="badge b-root">3</span>Compound / system failure modes</summary>
+    <div class="inner">${COMPOUND.map(c => `
+      <details><summary><span class="badge b-compound">${c.id}</span>${c.title}</summary>
+        <div class="inner"><p class="why">${c.why}</p>${c.from.map(f => `<div class="leaf">${f}</div>`).join("")}${detectHtml(c.detect)}</div>
+      </details>`).join("")}</div>
+  </details>
+`;
+
+// ---------- node map (branch node map) view ----------
+function detectChildren(det){
+  return (det||[]).map(d => ({name:`${d[0]}: ${d[1]}`, cls:"detect", detail:d[1], children:[]}));
+}
+function group(name, cls, items){
+  return { name, cls, detail:"", children: items.map(m => ({name:`${m[0]} ${m[1]}`, cls, detail:m[2], children: detectChildren(m[3])})) };
+}
+const tree = {
+  name:"SO-101 failure mode tree", cls:"root", detail:"Root of the FMEA tree built from the SO-ARM100 parts catalog.",
+  children:[
+    { name:"1. Part-specific failure modes", cls:"root", detail:"Generic failure modes; each applies identically across every instance of that part type.",
+      children:[
+        group("Servo motors (M1-M6, STS3215)","part",MOTOR_MODES),
+        group("Printed structural parts (P1-P14)","part",PRINT_MODES),
+        group("Electronics & power (E1-E4)","elec",ELEC_MODES),
+        group("Fasteners & mounting (F1-F3)","fast",FASTENER_MODES),
+      ]},
+    { name:"2. Joint-level aggregation", cls:"root", detail:"Each joint inherits the generic servo + bracket failure modes above, applied to its specific hardware.",
+      children: JOINTS.map(j => ({name:`${j[0]} (${j[1]})`, cls:"joint", detail:`Bracket(s): ${j[2]} · bus position: ${j[3]} · inherits all generic servo (M-1..M-9) and bracket (P-1..P-6) failure modes.`, children:[]})) },
+    { name:"3. Compound / system failure modes", cls:"root", detail:"Top of the tree — each mode cites the part IDs that feed it.",
+      children: COMPOUND.map(c => ({name:`${c.id} ${c.title}`, cls:"compound", detail:c.why,
+        children: [...c.from.map(f => ({name:f, cls:"compound", detail:"", children:[]})), ...detectChildren(c.detect)]})) },
+  ]
+};
+
+const ROW_H = 36, COL_W = 250, BOX_H = 34;
+function boxWidth(text){ return Math.max(140, Math.min(300, text.length*6.4+28)); }
+function assignIds(node, path){ node._id = path; node.collapsed = node.collapsed !== undefined ? node.collapsed : true; (node.children||[]).forEach((c,i)=>assignIds(c, path+"-"+i)); }
+assignIds(tree, "n");
+tree.collapsed = false; // root expanded by default
+tree.children.forEach(s => s.collapsed = false); // the 3 section headers expanded by default
+
+let flatNodes = [], flatEdges = [];
+function layout(node, depth){
+  node.depth = depth;
+  node.x = depth*COL_W + 10;
+  node.w = boxWidth(node.name);
+  const hasKids = node.children && node.children.length>0;
+  if(!hasKids || node.collapsed){
+    node.y = flatNodes.length*ROW_H;
+    flatNodes.push(node);
+  } else {
+    const startIdx = flatNodes.length;
+    node.children.forEach(c => { layout(c, depth+1); flatEdges.push([node,c]); });
+    const ys = node.children.map(c=>c.y);
+    node.y = (Math.min(...ys)+Math.max(...ys))/2;
+    flatNodes.push(node);
+  }
+}
+
+const svgEl = document.getElementById("nm-svg");
+const nodesEl = document.getElementById("nm-nodes");
+const panelEl = document.getElementById("nm-panel");
+const viewportEl = document.getElementById("nm-viewport");
+const frameEl = document.getElementById("nm-frame");
+let selected = null;
+
+function renderNodeMap(){
+  flatNodes = []; flatEdges = [];
+  layout(tree, 0);
+  let maxX=0, maxY=0;
+  flatNodes.forEach(n=>{ maxX=Math.max(maxX,n.x+n.w); maxY=Math.max(maxY,n.y+BOX_H); });
+  svgEl.setAttribute("width", maxX+40);
+  svgEl.setAttribute("height", maxY+40);
+  viewportEl.style.width = (maxX+40)+"px";
+  viewportEl.style.height = (maxY+40)+"px";
+
+  svgEl.innerHTML = flatEdges.map(([p,c]) => {
+    const x1=p.x+p.w, y1=p.y+BOX_H/2, x2=c.x, y2=c.y+BOX_H/2, mx=(x1+x2)/2;
+    return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="var(--border)" stroke-width="1.5"/>`;
+  }).join("");
+
+  nodesEl.innerHTML = flatNodes.map(n => {
+    const hasKids = n.children && n.children.length>0;
+    const caret = hasKids ? (n.collapsed ? "▸" : "▾") : "";
+    const sel = selected===n._id ? " selected" : "";
+    return `<div class="nmnode nm-${n.cls}${sel}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${BOX_H}px" data-id="${n._id}">
+      <span class="caret">${caret}</span><span class="nmtxt">${n.name}</span>
+    </div>`;
+  }).join("");
+
+  nodesEl.querySelectorAll(".nmnode").forEach(el => {
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const id = el.dataset.id;
+      const node = findById(tree, id);
+      if(!node) return;
+      selected = id;
+      if(node.children && node.children.length>0) node.collapsed = !node.collapsed;
+      renderNodeMap();
+      panelEl.innerHTML = `<b>${node.name}</b>${node.detail ? `<span>${node.detail}</span>` : `<span>Click the caret to expand/collapse.</span>`}`;
+    });
+  });
+}
+function findById(node, id){
+  if(node._id===id) return node;
+  for(const c of (node.children||[])){ const r=findById(c,id); if(r) return r; }
+  return null;
+}
+function setAllCollapsed(node, val, isRoot){
+  if(!isRoot) node.collapsed = val;
+  (node.children||[]).forEach(c=>setAllCollapsed(c, val, false));
+}
+
+// pan & zoom
+let scale=1, panX=20, panY=20, dragging=false, lastX=0, lastY=0;
+function applyTransform(){ viewportEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`; }
+frameEl.addEventListener("mousedown", e => { dragging=true; lastX=e.clientX; lastY=e.clientY; frameEl.classList.add("dragging"); });
+window.addEventListener("mouseup", () => { dragging=false; frameEl.classList.remove("dragging"); });
+window.addEventListener("mousemove", e => {
+  if(!dragging) return;
+  panX += e.clientX-lastX; panY += e.clientY-lastY;
+  lastX=e.clientX; lastY=e.clientY;
+  applyTransform();
+});
+frameEl.addEventListener("wheel", e => {
+  e.preventDefault();
+  const delta = e.deltaY>0 ? 0.9 : 1.1;
+  scale = Math.max(0.3, Math.min(2.5, scale*delta));
+  applyTransform();
+}, {passive:false});
+
+// toolbar
+const btnList=document.getElementById("btn-list"), btnMap=document.getElementById("btn-nodemap");
+const listWrap=document.getElementById("list-wrap"), nmWrap=document.getElementById("nm-wrap");
+btnList.addEventListener("click", () => { btnList.classList.add("active"); btnMap.classList.remove("active"); listWrap.style.display="block"; nmWrap.style.display="none"; });
+btnMap.addEventListener("click", () => { btnMap.classList.add("active"); btnList.classList.remove("active"); listWrap.style.display="none"; nmWrap.style.display="block"; renderNodeMap(); });
+document.getElementById("btn-expand").addEventListener("click", () => { setAllCollapsed(tree, false, true); renderNodeMap(); });
+document.getElementById("btn-collapse").addEventListener("click", () => { setAllCollapsed(tree, true, true); tree.children.forEach(s=>s.collapsed=false); renderNodeMap(); });
+document.getElementById("btn-reset").addEventListener("click", () => { scale=1; panX=20; panY=20; applyTransform(); });
+applyTransform();
+</script>
+</body>
+</html>

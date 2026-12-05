@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SO-101 Inspection Report — 20261205-030520</title>
+<style>
+  :root {
+    --bg:#15171b; --card:#1e2128; --border:#2e333e; --text:#e6e8eb; --muted:#9aa2b1;
+    --confirmed:#e53935; --suspected:#f59e0b; --inconclusive:#64748b; --cleared:#10b981; --compound:#7f77dd; --mode:#378ade;
+  }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 24px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .prompt-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--mode); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+  .kpi .v { font-size: 26px; font-weight: 700; }
+  .kpi .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; color: #fff; }
+  .b-confirmed { background: var(--confirmed); }
+  .b-suspected { background: var(--suspected); color: #111; }
+  .b-inconclusive { background: var(--inconclusive); }
+  .b-cleared { background: var(--cleared); color: #0b1f17; }
+  .b-missing { background: #374151; color: #cbd5e1; }
+  .b-mode { background: var(--mode); }
+  .b-compound { background: var(--compound); }
+  .finding-card, .comp-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .finding-card.st-confirmed { border-left: 4px solid var(--confirmed); }
+  .finding-card.st-suspected { border-left: 4px solid var(--suspected); }
+  .finding-card.st-not_detected { border-left: 4px solid var(--cleared); }
+  .fc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fc-head .conf { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .fc-title { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .fc-body { margin: 8px 0 6px; }
+  .fc-meta, .fc-action { font-size: 12.5px; color: var(--muted); margin: 4px 0; }
+  .fc-action b { color: #93c5fd; }
+  .thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .thumb { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--muted); font-size: 11px; background: #12141a; border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
+  .thumb img { width: 120px; height: 90px; object-fit: cover; border-radius: 4px; margin-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; background: #181a20; }
+  code { background: #262a31; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .links { display: flex; gap: 10px; margin-bottom: 14px; font-size: 12.5px; }
+  .links a { color: #60a5fa; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SO-101 Validated Failure Mode Report</h1>
+  <p class="sub">Run <code>20261205-030520</code> · Generated 2026-12-05T03:06:09.139782+00:00 · Source: <code>docs/failure_tree.html</code></p>
+  <div class="links">
+    <a href="../../docs/failure_tree.html" target="_blank">Open Failure Mode Tree</a>
+    <a href="../../viewer/index.html" target="_blank">Open 3D Robot Viewer</a>
+  </div>
+
+  <div class="prompt-box">
+    <b>Input Prompt:</b> <code>look for cracks in this image</code><br>
+    <span style="color:var(--muted);font-size:12.5px">Targeted failure modes: P-1 Layer delamination / crack propagation · P-5 Print-defect brittle fracture · P-6 Impact fracture · E1-3 Driver board — connector/regulator fault</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" style="color:var(--confirmed)">0</div><div class="l">Confirmed</div></div>
+    <div class="kpi"><div class="v" style="color:var(--suspected)">1</div><div class="l">Suspected</div></div>
+    <div class="kpi"><div class="v" style="color:var(--inconclusive)">3</div><div class="l">Inconclusive</div></div>
+    <div class="kpi"><div class="v" style="color:var(--cleared)">9</div><div class="l">Cleared</div></div>
+    <div class="kpi"><div class="v">14/15</div><div class="l">Images Assessed</div></div>
+  </div>
+
+  <h2>Executive Summary</h2><p>Across all 14 inspected SO-101 photos, no confirmed open cracks, layer delamination splits (P-1), print-defect brittle fractures (P-5), or impact fractures (P-6) were detected on any sharply imaged structural link; P3, P5, P6, P8, P9, C1, and exposed M2-M6 servo housings passed cleanly. One corroborated suspected P-1 anomaly remains on the P10 Moving jaw: five independent close-ups (132756, 132808, 132814, 132819, 132829) show persistent matte, chalky whitish discoloration/scuffing along the cantilever jaw-root fillet/clevis arch directly above M6 and adjacent to the 4-screw horn boss (with the M6 horn-centre screw unverified), but no open fissure is visible, requiring a dry wipe and raking-light macro (E1/C4) to separate early PLA stress-whitening from cosmetic abrasion. Direct visual verification also resolved and filtered a part-ID swap in 20261205_132808.jpg where P10&#x27;s foreground M6 U-bracket was misattributed to P9, confirming P9 is uncracked across all angles. Inspection remains incomplete for E1-3 (the driver board and P11 were not photographed), base components (P1, P2, M1), P4, P7, and the robot&#x27;s right-side surfaces, which should be closed via Batch A, B, and E follow-up captures.</p>
+
+  <h2>Validated Failure Modes</h2>
+  
+            <div class="finding-card st-suspected">
+              <div class="fc-head">
+                <span class="badge b-suspected">SUSPECTED</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P10 · Moving jaw</b>
+                <span class="conf">confidence: medium</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Persistent localized chalky whitish discoloration/scuffing appears along the cantilever jaw-root fillet/clevis arch directly above the black M6 servo housing and adjacent to the 4-screw horn boss, consistent with possible early PLA stress-whitening (or cosmetic scuffing); no open crack or layer delamination split is visible.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Corroborated across 5 independent close-ups (132756, 132808, 132814, 132819, 132829) from different camera angles and lighting directions, proving the whitish patch at the jaw root/clevis arch is a physical surface feature rather than glare or sensor noise. Visual verification also confirmed that the 132808.jpg agent mislabeled this foreground M6 U-bracket as P9; it is P10. No open hairline crack or layer gap appears in any of the 10 sharp photos showing P10 (including 132734, 132738, 132744, 132752, 132834), so early PLA crazing/stress-whitening cannot yet be confirmed over cosmetic handling abrasion or support-removal whitening.</p>
+              <p class="fc-action"><b>Recommended action:</b> Dry-wipe the jaw root with a microfiber cloth to rule out dust/transfer scuffs, then perform a low-angle raking-light macro inspection (shot E1 / D-MAN) and gentle flex check after cyclic gripping; also check Shot C4 to confirm and install the M6 horn-centre screw so bending load is not carried solely by the 4 perimeter horn screws.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132756.jpg" target="_blank"><img src="../../viewer/photos/20261205_132756.jpg" alt="20261205_132756.jpg" loading="lazy"><span>20261205_132756.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132808.jpg" target="_blank"><img src="../../viewer/photos/20261205_132808.jpg" alt="20261205_132808.jpg" loading="lazy"><span>20261205_132808.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-inconclusive">
+              <div class="fc-head">
+                <span class="badge b-inconclusive">INCONCLUSIVE</span>
+                <span class="badge b-mode">E1-3</span>
+                <b>C2 · 32x32 UVC camera module (PCB/JST connector analog)</b>
+                <span class="conf">confidence: medium</span>
+              </div>
+              <div class="fc-title">Driver board — connector/regulator fault</div>
+              <p class="fc-body">Front PCB and lens housing are intact with no cracks, and the rear 4-pin JST housing shows no gross break, but rear JST pin solder joints cannot be resolved closely enough to clear hairline solder-joint cracks under direct cable tension.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Front-side close-ups (132808, 132819, 132829) cleanly clear the C2 PCB substrate, gold edges, and M12 lens barrel for gross/impact fractures (P-6 not detected). Rear views (132734, 132738) show an intact white 4-pin JST housing and solder mask, but the individual JST header pin solder joints are too small/partially occluded to rule out hairline solder cracks under the unstrained USB cable load.</p>
+              <p class="fc-action"><b>Recommended action:</b> Capture Shot E3 (side-on macro of rear PCB/JST header) and add mechanical strain relief (zip-tie/clip to C1) so the unclipped USB cable does not load the 4-pin JST solder joints.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132808.jpg" target="_blank"><img src="../../viewer/photos/20261205_132808.jpg" alt="20261205_132808.jpg" loading="lazy"><span>20261205_132808.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-inconclusive">
+              <div class="fc-head">
+                <span class="badge b-inconclusive">INCONCLUSIVE</span>
+                <span class="badge b-mode">E1-3</span>
+                <b>E1 / P11 · Servo driver board and driver mounting plate</b>
+                <span class="conf">confidence: low</span>
+              </div>
+              <div class="fc-title">Driver board — connector/regulator fault</div>
+              <p class="fc-body">Driver board and mounting plate (P11) were not photographed in any of the 14 images, so E1-3 USB-C/barrel-jack solder-joint cracks and regulator faults cannot be evaluated.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Confirmed via docs/robot real images/image_tags.json and all 14 photo analyses that the main servo driver board (E1) and its mounting plate (P11) do not appear in any captured image.</p>
+              <p class="fc-action"><b>Recommended action:</b> Capture Shots A1 and A2 (back of base, square-on and rear 3/4) to visually inspect the USB-C receptacle, barrel jack, onboard regulator, and solder joints, and perform a continuity/wiggle test if disconnects occur.</p>
+              
+            </div>
+            
+            <div class="finding-card st-inconclusive">
+              <div class="fc-head">
+                <span class="badge b-inconclusive">INCONCLUSIVE</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P7 · Wrist motor holder</b>
+                <span class="conf">confidence: medium</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Small exposed pocket surfaces of P7 appear intact, but heavy occlusion by adjacent wrist brackets, servos, and wiring prevents clearing P7 for P-1, P-5, or P-6 cracks.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> In 20261205_132732.jpg the visible curved inner pocket behind M4 shows clean PLA with no cracks, but across 132728, 132732, and 132834 the majority of P7&#x27;s load-bearing side walls and screw bosses remain occluded by P6, P8, M4/M5, and harness wires.</p>
+              <p class="fc-action"><b>Recommended action:</b> Capture Shot B4 (wrist right side) with the USB and bus cables held clear to inspect P7&#x27;s motor-mount bosses and thin flanges.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132732.jpg" target="_blank"><img src="../../viewer/photos/20261205_132732.jpg" alt="20261205_132732.jpg" loading="lazy"><span>20261205_132732.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>C1 · Wrist camera mount (Hex-Nut Recess, 32x32 UVC)</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Camera mount plate, M2 corner bosses, 90-degree mounting neck, and M3 attachment flange are intact with no cracks, delamination, or P-5/P-6 fractures.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Seven sharp front, rear, and oblique close-ups supersede the soft-focus/cropped views in 132728, 132732, 132744, 132752, and 132756. Front corners around the four black M2 screws, stepped mounting arm, M3 mounting flange, and rear cutout corners are all intact (also clearing P-5/P-6). Rear hex-nut recesses are covered by four adhesive/putty blobs.</p>
+              <p class="fc-action"><b>Recommended action:</b> No structural crack action needed; inspect the four rear adhesive/putty blobs via Shot E3 (consider replacing with M2 nuts) and add USB cable strain relief to C1.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132808.jpg" target="_blank"><img src="../../viewer/photos/20261205_132808.jpg" alt="20261205_132808.jpg" loading="lazy"><span>20261205_132808.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P3 · Shoulder motor holder (Motor_holder_SO101_Base)</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Visible diamond-lattice walls and M2 motor housing flanges are clean and uncracked with no delamination or P-5/P-6 fractures.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Three sharp side/top views resolve the 3x4/2x4 diamond ventilation wall, webs, cable-routing notch, and clamping walls around M2 with no cracks or stress-whitening (also clearing P-5/P-6). Far-right base-interface side remains unphotographed (Shot B2).</p>
+              <p class="fc-action"><b>Recommended action:</b> No crack remediation required on visible left/top faces; capture Shot B2 to inspect the opposite right-side mounting flange.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132719.jpg" target="_blank"><img src="../../viewer/photos/20261205_132719.jpg" alt="20261205_132719.jpg" loading="lazy"><span>20261205_132719.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132723.jpg" target="_blank"><img src="../../viewer/photos/20261205_132723.jpg" alt="20261205_132723.jpg" loading="lazy"><span>20261205_132723.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P5 · Upper arm</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Upper arm link, diamond ventilation webs, cable-slot arch, integrated clip, and visible screw bosses are intact with no cracks, delamination, stress-whitening, or P-5/P-6 fractures.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Four sharp photos clearly resolve the broad upper-arm face, both M2 fork arms, 4x4 diamond ventilation grid, arched USB cable-slot bridge, integrated side cable clip, and elbow boss with ~0.2 mm FDM layer lines and 45-degree infill cleanly distinguished from cracks (also clearing P-5/P-6).</p>
+              <p class="fc-action"><b>Recommended action:</b> No crack remediation required; optionally clip/strain-relieve the loose camera USB cable passing through the top slot and capture Shot E2/B3 for right-side and raking-light layer verification.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132719.jpg" target="_blank"><img src="../../viewer/photos/20261205_132719.jpg" alt="20261205_132719.jpg" loading="lazy"><span>20261205_132719.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132723.jpg" target="_blank"><img src="../../viewer/photos/20261205_132723.jpg" alt="20261205_132723.jpg" loading="lazy"><span>20261205_132723.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132732.jpg" target="_blank"><img src="../../viewer/photos/20261205_132732.jpg" alt="20261205_132732.jpg" loading="lazy"><span>20261205_132732.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P6 · Under arm</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Under arm beam, diamond/square cutout struts, elbow horn boss, and cable clips are intact with no visible cracks, delamination splits, or P-5/P-6 fractures.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Five sharp views (side, oblique, and overhead) clearly resolve the full forearm beam, elbow clevis and horn screw bosses, 3x3/2x4 ventilation cutout bridges, and integrated bus-cable clips with no cracks or stress-whitening (also clearing P-5/P-6). Cropped/blurred edge sightings in 132734, 132738, 132744, and 132829 are superseded by these sharp full-link photos.</p>
+              <p class="fc-action"><b>Recommended action:</b> No crack remediation required on visible faces; capture Shot B3/B4 to inspect the opposite right-side wall and elbow/wrist horn centres (C2/C3).</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132719.jpg" target="_blank"><img src="../../viewer/photos/20261205_132719.jpg" alt="20261205_132719.jpg" loading="lazy"><span>20261205_132719.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132723.jpg" target="_blank"><img src="../../viewer/photos/20261205_132723.jpg" alt="20261205_132723.jpg" loading="lazy"><span>20261205_132723.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132732.jpg" target="_blank"><img src="../../viewer/photos/20261205_132732.jpg" alt="20261205_132732.jpg" loading="lazy"><span>20261205_132732.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P8 · Wrist roll/pitch</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Visible U-bracket cheeks, curved arch, diagonal/diamond ventilation struts, 4-counterbore wrist lobe, cable clip, and M5 pocket walls are intact with no P-1, P-5, or P-6 cracks or delamination.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Consistent clean results across 9 sharp views spanning top, side, and oblique angles (132723 through 132834). Minor overhang stepping on the lower M5 pocket rim in 132734/132738 was verified as normal FDM print texture. Right-side and underside wrist surfaces remain partially unphotographed (recommended via Shot B4).</p>
+              <p class="fc-action"><b>Recommended action:</b> No crack remediation required on visible faces; capture Shot B4 to verify the unphotographed right side and underside around M4/M5.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132723.jpg" target="_blank"><img src="../../viewer/photos/20261205_132723.jpg" alt="20261205_132723.jpg" loading="lazy"><span>20261205_132723.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132732.jpg" target="_blank"><img src="../../viewer/photos/20261205_132732.jpg" alt="20261205_132732.jpg" loading="lazy"><span>20261205_132732.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132744.jpg" target="_blank"><img src="../../viewer/photos/20261205_132744.jpg" alt="20261205_132744.jpg" loading="lazy"><span>20261205_132744.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132808.jpg" target="_blank"><img src="../../viewer/photos/20261205_132808.jpg" alt="20261205_132808.jpg" loading="lazy"><span>20261205_132808.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-1</span>
+                <b>P9 · Wrist_Roll_Follower gripper body</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Layer delamination / crack propagation</div>
+              <p class="fc-body">Fixed gripper body and jaw are structurally intact across all sharp multi-angle views, with no cracks, layer delamination, stress-whitening, or P-5/P-6 fractures.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Nine sharp close-ups covering the fixed jaw, stepped inner teeth, side counterbored bosses, M6 servo pocket, C1 mounting flange, and lower wrist-roll flange show continuous teal PLA+ with no cracks, delamination, brittle voids (P-5), or impact chips (P-6). Direct visual check confirmed the raw suspected P-1 flag in 132808.jpg was a P9/P10 part-ID swap on P10&#x27;s foreground U-bracket.</p>
+              <p class="fc-action"><b>Recommended action:</b> No crack remediation required; include side screw bosses and wrist flange in routine periodic visual checks.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132744.jpg" target="_blank"><img src="../../viewer/photos/20261205_132744.jpg" alt="20261205_132744.jpg" loading="lazy"><span>20261205_132744.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132752.jpg" target="_blank"><img src="../../viewer/photos/20261205_132752.jpg" alt="20261205_132752.jpg" loading="lazy"><span>20261205_132752.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132756.jpg" target="_blank"><img src="../../viewer/photos/20261205_132756.jpg" alt="20261205_132756.jpg" loading="lazy"><span>20261205_132756.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-5</span>
+                <b>P10 · Moving jaw</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Print-defect brittle fracture</div>
+              <p class="fc-body">No print-defect brittle fracture, missing chunks, or open under-infill voids were observed on P10 across all sharp views.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Nine sharp multi-angle close-ups cover the full moving jaw beam, stepped gripping faces, tip, centerline pinholes, and 4-screw horn boss. Coarse cross-stripes near the tapered tip are uniform bonded FDM layer/contour stepping without voids or broken edges.</p>
+              <p class="fc-action"><b>Recommended action:</b> No brittle fracture detected; use Shot E1 with a ruler and raking light to confirm print orientation of the jaw stripes for bending strength.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132744.jpg" target="_blank"><img src="../../viewer/photos/20261205_132744.jpg" alt="20261205_132744.jpg" loading="lazy"><span>20261205_132744.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132752.jpg" target="_blank"><img src="../../viewer/photos/20261205_132752.jpg" alt="20261205_132752.jpg" loading="lazy"><span>20261205_132752.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132756.jpg" target="_blank"><img src="../../viewer/photos/20261205_132756.jpg" alt="20261205_132756.jpg" loading="lazy"><span>20261205_132756.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-6</span>
+                <b>M6 (and visible M2-M5) · Feetech STS3215 servo housings</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Impact fracture</div>
+              <p class="fc-body">Exposed servo housings (principally M6, plus visible faces of M2, M3, M4, and M5) show no impact cracks, chipped mounting tabs, or split seams.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> Across 10 sharp close-up and mid-range frames, exposed black ABS casings and metallic bearing/horn rings on M6 (and visible faces of M2, M3, M4, M5) show intact corners and seams with no housing cracks, crushed ears, or split cases. Normal red internal status LED glow and molded parting seams were verified non-defective.</p>
+              <p class="fc-action"><b>Recommended action:</b> No casing repair required; verify M2-M6 horn-centre retention screws via Batch C (C1-C4) and inspect enclosed faces only during disassembly.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132728.jpg" target="_blank"><img src="../../viewer/photos/20261205_132728.jpg" alt="20261205_132728.jpg" loading="lazy"><span>20261205_132728.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132744.jpg" target="_blank"><img src="../../viewer/photos/20261205_132744.jpg" alt="20261205_132744.jpg" loading="lazy"><span>20261205_132744.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132752.jpg" target="_blank"><img src="../../viewer/photos/20261205_132752.jpg" alt="20261205_132752.jpg" loading="lazy"><span>20261205_132752.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132756.jpg" target="_blank"><img src="../../viewer/photos/20261205_132756.jpg" alt="20261205_132756.jpg" loading="lazy"><span>20261205_132756.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132808.jpg" target="_blank"><img src="../../viewer/photos/20261205_132808.jpg" alt="20261205_132808.jpg" loading="lazy"><span>20261205_132808.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+            <div class="finding-card st-not_detected">
+              <div class="fc-head">
+                <span class="badge b-cleared">CLEARED (Not Detected)</span>
+                <span class="badge b-mode">P-6</span>
+                <b>P10 · Moving jaw</b>
+                <span class="conf">confidence: high</span>
+              </div>
+              <div class="fc-title">Impact fracture</div>
+              <p class="fc-body">No chipped jaw tips, crushed contact faces, or impact fractures were detected on P10.</p>
+              <p class="fc-meta"><b>Cross-image validation:</b> All visible outer edges, jaw tip, inner gripping steps, and M6 horn surround show crisp, unchipped geometry across 9 sharp angles.</p>
+              <p class="fc-action"><b>Recommended action:</b> No action required for impact fracture; continue routine post-collision checks if hard stops are struck.</p>
+              <div class="thumbs"><a class="thumb" href="../../viewer/photos/20261205_132734.jpg" target="_blank"><img src="../../viewer/photos/20261205_132734.jpg" alt="20261205_132734.jpg" loading="lazy"><span>20261205_132734.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132738.jpg" target="_blank"><img src="../../viewer/photos/20261205_132738.jpg" alt="20261205_132738.jpg" loading="lazy"><span>20261205_132738.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132744.jpg" target="_blank"><img src="../../viewer/photos/20261205_132744.jpg" alt="20261205_132744.jpg" loading="lazy"><span>20261205_132744.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132752.jpg" target="_blank"><img src="../../viewer/photos/20261205_132752.jpg" alt="20261205_132752.jpg" loading="lazy"><span>20261205_132752.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132756.jpg" target="_blank"><img src="../../viewer/photos/20261205_132756.jpg" alt="20261205_132756.jpg" loading="lazy"><span>20261205_132756.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132814.jpg" target="_blank"><img src="../../viewer/photos/20261205_132814.jpg" alt="20261205_132814.jpg" loading="lazy"><span>20261205_132814.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132819.jpg" target="_blank"><img src="../../viewer/photos/20261205_132819.jpg" alt="20261205_132819.jpg" loading="lazy"><span>20261205_132819.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132829.jpg" target="_blank"><img src="../../viewer/photos/20261205_132829.jpg" alt="20261205_132829.jpg" loading="lazy"><span>20261205_132829.jpg</span></a><a class="thumb" href="../../viewer/photos/20261205_132834.jpg" target="_blank"><img src="../../viewer/photos/20261205_132834.jpg" alt="20261205_132834.jpg" loading="lazy"><span>20261205_132834.jpg</span></a></div>
+            </div>
+            
+
+  <h2>Compound / System Failure Roll-Up</h2>
+        <div class="comp-card">
+          <div class="fc-head">
+            <span class="badge b-compound">C-1</span>
+            <b>Single-joint motion loss</b>
+            <span class="conf">risk: moderate</span>
+          </div>
+          <p class="fc-body">Simplest case: one part family fails at one joint. Arm keeps the other 4-5 DOF.</p>
+          <p class="fc-meta"><b>Affected parts:</b> P10 · <b>Checks:</b> D-BUS: Full scan shows exactly one ID failing its checks while every other ID is nominal — isolate further with that joint&#x27;s own leaf-level methods</p>
+        </div>
+        
+        <div class="comp-card">
+          <div class="fc-head">
+            <span class="badge b-compound">C-5</span>
+            <b>Grasp / end-effector failure</b>
+            <span class="conf">risk: moderate</span>
+          </div>
+          <p class="fc-body">Failure confined to the last link, triggered by exceeding stall torque or impact force while gripping.</p>
+          <p class="fc-meta"><b>Affected parts:</b> P10 · <b>Checks:</b> D-VIS: Task-level outcome check: object dropped or crushed | D-TEL: Current load spike on M6 at the moment of failure</p>
+        </div>
+        
+
+  <h2>False Positives Filtered</h2><ul><li><b>20261205_132808.jpg (P9):</b> Part-ID swap misattribution: the raw agent flagged suspected P-1 stress-whitening on P9 around the foreground M6 servo U-bracket and right retaining-screw tab. Direct visual cross-checking against 20261205_132814.jpg, 20261205_132819.jpg, and 20261205_132829.jpg confirms the foreground U-bracket straddling M6 (with the centerline pinhole row) is P10 (Moving jaw), while P9 (fixed gripper body attached to C1) lies behind it and is completely free of cracks or stress-whitening across 9 sharp close-ups. The genuine whitish arch patch was reassigned to (P-1, P10).</li><li><b>20261205_132808.jpg (P10):</b> The minor whitish edge roughness on the bottom-right outer clevis ear beside the M6 idler retaining screw was visually verified as localized FDM overhang/print-edge scuffing rather than an open crack or delamination split; no fissure appears across corroborating angles (20261205_132814.jpg, 20261205_132819.jpg, 20261205_132829.jpg).</li><li><b>20261205_132734.jpg (P8):</b> Minor sawtooth stepping along the lower rim of the M5 servo pocket (also visible in 20261205_132738.jpg) was confirmed to be normal FDM overhang perimeter geometry rather than a crack, delamination split, or impact fracture.</li><li><b>20261205_132728.jpg (C1):</b> Four pale white/grey patches at the rear corners of the camera mount (soft-focus in 20261205_132728.jpg, sharply resolved in 20261205_132734.jpg and 20261205_132738.jpg) are intentional adhesive/putty retention blobs over M2 screw tips, not PLA stress-whitening or fractured bosses.</li></ul>
+
+  <h2>Coverage Gaps & Follow-Up Captures</h2><ul><li>Driver board (E1) and Driver mounting plate (P11) are absent from all 14 photos; USB-C receptacle, barrel jack, onboard regulator, and solder joints cannot be evaluated for E1-3.</li><li>Base motor holder (P2) and table clamp (F3) are absent from all 14 photos; Base (P1) and shoulder_pan servo (M1) appear only as cropped, out-of-focus background slivers (20261205_132719.jpg, 20261205_132723.jpg, 20261205_132819.jpg).</li><li>Rotation pitch (P4) is cropped at the extreme right frame edge in 20261205_132719.jpg and 20261205_132728.jpg, leaving its primary shoulder bosses and opposite walls uninspected.</li><li>Wrist motor holder (P7) is mostly occluded behind P6, P8, M4/M5, and harness wiring in 20261205_132728.jpg, 20261205_132732.jpg, and 20261205_132834.jpg.</li><li>Robot right-side faces and undersides of the shoulder, elbow, and wrist assemblies (P3, P4, P5, P6, P8, M2-M5), as well as the horn-centre screw recesses (M1-M6), were not photographed.</li><li>All 14 photos were captured under diffuse overhead indoor lighting rather than low-angle raking light (D-MAN / P2 protocol), limiting sensitivity to zero-gap hairline cracks and preventing definitive separation of early PLA stress-whitening from cosmetic scuffs on P10.</li><li>Camera mount (C1) rear hex-nut recesses are covered by four adhesive/putty blobs, and the 32x32 UVC camera module (C2) rear 4-pin JST pin solder joints are too small/occluded in top-down shots (20261205_132734.jpg, 20261205_132738.jpg) to clear hairline solder-joint cracks.</li><li>Shot E1 (Moving jaw broad face and root, raking light + ruler, 2x zoom at ~12 cm) and Shot C4 (M6 horn centre, 2x zoom with flash): wipe the P10 jaw-root arch with a dry microfiber cloth first, then capture low-angle raking light (P2/D-MAN protocol) to distinguish early PLA stress-whitening (P-1) from cosmetic abrasion, verify print orientation of the jaw stripes, and confirm whether the M6 horn-centre screw is fitted.</li><li>Shots A1, A2, A3, and E5 (Base back square-on, rear 3/4 cable exits, front 3/4 clamp, and base underside): required to inspect the driver board (E1) USB-C receptacle, barrel jack, and solder joints for E1-3 and to clear P1, P2, P11, and M1 for P-1/P-5/P-6 cracks.</li><li>Shots B1 and B2 (Shoulder left and right sides in upright pose, ~30 cm): captures unobstructed views of Rotation pitch (P4), the unphotographed right side of P3, M1, and M2.</li><li>Shots B3 and B4 (Elbow and wrist right side in upright pose, ~20-26 cm): captures the unphotographed right side of P5, P6, P8, M3-M5, and an unobstructed view of Wrist motor holder (P7) with cables held aside.</li><li>Shot E3 (Camera rear, side-on macro at ~10 cm, 2x zoom, raking light): resolves the 4-pin JST header solder joints on C2 (E1-3 analog) and inspects C1&#x27;s adhesive-covered hex-nut recesses for cracks or loosening; pair with adding cable strain relief to the unclipped camera USB lead.</li><li>Shots E2 (Upper-arm side wall macro + ruler, raking light) and C1-C3 (M2, M3, M4 horn centres with flash): verifies print layer height on P5 and checks high-load shoulder/elbow/wrist horn-centre retention screws and surrounding boss rims.</li></ul>
+
+  <h2>Per-Part Health & Photo Coverage Matrix</h2>
+  <table>
+    <thead><tr><th>Part ID</th><th>Part Name</th><th>Joint</th><th>Photos</th><th>Status</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><code>P1</code></td>
+          <td>Base (Base_SO101)</td>
+          <td><code>shoulder_pan</code></td>
+          <td>4</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P2</code></td>
+          <td>Base motor holder (Base_motor_holder_SO101)</td>
+          <td><code>shoulder_pan</code></td>
+          <td>0</td>
+          <td><span class="badge b-missing">NOT PHOTOGRAPHED</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P3</code></td>
+          <td>Shoulder motor holder (Motor_holder_SO101_Base)</td>
+          <td><code>shoulder_lift</code></td>
+          <td>4</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P4</code></td>
+          <td>Rotation pitch / shoulder bracket (Rotation_Pitch_SO101)</td>
+          <td><code>shoulder_lift</code></td>
+          <td>3</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P5</code></td>
+          <td>Upper arm (Upper_arm_SO101)</td>
+          <td><code>elbow_flex</code></td>
+          <td>7</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P6</code></td>
+          <td>Under arm / forearm (Under_arm_SO101)</td>
+          <td><code>wrist_flex</code></td>
+          <td>10</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P7</code></td>
+          <td>Wrist motor holder (Motor_holder_SO101_Wrist)</td>
+          <td><code>wrist_flex</code></td>
+          <td>3</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P8</code></td>
+          <td>Wrist roll/pitch bracket (Wrist_Roll_Pitch_SO101)</td>
+          <td><code>wrist_roll</code></td>
+          <td>15</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P9</code></td>
+          <td>Gripper body (Wrist_Roll_Follower_SO101)</td>
+          <td><code>gripper</code></td>
+          <td>15</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P10</code></td>
+          <td>Moving jaw (Moving_Jaw_SO101)</td>
+          <td><code>gripper</code></td>
+          <td>11</td>
+          <td><span class="badge b-suspected">SUSPECTED</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>P11</code></td>
+          <td>Driver board mounting plate</td>
+          <td><code>shoulder_pan</code></td>
+          <td>0</td>
+          <td><span class="badge b-missing">NOT PHOTOGRAPHED</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>C1</code></td>
+          <td>Wrist camera mount (Hex-Nut Recess)</td>
+          <td><code>gripper</code></td>
+          <td>12</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>C2</code></td>
+          <td>Wrist camera PCB &amp; lens (32x32 UVC)</td>
+          <td><code>gripper</code></td>
+          <td>11</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M1</code></td>
+          <td>Servo M1 (shoulder_pan, STS3215)</td>
+          <td><code>shoulder_pan</code></td>
+          <td>2</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M2</code></td>
+          <td>Servo M2 (shoulder_lift, STS3215)</td>
+          <td><code>shoulder_lift</code></td>
+          <td>4</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M3</code></td>
+          <td>Servo M3 (elbow_flex, STS3215)</td>
+          <td><code>elbow_flex</code></td>
+          <td>6</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M4</code></td>
+          <td>Servo M4 (wrist_flex, STS3215)</td>
+          <td><code>wrist_flex</code></td>
+          <td>6</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M5</code></td>
+          <td>Servo M5 (wrist_roll, STS3215)</td>
+          <td><code>wrist_roll</code></td>
+          <td>12</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>M6</code></td>
+          <td>Servo M6 (gripper, STS3215)</td>
+          <td><code>gripper</code></td>
+          <td>12</td>
+          <td><span class="badge b-cleared">CLEARED (Not Detected)</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>E1</code></td>
+          <td>Servo driver board (Waveshare/Seeed)</td>
+          <td><code>base</code></td>
+          <td>0</td>
+          <td><span class="badge b-missing">NOT PHOTOGRAPHED</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>E2</code></td>
+          <td>USB-C / camera USB cable</td>
+          <td><code>bus</code></td>
+          <td>12</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>E3</code></td>
+          <td>DC power supply &amp; barrel jack</td>
+          <td><code>base</code></td>
+          <td>0</td>
+          <td><span class="badge b-missing">NOT PHOTOGRAPHED</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>E4</code></td>
+          <td>3-pin Feetech servo bus cables</td>
+          <td><code>bus</code></td>
+          <td>15</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>F1</code></td>
+          <td>Horn / output-shaft screws</td>
+          <td><code>all</code></td>
+          <td>14</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>F2</code></td>
+          <td>Structural printed-part screws</td>
+          <td><code>all</code></td>
+          <td>8</td>
+          <td><span class="badge b-inconclusive">INCONCLUSIVE</span></td>
+        </tr>
+        
+        <tr>
+          <td><code>F3</code></td>
+          <td>Table clamp(s)</td>
+          <td><code>base</code></td>
+          <td>0</td>
+          <td><span class="badge b-missing">NOT PHOTOGRAPHED</span></td>
+        </tr>
+        </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,2509 @@
+{
+  "schema_version": 1,
+  "run_id": "20261205-030520",
+  "generated_at": "2026-12-05T03:06:09.139782+00:00",
+  "prompt": "look for cracks in this image",
+  "images_dir": "docs\\robot real images",
+  "failure_tree_source": "docs/failure_tree.html",
+  "image_tags_source": "docs\\robot real images\\image_tags.json",
+  "targeted_failure_modes": [
+    {
+      "id": "P-1",
+      "title": "Layer delamination / crack propagation",
+      "category": "printed",
+      "mechanism": "Fatigue from cyclic loading or a single overload at a thin cross-section or screw boss"
+    },
+    {
+      "id": "P-5",
+      "title": "Print-defect brittle fracture",
+      "category": "printed",
+      "mechanism": "Under-infill void or poor layer adhesion from the print itself; no visible warning"
+    },
+    {
+      "id": "P-6",
+      "title": "Impact fracture",
+      "category": "printed",
+      "mechanism": "Drop, collision, or unlimited motion driving a link into a hard mechanical stop"
+    },
+    {
+      "id": "E1-3",
+      "title": "Driver board \u2014 connector/regulator fault",
+      "category": "electronics",
+      "mechanism": "USB-C receptacle wear, solder-joint crack, onboard regulator failure, ESD on an I/O pin, barrel-jack crack"
+    }
+  ],
+  "counts": {
+    "images_tagged": 15,
+    "images_assessed": 14,
+    "modes_targeted": 4,
+    "confirmed": 0,
+    "suspected": 1,
+    "inconclusive": 3,
+    "cleared": 9
+  },
+  "executive_summary": "Across all 14 inspected SO-101 photos, no confirmed open cracks, layer delamination splits (P-1), print-defect brittle fractures (P-5), or impact fractures (P-6) were detected on any sharply imaged structural link; P3, P5, P6, P8, P9, C1, and exposed M2-M6 servo housings passed cleanly. One corroborated suspected P-1 anomaly remains on the P10 Moving jaw: five independent close-ups (132756, 132808, 132814, 132819, 132829) show persistent matte, chalky whitish discoloration/scuffing along the cantilever jaw-root fillet/clevis arch directly above M6 and adjacent to the 4-screw horn boss (with the M6 horn-centre screw unverified), but no open fissure is visible, requiring a dry wipe and raking-light macro (E1/C4) to separate early PLA stress-whitening from cosmetic abrasion. Direct visual verification also resolved and filtered a part-ID swap in 20261205_132808.jpg where P10's foreground M6 U-bracket was misattributed to P9, confirming P9 is uncracked across all angles. Inspection remains incomplete for E1-3 (the driver board and P11 were not photographed), base components (P1, P2, M1), P4, P7, and the robot's right-side surfaces, which should be closed via Batch A, B, and E follow-up captures.",
+  "validated_failure_modes": [
+    {
+      "confidence": "medium",
+      "cross_image_notes": "Corroborated across 5 independent close-ups (132756, 132808, 132814, 132819, 132829) from different camera angles and lighting directions, proving the whitish patch at the jaw root/clevis arch is a physical surface feature rather than glare or sensor noise. Visual verification also confirmed that the 132808.jpg agent mislabeled this foreground M6 U-bracket as P9; it is P10. No open hairline crack or layer gap appears in any of the 10 sharp photos showing P10 (including 132734, 132738, 132744, 132752, 132834), so early PLA crazing/stress-whitening cannot yet be confirmed over cosmetic handling abrasion or support-removal whitening.",
+      "evidence_photos": [
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "gripper",
+      "part_id": "P10",
+      "part_name": "Moving jaw",
+      "recommended_action": "Dry-wipe the jaw root with a microfiber cloth to rule out dust/transfer scuffs, then perform a low-angle raking-light macro inspection (shot E1 / D-MAN) and gentle flex check after cyclic gripping; also check Shot C4 to confirm and install the M6 horn-centre screw so bending load is not carried solely by the 4 perimeter horn screws.",
+      "status": "suspected",
+      "summary": "Persistent localized chalky whitish discoloration/scuffing appears along the cantilever jaw-root fillet/clevis arch directly above the black M6 servo housing and adjacent to the 4-screw horn boss, consistent with possible early PLA stress-whitening (or cosmetic scuffing); no open crack or layer delamination split is visible."
+    },
+    {
+      "confidence": "medium",
+      "cross_image_notes": "Front-side close-ups (132808, 132819, 132829) cleanly clear the C2 PCB substrate, gold edges, and M12 lens barrel for gross/impact fractures (P-6 not detected). Rear views (132734, 132738) show an intact white 4-pin JST housing and solder mask, but the individual JST header pin solder joints are too small/partially occluded to rule out hairline solder cracks under the unstrained USB cable load.",
+      "evidence_photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg"
+      ],
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Driver board \u2014 connector/regulator fault",
+      "joint": "gripper",
+      "part_id": "C2",
+      "part_name": "32x32 UVC camera module (PCB/JST connector analog)",
+      "recommended_action": "Capture Shot E3 (side-on macro of rear PCB/JST header) and add mechanical strain relief (zip-tie/clip to C1) so the unclipped USB cable does not load the 4-pin JST solder joints.",
+      "status": "inconclusive",
+      "summary": "Front PCB and lens housing are intact with no cracks, and the rear 4-pin JST housing shows no gross break, but rear JST pin solder joints cannot be resolved closely enough to clear hairline solder-joint cracks under direct cable tension."
+    },
+    {
+      "confidence": "low",
+      "cross_image_notes": "Confirmed via docs/robot real images/image_tags.json and all 14 photo analyses that the main servo driver board (E1) and its mounting plate (P11) do not appear in any captured image.",
+      "evidence_photos": [],
+      "failure_mode_id": "E1-3",
+      "failure_mode_title": "Driver board \u2014 connector/regulator fault",
+      "joint": "base / electronics",
+      "part_id": "E1 / P11",
+      "part_name": "Servo driver board and driver mounting plate",
+      "recommended_action": "Capture Shots A1 and A2 (back of base, square-on and rear 3/4) to visually inspect the USB-C receptacle, barrel jack, onboard regulator, and solder joints, and perform a continuity/wiggle test if disconnects occur.",
+      "status": "inconclusive",
+      "summary": "Driver board and mounting plate (P11) were not photographed in any of the 14 images, so E1-3 USB-C/barrel-jack solder-joint cracks and regulator faults cannot be evaluated."
+    },
+    {
+      "confidence": "medium",
+      "cross_image_notes": "In 20261205_132732.jpg the visible curved inner pocket behind M4 shows clean PLA with no cracks, but across 132728, 132732, and 132834 the majority of P7's load-bearing side walls and screw bosses remain occluded by P6, P8, M4/M5, and harness wires.",
+      "evidence_photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "wrist_flex",
+      "part_id": "P7",
+      "part_name": "Wrist motor holder",
+      "recommended_action": "Capture Shot B4 (wrist right side) with the USB and bus cables held clear to inspect P7's motor-mount bosses and thin flanges.",
+      "status": "inconclusive",
+      "summary": "Small exposed pocket surfaces of P7 appear intact, but heavy occlusion by adjacent wrist brackets, servos, and wiring prevents clearing P7 for P-1, P-5, or P-6 cracks."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Seven sharp front, rear, and oblique close-ups supersede the soft-focus/cropped views in 132728, 132732, 132744, 132752, and 132756. Front corners around the four black M2 screws, stepped mounting arm, M3 mounting flange, and rear cutout corners are all intact (also clearing P-5/P-6). Rear hex-nut recesses are covered by four adhesive/putty blobs.",
+      "evidence_photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "gripper",
+      "part_id": "C1",
+      "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+      "recommended_action": "No structural crack action needed; inspect the four rear adhesive/putty blobs via Shot E3 (consider replacing with M2 nuts) and add USB cable strain relief to C1.",
+      "status": "not_detected",
+      "summary": "Camera mount plate, M2 corner bosses, 90-degree mounting neck, and M3 attachment flange are intact with no cracks, delamination, or P-5/P-6 fractures."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Three sharp side/top views resolve the 3x4/2x4 diamond ventilation wall, webs, cable-routing notch, and clamping walls around M2 with no cracks or stress-whitening (also clearing P-5/P-6). Far-right base-interface side remains unphotographed (Shot B2).",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "shoulder_lift",
+      "part_id": "P3",
+      "part_name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+      "recommended_action": "No crack remediation required on visible left/top faces; capture Shot B2 to inspect the opposite right-side mounting flange.",
+      "status": "not_detected",
+      "summary": "Visible diamond-lattice walls and M2 motor housing flanges are clean and uncracked with no delamination or P-5/P-6 fractures."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Four sharp photos clearly resolve the broad upper-arm face, both M2 fork arms, 4x4 diamond ventilation grid, arched USB cable-slot bridge, integrated side cable clip, and elbow boss with ~0.2 mm FDM layer lines and 45-degree infill cleanly distinguished from cracks (also clearing P-5/P-6).",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "elbow_flex",
+      "part_id": "P5",
+      "part_name": "Upper arm",
+      "recommended_action": "No crack remediation required; optionally clip/strain-relieve the loose camera USB cable passing through the top slot and capture Shot E2/B3 for right-side and raking-light layer verification.",
+      "status": "not_detected",
+      "summary": "Upper arm link, diamond ventilation webs, cable-slot arch, integrated clip, and visible screw bosses are intact with no cracks, delamination, stress-whitening, or P-5/P-6 fractures."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Five sharp views (side, oblique, and overhead) clearly resolve the full forearm beam, elbow clevis and horn screw bosses, 3x3/2x4 ventilation cutout bridges, and integrated bus-cable clips with no cracks or stress-whitening (also clearing P-5/P-6). Cropped/blurred edge sightings in 132734, 132738, 132744, and 132829 are superseded by these sharp full-link photos.",
+      "evidence_photos": [
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "wrist_flex",
+      "part_id": "P6",
+      "part_name": "Under arm",
+      "recommended_action": "No crack remediation required on visible faces; capture Shot B3/B4 to inspect the opposite right-side wall and elbow/wrist horn centres (C2/C3).",
+      "status": "not_detected",
+      "summary": "Under arm beam, diamond/square cutout struts, elbow horn boss, and cable clips are intact with no visible cracks, delamination splits, or P-5/P-6 fractures."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Consistent clean results across 9 sharp views spanning top, side, and oblique angles (132723 through 132834). Minor overhang stepping on the lower M5 pocket rim in 132734/132738 was verified as normal FDM print texture. Right-side and underside wrist surfaces remain partially unphotographed (recommended via Shot B4).",
+      "evidence_photos": [
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "wrist_roll",
+      "part_id": "P8",
+      "part_name": "Wrist roll/pitch",
+      "recommended_action": "No crack remediation required on visible faces; capture Shot B4 to verify the unphotographed right side and underside around M4/M5.",
+      "status": "not_detected",
+      "summary": "Visible U-bracket cheeks, curved arch, diagonal/diamond ventilation struts, 4-counterbore wrist lobe, cable clip, and M5 pocket walls are intact with no P-1, P-5, or P-6 cracks or delamination."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Nine sharp close-ups covering the fixed jaw, stepped inner teeth, side counterbored bosses, M6 servo pocket, C1 mounting flange, and lower wrist-roll flange show continuous teal PLA+ with no cracks, delamination, brittle voids (P-5), or impact chips (P-6). Direct visual check confirmed the raw suspected P-1 flag in 132808.jpg was a P9/P10 part-ID swap on P10's foreground U-bracket.",
+      "evidence_photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-1",
+      "failure_mode_title": "Layer delamination / crack propagation",
+      "joint": "gripper",
+      "part_id": "P9",
+      "part_name": "Wrist_Roll_Follower gripper body",
+      "recommended_action": "No crack remediation required; include side screw bosses and wrist flange in routine periodic visual checks.",
+      "status": "not_detected",
+      "summary": "Fixed gripper body and jaw are structurally intact across all sharp multi-angle views, with no cracks, layer delamination, stress-whitening, or P-5/P-6 fractures."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Nine sharp multi-angle close-ups cover the full moving jaw beam, stepped gripping faces, tip, centerline pinholes, and 4-screw horn boss. Coarse cross-stripes near the tapered tip are uniform bonded FDM layer/contour stepping without voids or broken edges.",
+      "evidence_photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-5",
+      "failure_mode_title": "Print-defect brittle fracture",
+      "joint": "gripper",
+      "part_id": "P10",
+      "part_name": "Moving jaw",
+      "recommended_action": "No brittle fracture detected; use Shot E1 with a ruler and raking light to confirm print orientation of the jaw stripes for bending strength.",
+      "status": "not_detected",
+      "summary": "No print-defect brittle fracture, missing chunks, or open under-infill voids were observed on P10 across all sharp views."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "Across 10 sharp close-up and mid-range frames, exposed black ABS casings and metallic bearing/horn rings on M6 (and visible faces of M2, M3, M4, M5) show intact corners and seams with no housing cracks, crushed ears, or split cases. Normal red internal status LED glow and molded parting seams were verified non-defective.",
+      "evidence_photos": [
+        "20261205_132728.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-6",
+      "failure_mode_title": "Impact fracture",
+      "joint": "gripper / arm servos",
+      "part_id": "M6 (and visible M2-M5)",
+      "part_name": "Feetech STS3215 servo housings",
+      "recommended_action": "No casing repair required; verify M2-M6 horn-centre retention screws via Batch C (C1-C4) and inspect enclosed faces only during disassembly.",
+      "status": "not_detected",
+      "summary": "Exposed servo housings (principally M6, plus visible faces of M2, M3, M4, and M5) show no impact cracks, chipped mounting tabs, or split seams."
+    },
+    {
+      "confidence": "high",
+      "cross_image_notes": "All visible outer edges, jaw tip, inner gripping steps, and M6 horn surround show crisp, unchipped geometry across 9 sharp angles.",
+      "evidence_photos": [
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "failure_mode_id": "P-6",
+      "failure_mode_title": "Impact fracture",
+      "joint": "gripper",
+      "part_id": "P10",
+      "part_name": "Moving jaw",
+      "recommended_action": "No action required for impact fracture; continue routine post-collision checks if hard stops are struck.",
+      "status": "not_detected",
+      "summary": "No chipped jaw tips, crushed contact faces, or impact fractures were detected on P10."
+    }
+  ],
+  "false_positives_filtered": [
+    {
+      "image": "20261205_132808.jpg",
+      "part_id": "P9",
+      "reason": "Part-ID swap misattribution: the raw agent flagged suspected P-1 stress-whitening on P9 around the foreground M6 servo U-bracket and right retaining-screw tab. Direct visual cross-checking against 20261205_132814.jpg, 20261205_132819.jpg, and 20261205_132829.jpg confirms the foreground U-bracket straddling M6 (with the centerline pinhole row) is P10 (Moving jaw), while P9 (fixed gripper body attached to C1) lies behind it and is completely free of cracks or stress-whitening across 9 sharp close-ups. The genuine whitish arch patch was reassigned to (P-1, P10)."
+    },
+    {
+      "image": "20261205_132808.jpg",
+      "part_id": "P10",
+      "reason": "The minor whitish edge roughness on the bottom-right outer clevis ear beside the M6 idler retaining screw was visually verified as localized FDM overhang/print-edge scuffing rather than an open crack or delamination split; no fissure appears across corroborating angles (20261205_132814.jpg, 20261205_132819.jpg, 20261205_132829.jpg)."
+    },
+    {
+      "image": "20261205_132734.jpg",
+      "part_id": "P8",
+      "reason": "Minor sawtooth stepping along the lower rim of the M5 servo pocket (also visible in 20261205_132738.jpg) was confirmed to be normal FDM overhang perimeter geometry rather than a crack, delamination split, or impact fracture."
+    },
+    {
+      "image": "20261205_132728.jpg",
+      "part_id": "C1",
+      "reason": "Four pale white/grey patches at the rear corners of the camera mount (soft-focus in 20261205_132728.jpg, sharply resolved in 20261205_132734.jpg and 20261205_132738.jpg) are intentional adhesive/putty retention blobs over M2 screw tips, not PLA stress-whitening or fractured bosses."
+    }
+  ],
+  "coverage_gaps": [
+    "Driver board (E1) and Driver mounting plate (P11) are absent from all 14 photos; USB-C receptacle, barrel jack, onboard regulator, and solder joints cannot be evaluated for E1-3.",
+    "Base motor holder (P2) and table clamp (F3) are absent from all 14 photos; Base (P1) and shoulder_pan servo (M1) appear only as cropped, out-of-focus background slivers (20261205_132719.jpg, 20261205_132723.jpg, 20261205_132819.jpg).",
+    "Rotation pitch (P4) is cropped at the extreme right frame edge in 20261205_132719.jpg and 20261205_132728.jpg, leaving its primary shoulder bosses and opposite walls uninspected.",
+    "Wrist motor holder (P7) is mostly occluded behind P6, P8, M4/M5, and harness wiring in 20261205_132728.jpg, 20261205_132732.jpg, and 20261205_132834.jpg.",
+    "Robot right-side faces and undersides of the shoulder, elbow, and wrist assemblies (P3, P4, P5, P6, P8, M2-M5), as well as the horn-centre screw recesses (M1-M6), were not photographed.",
+    "All 14 photos were captured under diffuse overhead indoor lighting rather than low-angle raking light (D-MAN / P2 protocol), limiting sensitivity to zero-gap hairline cracks and preventing definitive separation of early PLA stress-whitening from cosmetic scuffs on P10.",
+    "Camera mount (C1) rear hex-nut recesses are covered by four adhesive/putty blobs, and the 32x32 UVC camera module (C2) rear 4-pin JST pin solder joints are too small/occluded in top-down shots (20261205_132734.jpg, 20261205_132738.jpg) to clear hairline solder-joint cracks."
+  ],
+  "recommended_next_captures": [
+    "Shot E1 (Moving jaw broad face and root, raking light + ruler, 2x zoom at ~12 cm) and Shot C4 (M6 horn centre, 2x zoom with flash): wipe the P10 jaw-root arch with a dry microfiber cloth first, then capture low-angle raking light (P2/D-MAN protocol) to distinguish early PLA stress-whitening (P-1) from cosmetic abrasion, verify print orientation of the jaw stripes, and confirm whether the M6 horn-centre screw is fitted.",
+    "Shots A1, A2, A3, and E5 (Base back square-on, rear 3/4 cable exits, front 3/4 clamp, and base underside): required to inspect the driver board (E1) USB-C receptacle, barrel jack, and solder joints for E1-3 and to clear P1, P2, P11, and M1 for P-1/P-5/P-6 cracks.",
+    "Shots B1 and B2 (Shoulder left and right sides in upright pose, ~30 cm): captures unobstructed views of Rotation pitch (P4), the unphotographed right side of P3, M1, and M2.",
+    "Shots B3 and B4 (Elbow and wrist right side in upright pose, ~20-26 cm): captures the unphotographed right side of P5, P6, P8, M3-M5, and an unobstructed view of Wrist motor holder (P7) with cables held aside.",
+    "Shot E3 (Camera rear, side-on macro at ~10 cm, 2x zoom, raking light): resolves the 4-pin JST header solder joints on C2 (E1-3 analog) and inspects C1's adhesive-covered hex-nut recesses for cracks or loosening; pair with adding cable strain relief to the unclipped camera USB lead.",
+    "Shots E2 (Upper-arm side wall macro + ruler, raking light) and C1-C3 (M2, M3, M4 horn centres with flash): verifies print layer height on P5 and checks high-load shoulder/elbow/wrist horn-centre retention screws and surrounding boss rims."
+  ],
+  "compound_rollups": [
+    {
+      "compound_id": "C-1",
+      "title": "Single-joint motion loss",
+      "why": "Simplest case: one part family fails at one joint. Arm keeps the other 4-5 DOF.",
+      "risk_level": "moderate",
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "P10"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "P-1",
+          "part_id": "P10",
+          "status": "suspected",
+          "summary": "Persistent localized chalky whitish discoloration/scuffing appears along the cantilever jaw-root fillet/clevis arch directly above the black M6 servo housing and adjacent to the 4-screw horn boss, consistent with possible early PLA stress-whitening (or cosmetic scuffing); no open crack or layer delamination split is visible."
+        }
+      ],
+      "recommended_checks": [
+        "D-BUS: Full scan shows exactly one ID failing its checks while every other ID is nominal \u2014 isolate further with that joint's own leaf-level methods"
+      ]
+    },
+    {
+      "compound_id": "C-5",
+      "title": "Grasp / end-effector failure",
+      "why": "Failure confined to the last link, triggered by exceeding stall torque or impact force while gripping.",
+      "risk_level": "moderate",
+      "highest_leaf_status": "suspected",
+      "affected_parts": [
+        "P10"
+      ],
+      "triggered_by": [
+        {
+          "failure_mode_id": "P-1",
+          "part_id": "P10",
+          "status": "suspected",
+          "summary": "Persistent localized chalky whitish discoloration/scuffing appears along the cantilever jaw-root fillet/clevis arch directly above the black M6 servo housing and adjacent to the 4-screw horn boss, consistent with possible early PLA stress-whitening (or cosmetic scuffing); no open crack or layer delamination split is visible."
+        }
+      ],
+      "recommended_checks": [
+        "D-VIS: Task-level outcome check: object dropped or crushed",
+        "D-TEL: Current load spike on M6 at the moment of failure"
+      ]
+    }
+  ],
+  "part_matrix": [
+    {
+      "part_id": "P1",
+      "part_name": "Base (Base_SO101)",
+      "category": "printed",
+      "link": "base_link",
+      "joint": "shoulder_pan",
+      "photo_count": 4,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132819.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "P2",
+      "part_name": "Base motor holder (Base_motor_holder_SO101)",
+      "category": "printed",
+      "link": "base_link",
+      "joint": "shoulder_pan",
+      "photo_count": 0,
+      "photos": [],
+      "overall_status": "not_visible",
+      "findings": []
+    },
+    {
+      "part_id": "P3",
+      "part_name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+      "category": "printed",
+      "link": "shoulder_link",
+      "joint": "shoulder_lift",
+      "photo_count": 4,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Visible diamond-lattice walls and M2 motor housing flanges are clean and uncracked with no delamination or P-5/P-6 fractures."
+        }
+      ]
+    },
+    {
+      "part_id": "P4",
+      "part_name": "Rotation pitch / shoulder bracket (Rotation_Pitch_SO101)",
+      "category": "printed",
+      "link": "shoulder_link",
+      "joint": "shoulder_lift",
+      "photo_count": 3,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132728.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "P5",
+      "part_name": "Upper arm (Upper_arm_SO101)",
+      "category": "printed",
+      "link": "upper_arm_link",
+      "joint": "elbow_flex",
+      "photo_count": 7,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Upper arm link, diamond ventilation webs, cable-slot arch, integrated clip, and visible screw bosses are intact with no cracks, delamination, stress-whitening, or P-5/P-6 fractures."
+        }
+      ]
+    },
+    {
+      "part_id": "P6",
+      "part_name": "Under arm / forearm (Under_arm_SO101)",
+      "category": "printed",
+      "link": "lower_arm_link",
+      "joint": "wrist_flex",
+      "photo_count": 10,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Under arm beam, diamond/square cutout struts, elbow horn boss, and cable clips are intact with no visible cracks, delamination splits, or P-5/P-6 fractures."
+        }
+      ]
+    },
+    {
+      "part_id": "P7",
+      "part_name": "Wrist motor holder (Motor_holder_SO101_Wrist)",
+      "category": "printed",
+      "link": "lower_arm_link",
+      "joint": "wrist_flex",
+      "photo_count": 3,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "inconclusive",
+          "confidence": "medium",
+          "summary": "Small exposed pocket surfaces of P7 appear intact, but heavy occlusion by adjacent wrist brackets, servos, and wiring prevents clearing P7 for P-1, P-5, or P-6 cracks."
+        }
+      ]
+    },
+    {
+      "part_id": "P8",
+      "part_name": "Wrist roll/pitch bracket (Wrist_Roll_Pitch_SO101)",
+      "category": "printed",
+      "link": "wrist_link",
+      "joint": "wrist_roll",
+      "photo_count": 15,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Visible U-bracket cheeks, curved arch, diagonal/diamond ventilation struts, 4-counterbore wrist lobe, cable clip, and M5 pocket walls are intact with no P-1, P-5, or P-6 cracks or delamination."
+        }
+      ]
+    },
+    {
+      "part_id": "P9",
+      "part_name": "Gripper body (Wrist_Roll_Follower_SO101)",
+      "category": "printed",
+      "link": "gripper_link",
+      "joint": "gripper",
+      "photo_count": 15,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Fixed gripper body and jaw are structurally intact across all sharp multi-angle views, with no cracks, layer delamination, stress-whitening, or P-5/P-6 fractures."
+        }
+      ]
+    },
+    {
+      "part_id": "P10",
+      "part_name": "Moving jaw (Moving_Jaw_SO101)",
+      "category": "printed",
+      "link": "moving_jaw_so101_v1_link",
+      "joint": "gripper",
+      "photo_count": 11,
+      "photos": [
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "suspected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "suspected",
+          "confidence": "medium",
+          "summary": "Persistent localized chalky whitish discoloration/scuffing appears along the cantilever jaw-root fillet/clevis arch directly above the black M6 servo housing and adjacent to the 4-screw horn boss, consistent with possible early PLA stress-whitening (or cosmetic scuffing); no open crack or layer delamination split is visible."
+        },
+        {
+          "failure_mode_id": "P-5",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "No print-defect brittle fracture, missing chunks, or open under-infill voids were observed on P10 across all sharp views."
+        },
+        {
+          "failure_mode_id": "P-6",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "No chipped jaw tips, crushed contact faces, or impact fractures were detected on P10."
+        }
+      ]
+    },
+    {
+      "part_id": "P11",
+      "part_name": "Driver board mounting plate",
+      "category": "printed",
+      "link": "base_link",
+      "joint": "shoulder_pan",
+      "photo_count": 0,
+      "photos": [],
+      "overall_status": "not_visible",
+      "findings": []
+    },
+    {
+      "part_id": "C1",
+      "part_name": "Wrist camera mount (Hex-Nut Recess)",
+      "category": "printed",
+      "link": "wrist_camera_link",
+      "joint": "gripper",
+      "photo_count": 12,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": [
+        {
+          "failure_mode_id": "P-1",
+          "status": "not_detected",
+          "confidence": "high",
+          "summary": "Camera mount plate, M2 corner bosses, 90-degree mounting neck, and M3 attachment flange are intact with no cracks, delamination, or P-5/P-6 fractures."
+        }
+      ]
+    },
+    {
+      "part_id": "C2",
+      "part_name": "Wrist camera PCB & lens (32x32 UVC)",
+      "category": "electronics",
+      "link": "wrist_camera_link",
+      "joint": "gripper",
+      "photo_count": 11,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": [
+        {
+          "failure_mode_id": "E1-3",
+          "status": "inconclusive",
+          "confidence": "medium",
+          "summary": "Front PCB and lens housing are intact with no cracks, and the rear 4-pin JST housing shows no gross break, but rear JST pin solder joints cannot be resolved closely enough to clear hairline solder-joint cracks under direct cable tension."
+        }
+      ]
+    },
+    {
+      "part_id": "M1",
+      "part_name": "Servo M1 (shoulder_pan, STS3215)",
+      "category": "servo",
+      "link": "base_link",
+      "joint": "shoulder_pan",
+      "photo_count": 2,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "M2",
+      "part_name": "Servo M2 (shoulder_lift, STS3215)",
+      "category": "servo",
+      "link": "shoulder_link",
+      "joint": "shoulder_lift",
+      "photo_count": 4,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": []
+    },
+    {
+      "part_id": "M3",
+      "part_name": "Servo M3 (elbow_flex, STS3215)",
+      "category": "servo",
+      "link": "upper_arm_link",
+      "joint": "elbow_flex",
+      "photo_count": 6,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "M4",
+      "part_name": "Servo M4 (wrist_flex, STS3215)",
+      "category": "servo",
+      "link": "lower_arm_link",
+      "joint": "wrist_flex",
+      "photo_count": 6,
+      "photos": [
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132744.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "M5",
+      "part_name": "Servo M5 (wrist_roll, STS3215)",
+      "category": "servo",
+      "link": "wrist_link",
+      "joint": "wrist_roll",
+      "photo_count": 12,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "M6",
+      "part_name": "Servo M6 (gripper, STS3215)",
+      "category": "servo",
+      "link": "gripper_link",
+      "joint": "gripper",
+      "photo_count": 12,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "not_detected",
+      "findings": []
+    },
+    {
+      "part_id": "E1",
+      "part_name": "Servo driver board (Waveshare/Seeed)",
+      "category": "electronics",
+      "link": "base_link",
+      "joint": "base",
+      "photo_count": 0,
+      "photos": [],
+      "overall_status": "not_visible",
+      "findings": []
+    },
+    {
+      "part_id": "E2",
+      "part_name": "USB-C / camera USB cable",
+      "category": "electronics",
+      "link": "upper_arm_link",
+      "joint": "bus",
+      "photo_count": 12,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "E3",
+      "part_name": "DC power supply & barrel jack",
+      "category": "electronics",
+      "link": "base_link",
+      "joint": "base",
+      "photo_count": 0,
+      "photos": [],
+      "overall_status": "not_visible",
+      "findings": []
+    },
+    {
+      "part_id": "E4",
+      "part_name": "3-pin Feetech servo bus cables",
+      "category": "electronics",
+      "link": "upper_arm_link",
+      "joint": "bus",
+      "photo_count": 15,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "F1",
+      "part_name": "Horn / output-shaft screws",
+      "category": "fastener",
+      "link": "gripper_link",
+      "joint": "all",
+      "photo_count": 14,
+      "photos": [
+        "20261205_132719(0).jpg",
+        "20261205_132719.jpg",
+        "20261205_132723.jpg",
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132744.jpg",
+        "20261205_132752.jpg",
+        "20261205_132756.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132829.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "F2",
+      "part_name": "Structural printed-part screws",
+      "category": "fastener",
+      "link": "upper_arm_link",
+      "joint": "all",
+      "photo_count": 8,
+      "photos": [
+        "20261205_132728.jpg",
+        "20261205_132732.jpg",
+        "20261205_132734.jpg",
+        "20261205_132738.jpg",
+        "20261205_132808.jpg",
+        "20261205_132814.jpg",
+        "20261205_132819.jpg",
+        "20261205_132834.jpg"
+      ],
+      "overall_status": "inconclusive",
+      "findings": []
+    },
+    {
+      "part_id": "F3",
+      "part_name": "Table clamp(s)",
+      "category": "fastener",
+      "link": "base_link",
+      "joint": "base",
+      "photo_count": 0,
+      "photos": [],
+      "overall_status": "not_visible",
+      "findings": []
+    }
+  ],
+  "image_assessments": [
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished normal ~0.2 mm FDM top-skin infill lines and contour perimeters on the broad upper face, specular highlight along the chamfered edge of the 4-hole shoulder boss, shadow under the integrated side cable clip, and designed cutouts (arch opening, top USB slot, elbow diamond ventilation grid, and 4-hole horn pattern) from cracks or layer splits.",
+          "joint": "elbow_flex",
+          "location_in_image": "Upper-left to center diagonal link (from M2 servo at upper-center down-left to M3 elbow joint at lower-left)",
+          "part_id": "P5",
+          "part_name": "Upper arm",
+          "recommended_action": "No action required for cracks/fractures; continue routine periodic inspection around the integrated cable clip and unclipped USB cable slot.",
+          "status": "not_detected",
+          "visual_evidence": "Both fork arms around M2, the inner arch cutout, the top USB cable pass-through slot, the integrated side cable clip holding the M2->M3 bus cable, the 4-hole boss at the shoulder end, and the diamond-perforated elbow end are sharply visible in teal PLA with continuous surfaces and no hairline cracks, layer delamination splits, stress-whitening, or impact/brittle fractures (also clearing P-5 and P-6)."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Ruled out the 3x4 diamond ventilation grid cutouts, designed cable-routing notch along the lower-right edge, normal horizontal/vertical 0.2 mm layer lines, and a tiny dark surface speck on the lower-right edge near the M2->M3 wire (no radiating split or material separation).",
+          "joint": "shoulder_lift",
+          "location_in_image": "Upper-center-right rectangular housing surrounding black servo M2",
+          "part_id": "P3",
+          "part_name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "recommended_action": "No action required for cracks/fractures.",
+          "status": "not_detected",
+          "visual_evidence": "The visible side wall with its 3x4 diamond ventilation lattice, the webs between cutouts, and the upper/lower flanges clamping M2 are intact with no visible cracks, delamination, stress-whitening, or chipped edges (also clearing P-5 and P-6)."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished bright metallic/plastic specular glints around the two installed silver Phillips horn screws, the two empty countersunk holes below them, normal FDM layer stepping, and cable shadows at the elbow slot from radiating cracks or stress-whitening.",
+          "joint": "wrist_flex",
+          "location_in_image": "Lower-left to bottom-center link extending downward from M3 at the elbow toward the bottom edge of the frame",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "No crack action required on the visible elbow horn boss and shaft; inspect the obscured opposite side and lower wrist end during a multi-angle check.",
+          "status": "not_detected",
+          "visual_evidence": "The visible elbow clevis, the horn surround with 2 silver Phillips screws, the cable-routing clip/slot below the screws, and the upper-to-mid shaft of the under arm are clearly visible and show intact teal PLA with no cracks, screw-boss splits, stress-whitening, or fractures (also clearing P-5 and P-6). The extreme lower wrist end approaches the shadowed bottom edge of the frame."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished the circular recessed mounting boss and normal FDM layer lines on the visible side wall from cracks; remaining surfaces are cut off by the right frame border or shadowed behind wiring.",
+          "joint": "shoulder_lift",
+          "location_in_image": "Far upper-right edge of frame, right of P3",
+          "part_id": "P4",
+          "part_name": "Rotation pitch",
+          "recommended_action": "Capture a view centered on the shoulder/base joint to inspect the off-frame and shadowed sides of P4.",
+          "status": "inconclusive",
+          "visual_evidence": "The visible portion of the side wall and circular boss shows no cracks or fractures, but much of P4 extends off the right edge of the frame and into shadow around M1, preventing full clearance for P-1, P-5, or P-6."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Edge-of-frame cropping and occlusion by P4 and cables prevent distinguishing surface details.",
+          "joint": "shoulder_pan",
+          "location_in_image": "Extreme top-right edge of frame behind P4",
+          "part_id": "P1",
+          "part_name": "Base",
+          "recommended_action": "Inspect in a photo framing the base and shoulder_pan joint directly.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small edge of the base is visible at the top-right corner of the frame, heavily cropped and partially occluded, so cracks or fractures (P-1, P-5, P-6) cannot be evaluated."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Softer focus, shadow, and bottom-edge cropping prevent reliable inspection of high-stress features or potential hairline cracks.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-center-right edge of frame below P6",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Inspect in a dedicated close-up centered on the wrist assembly.",
+          "status": "inconclusive",
+          "visual_evidence": "Only the edge of the wrist roll/pitch link is visible right at the bottom border of the frame with softer focus and partial occlusion by wiring; no gross break is seen, but fine cracks or delamination (P-1, P-5, P-6) cannot be reliably cleared."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Edge cropping and out-of-plane focus at the bottom border prevent reliable surface inspection.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-center-right border of frame",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Inspect in a dedicated close-up of the gripper and wrist assembly.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a cropped edge of the gripper body appears at the bottom border of the image in softer focus, making crack, delamination, or fracture inspection (P-1, P-5, P-6) inconclusive."
+        }
+      ],
+      "image": "20261205_132719.jpg",
+      "image_quality_notes": "Sharp foreground focus across P5 (upper arm), P3 (shoulder motor holder), M2, and the upper/elbow portion of P6 (under arm), with ~0.2 mm FDM layer lines and top-skin infill lines clearly resolvable. Moderate indoor lighting creates mild specular highlights on rounded corners and M3 screw heads and shadows inside clevis pockets. P4, P1, P8, and P9 lie at the right or bottom frame edges with partial cropping/occlusion and softer focus.",
+      "parts_inspected": [
+        "P5",
+        "P3",
+        "P6",
+        "P4",
+        "P1",
+        "P8",
+        "P9"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished normal ~0.2 mm FDM layer lines, diagonal top-skin infill lines on the broad face, minor staircase stepping along the curved bridge over the USB cable slot, and mild specular glare along rounded edges from actual delamination splits, hairline cracks, or stress-whitening.",
+          "joint": "elbow_flex",
+          "location_in_image": "Center-left to upper-center foreground spanning from the 4-hole shoulder_lift horn boss down-left to the diamond-perforated elbow end",
+          "part_id": "P5",
+          "part_name": "Upper arm",
+          "recommended_action": "No structural repair needed; continue routine periodic inspection. (Separate wiring note: secure the loose camera USB cable running through the upper-arm slot to prevent snag/pinch loads on the arm.)",
+          "status": "not_detected",
+          "visual_evidence": "Full upper arm is sharply in focus. The 4-hole shoulder horn boss, integrated side cable clip root, broad face, arched bridge over the camera USB slot, and all bridges between the diamond ventilation holes at the elbow end show continuous blue/teal PLA with no hairline cracks, layer separation, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked concentric FDM perimeter lines around the two countersunk screw counterbores, specular highlights on the rounded elbow horn rim, and shadowed seam transitions along the cable channel; none represent cracks or stress-whitening.",
+          "joint": "wrist_flex",
+          "location_in_image": "Lower-left to bottom-center, extending down from the M3 elbow_flex joint through the forearm body into the P8 bracket",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "No structural repair needed on visible regions; inspect the opposite/occluded face of the horn boss in complementary views if full 360-degree clearance is required.",
+          "status": "not_detected",
+          "visual_evidence": "The elbow horn boss with 2 installed silver Phillips screws and 2 open holes, as well as the upper/mid forearm body and cable channel, are sharply focused and intact. No radial cracks around screw bosses, no layer delamination, and no stress-whitening are visible."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished normal ~0.2 mm FDM layer stepping on the vertical walls and a small dark dust/residue speck near the lower clip corner from genuine cracks or fractured edges.",
+          "joint": "shoulder_lift",
+          "location_in_image": "Upper-right foreground housing M2 around the diamond-grid ventilation wall",
+          "part_id": "P3",
+          "part_name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "recommended_action": "No damage seen on the visible faces; inspect the far-right cropped mounting flange in a wider frame if full base-interface verification is needed.",
+          "status": "not_detected",
+          "visual_evidence": "The visible diamond-perforated wall, integrated clip/tab edge, and housing walls surrounding M2 show intact bridges and clean edges without cracks or delamination. The far-right edge extends out of frame."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Separated normal vertical FDM layer lines and slight seam texture on the U-bracket cheek from actual layer delamination splits or stress-whitening.",
+          "joint": "wrist_roll",
+          "location_in_image": "Lower-center U-shaped bracket wrapping around the bottom of P6 and M4",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No crack detected on visible U-bracket faces; verify the occluded inner/rear faces via another camera angle during routine checks.",
+          "status": "not_detected",
+          "visual_evidence": "Outer U-bracket arms and side walls visible in focus show uniform teal PLA color and intact edges with no cracks or delamination splits. Back and lower-inner surfaces are partially occluded."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Avoided mistaking motion/depth-of-field softness or shadowed circular cutout edges for cracks, while acknowledging fine hairline defects cannot be cleared under blur.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-center edge hanging below P8 toward the table surface",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Inspect a closer, in-focus view of the gripper body and jaw roots (e.g., front/side gripper close-up) to rule out hairline cracks or stress-whitening.",
+          "status": "inconclusive",
+          "visual_evidence": "While no gross fracture is visible on the exposed side wall, the gripper body sits outside the primary focal plane (soft focus) and is partially cropped at the bottom edge of the frame, preventing reliable detection or clearance of hairline cracks or jaw-root stress-whitening."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Edge-of-frame cropping and lack of focus preclude meaningful surface inspection.",
+          "joint": "shoulder_pan",
+          "location_in_image": "Far top-right corner/edge behind and right of P3",
+          "part_id": "P1",
+          "part_name": "Base",
+          "recommended_action": "Inspect a dedicated base-level photograph to clear P1 for cracks or delamination.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small, out-of-focus edge sliver of the base housing is visible at the far top-right border, insufficient to confirm or rule out P-1, P-5, or P-6 failures."
+        }
+      ],
+      "image": "20261205_132723.jpg",
+      "image_quality_notes": "Good indoor lighting with sharp focus across primary foreground parts P5 (upper arm), P6 (forearm/elbow horn), P8 (wrist bracket), and the visible face of P3 (shoulder holder). Normal ~0.2 mm FDM layer lines and top-skin infill lines are clearly resolvable. Depth-of-field softens toward the bottom-center (P9 gripper body) and far top-right edge (P1 base, heavily cropped). Standard diffuse lighting (not dedicated raking light) produces minor specular sheen on rounded blue/teal PLA edges.",
+      "parts_inspected": [
+        "P5",
+        "P6",
+        "P3",
+        "P8",
+        "P9",
+        "P1"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Distinguished diagonal 45-deg FDM top-skin infill lines, horizontal 0.2 mm layer lines along the side wall, the molded/printed perimeter step along the lower third, and normal stair-stepping inside the 4x4 diamond grid from cracks or layer separation.",
+          "joint": "elbow_flex",
+          "location_in_image": "Center-top to upper-right spanning x=28%-82%, y=2%-53%",
+          "part_id": "P5",
+          "part_name": "Upper arm",
+          "recommended_action": "No structural crack action required; optionally add a cable clip/zip-tie for the loose USB cable passing through the top slot to prevent future snagging.",
+          "status": "not_detected",
+          "visual_evidence": "Full top and side faces are sharp and intact: all webs between the 4x4 diamond cutouts, corners of the rectangular cable slot, inside fillet of the teardrop cutout, lower integrated bus-cable clip, elbow screw bosses, and the 4-hole fork arm around M2 show uniform teal PLA with no cracks, splits, chipping, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Distinguished CAD chamfer edge shadows along the main beam, normal FDM layer lines, and the assembly joint seam where P6 meets P7/P8 from structural cracks or delamination.",
+          "joint": "wrist_flex",
+          "location_in_image": "Center-left to lower-left spanning x=14%-45%, y=41%-78%",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "No action required for cracks; verify during motion that the elbow/wrist bus-cable service loops do not pinch.",
+          "status": "not_detected",
+          "visual_evidence": "Full beam, elbow fork around M3 (including the 3 Phillips horn screw bosses), two integrated bus-cable clips along the lower/right edge, and the wrist diamond-cutout bracket are sharp and continuous with no hairline cracks, fractured webs, or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Checked diamond-cutout webs and cable-clip root for stress-whitening or layer splits; only normal FDM print texture and lighting gradients are present.",
+          "joint": "shoulder_lift",
+          "location_in_image": "Upper-right behind M2 servo, x=75%-94%, y=6%-46%",
+          "part_id": "P3",
+          "part_name": "Shoulder motor holder (Motor_holder_SO101_Base)",
+          "recommended_action": "No crack observed on visible upper/side face; inspect underside/base mount in a shoulder-focused photo if full clearance is needed.",
+          "status": "not_detected",
+          "visual_evidence": "Visible upper/side bracket with 2x4 diamond cutouts and side bus-cable guide shows crisp edges and intact bridges with no visible cracks or fractures."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Confirmed the dark lines around the M6 servo recess and screw heads are normal part-to-part assembly seams and countersink shadows rather than cracks.",
+          "joint": "wrist_roll",
+          "location_in_image": "Lower-left wrist region, x=9%-21%, y=75%-88%",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No crack detected on visible faces; inspect the underside/opposite flange from a side/underneath view if full-part clearance is required.",
+          "status": "not_detected",
+          "visual_evidence": "Visible side flange with four small Phillips screws and the adjacent wrist housing edges are intact with no radial cracks or stress-whitening around the screw heads."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Specular highlights on M2 aluminum horn discs and shadow transitions at servo-to-bracket seams were verified not to be casing cracks.",
+          "joint": "shoulder_lift / elbow_flex / wrist_flex / gripper",
+          "location_in_image": "M2 at x=67%-82%, y=11%-37%; M3 at x=37%-44%, y=42%-48%; M4 at x=16%-22%, y=67%-76%; M6 at x=16%-21%, y=79%-85%",
+          "part_id": "M2, M3, M4, M6",
+          "part_name": "Feetech servos (shoulder_lift, elbow_flex, wrist_flex, gripper)",
+          "recommended_action": "No casing damage observed; continue routine post-collision checks if hard stops are hit.",
+          "status": "not_detected",
+          "visual_evidence": "All visible black servo housings and aluminum horn interfaces show intact corners and flat faces without impact fractures, crushed edges, or split seams."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Avoided misinterpreting shallow depth-of-field blur or the white/grey glue blobs at the four corners as PLA stress-whitening or delamination.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-left foreground edge, x=11%-23%, y=89%-100%",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "Re-inspect with a close-up, in-focus raking-light photo covering the bottom rim and hex-nut recesses to rule out hairline cracks.",
+          "status": "inconclusive",
+          "visual_evidence": "No gross fracture or split is visible on the upper portion of the blue plate, but the bottom-left foreground is softened by depth-of-field blur, the bottom edge of C1 is cropped at the frame border, and the screw/nut recesses are covered by glue blobs."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Verified that the four white/grey blobs at the PCB corners are intentional glue securing the M2 screw tips rather than fractured solder/plastic; dark PCB traces/silkscreen are blurred rather than cracked.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-left foreground inside C1, x=13%-20%, y=90%-99%",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Take a sharp macro photo of C2's PCB, 4-pin JST solder pins, and glue joints, and add strain relief/clipping for the unclipped USB cable pulling upward on the JST connector.",
+          "status": "inconclusive",
+          "visual_evidence": "The camera PCB rear, 4-pin JST connector, heat-shrink junction, and four corner glue blobs show no gross break or dislodgement, but shallow depth-of-field blur prevents reliable inspection for hairline PCB cracks, solder-joint cracks at the JST pins, or micro-cracks in the glue blobs."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Confirmed the rectangular transition around M6 is a designed servo pocket rather than a split.",
+          "joint": "gripper",
+          "location_in_image": "Lower-left between wrist and camera mount, x=11%-20%, y=83%-92%",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Capture an angled/front view of the gripper body and jaw roots in sharp focus to clear P9 completely.",
+          "status": "inconclusive",
+          "visual_evidence": "Visible neck and rear walls around the M6 servo pocket show no obvious crack, but the part is slightly soft-focus and the high-stress gripper jaws/jaw roots are occluded underneath."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "Verified visible assembly gap between P6 and P7/P8 is an expected inter-part seam.",
+          "joint": "wrist_flex",
+          "location_in_image": "Lower-left wrist joint, x=12%-22%, y=65%-82%",
+          "part_id": "P7",
+          "part_name": "Wrist motor holder",
+          "recommended_action": "Inspect from a side wrist close-up with the USB cable moved aside.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small portion of the left diamond-cutout wall is visible (looking intact), while most of P7 is occluded behind P6, P8, M4, and the black USB cable."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1, P-5, P-6",
+          "false_positive_checks": "None needed; occlusion/cropping limits inspection.",
+          "joint": "shoulder_lift / wrist_roll",
+          "location_in_image": "P4 at far right edge x=93%-99%, y=13%-38%; M5 inside wrist x=13%-19%, y=74%-81%",
+          "part_id": "P4, M5",
+          "part_name": "Rotation pitch (P4) and wrist_roll servo (M5)",
+          "recommended_action": "Inspect in photos centered on the shoulder base (for P4) and wrist roll joint (for M5).",
+          "status": "inconclusive",
+          "visual_evidence": "P4 is mostly cropped off the right frame edge (visible 3-hole tab edge appears intact) and M5 is almost completely hidden inside P7/P8."
+        }
+      ],
+      "image": "20261205_132728.jpg",
+      "image_quality_notes": "Diffuse overhead lighting over a light wood-grain table with good exposure and high detail across the central arm (P5, P6, P3, P8, M2, M3, M4). Moderate sensor/JPEG grain and normal 0.2 mm FDM layer lines + 45-deg top-skin infill are clearly visible and distinguishable from cracks. Depth-of-field falls off toward the bottom-left foreground (C1, C2, P9 are noticeably soft), C1's bottom edge is clipped at the lower border, and P4 is mostly cropped at the right border.",
+      "parts_inspected": [
+        "P5",
+        "P6",
+        "P3",
+        "P4",
+        "P7",
+        "P8",
+        "P9",
+        "C1",
+        "C2",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished diagonal top-skin infill lines on the broad face, ~0.2 mm FDM layer lines on the vertical fork walls, and dark wire/clip shadows around the top-right M3 screw boss from hairline cracks or delamination splits.",
+          "joint": "elbow_flex",
+          "location_in_image": "Top-right to upper-center forked link (around M3 screw boss, central cutout, and right-edge wire clip)",
+          "part_id": "P5",
+          "part_name": "Upper arm",
+          "recommended_action": "No action required for P-1, P-5, or P-6 on P5; visible geometry is intact.",
+          "status": "not_detected",
+          "visual_evidence": "The broad blue PLA faces, U-shaped central cutout walls, right-side cable clip, and M3 screw boss at top-right are clean and continuous with no hairline cracks, layer separation, chipped edges, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished the 3x3 diamond ventilation cutouts, normal stepped joint seam/shadow between the link and perforated bridge, and the loose M3->M4 wire loop/USB cable shadows from fractures or delamination.",
+          "joint": "wrist_flex",
+          "location_in_image": "Center to center-left link featuring the 3x3 diamond-perforated bridge and clevis arms extending toward M4",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "No action required for P-1, P-5, or P-6 on P6; visible structure is intact.",
+          "status": "not_detected",
+          "visual_evidence": "All bridges between the 3x3 diamond cutouts, the clevis side walls, and the side mounting holes are intact and free of cracks, brittle fracture, or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished concentric stair-stepped 0.2 mm FDM layer lines on the curved inner pocket behind M4 and shadows around the M4 servo body from layer delamination or cracking.",
+          "joint": "wrist_flex",
+          "location_in_image": "Center-left clevis pocket and side walls cradling the black M4 servo body",
+          "part_id": "P7",
+          "part_name": "Wrist motor holder",
+          "recommended_action": "No action required on the visible portions; inspect occluded underside behind M4 during routine maintenance if needed.",
+          "status": "not_detected",
+          "visual_evidence": "Visible holder walls and curved pocket behind M4 show uniform blue PLA with intact edges and no cracks, splits, or stress-whitening around the servo pocket."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished the two side diamond windows exposing M5, the rectangular M5 side cutout, the top wire-clip seam, and specular glare along the left flange edge from cracks or stress-whitening.",
+          "joint": "wrist_roll",
+          "location_in_image": "Lower-left bracket housing M5 with top wire clip and side diamond windows",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No action required for P-1, P-5, or P-6 on P8; sharp corners around M5 and diamond windows are intact.",
+          "status": "not_detected",
+          "visual_evidence": "The top wire clip, bridges between the two diamond windows, sharp inner corners of the M5 housing frame, and rounded flange over M6 are all solid with no cracking, delamination, or whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished recessed black mounting screw heads, four silver M6 horn screws, and normal surface print texture from radial screw-boss cracks or stress-whitening.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-left flange below M5/P8 with two black screws and four silver horn screws on M6",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Visible flange and screw bosses look clean; capture a gripper-centered view if full distal inspection is needed.",
+          "status": "not_detected",
+          "visual_evidence": "The visible gripper body face around the two black socket screws and the M6 horn mount shows clean blue PLA with no radial cracks, chipped edges, or stress-whitening; lower edges extend toward the bottom frame border."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked the small visible root section below the M6 four-screw horn for cracks; remaining jaw length is outside the frame.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-left edge of frame extending downward from the M6 silver-screw horn",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "Re-inspect using a photo framed on the gripper jaw and tip to clear P10 for P-1/P-5/P-6.",
+          "status": "inconclusive",
+          "visual_evidence": "Only the proximal edge near the M6 horn is visible at the bottom-left border (appearing intact), while the jaw arm, root transitions, and tip are cropped out of frame."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Verified the black USB cable strain-relief entry at the bottom edge is not obscured by glare, but the printed camera mount itself is cropped.",
+          "joint": "gripper",
+          "location_in_image": "Bottom-center edge of frame where the black USB cable meets its connector/strain relief",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "Inspect a dedicated wrist/camera-mount view to check the hex-nut recess, screw bosses, and camera housing for cracks.",
+          "status": "inconclusive",
+          "visual_evidence": "The camera mount is cut off at the bottom edge of the frame; only a sliver of the mounting edge near the USB cable termination is visible, making full crack inspection impossible."
+        }
+      ],
+      "image": "20261205_132732.jpg",
+      "image_quality_notes": "Sharp, well-lit top-down close-up in focus across P5, P6, P7, P8, and the upper portion of P9, with 0.2 mm FDM layer lines and top-skin infill clearly resolvable. P10 (moving jaw) and C1 (wrist camera mount) are cropped at the bottom-left/bottom-center edge of the frame, and portions of P7/M4/M3 are partially occluded by adjacent links and cables.",
+      "parts_inspected": [
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "C1"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished genuine cracks from normal 45-degree diagonal FDM top-skin infill lines on the rear plate, layer lines along the stepped neck, and small dark screw-tip dimples/recesses in the centers of the four grey/white glue-putty blobs.",
+          "joint": "gripper",
+          "location_in_image": "Lower-center foreground: rectangular camera mount plate with rear cutout window, four putty blobs, stepped neck, and two-screw flange above it.",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "No structural crack remediation needed on C1; periodically verify the four putty/glue blobs remain tight against vibration or replace with M2 nuts, and add cable strain relief so the USB lead does not tug on the camera mount/JST plug.",
+          "status": "not_detected",
+          "visual_evidence": "Full mount is in sharp focus. No hairline cracks, layer delamination, chipped edges, or stress-whitening observed around the two black M3 mounting screws, the stepped arm/elbow bend, the four sharp 90-degree inside corners of the rear cutout window, or the PLA around the four M2 glue/putty blobs."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Checked the horizontal mating line between the white 4-pin JST plug and PCB receptacle (normal connector seam) and ruled out PCB surface glare/traces as cracks; hidden front-side components and under-plug pin solder joints cannot be visually cleared from this rear-only view.",
+          "joint": "gripper",
+          "location_in_image": "Lower-center foreground, visible through the rectangular rear window of C1 (black PCB with white 4-pin JST connector and 4-wire cable exit).",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect the front side of the PCB and JST header solder joints directly (or check for intermittent USB disconnects), and add a zip-tie/clip strain relief between the heat-shrink USB junction and C1 so cable tension is not carried by the JST solder joints.",
+          "status": "inconclusive",
+          "visual_evidence": "The exposed rear PCB solder mask, visible SMD pads, and white 4-pin JST housing appear intact with no visible cracks or burn marks, but the JST pin solder joints are partially occluded/small and the front face of the PCB is hidden behind the mount plate while the unstrained USB cable pulls directly on the plug."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Ruled out normal faint FDM layer lines on the curved upper housing and shadowed seams where C1 and M6 meet the gripper body.",
+          "joint": "gripper",
+          "location_in_image": "Mid-left to center: curved blue gripper housing holding black servo M6 on the left and supporting C1 in the center, plus the stationary jaw extending down-left.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No crack-related action needed based on visible surfaces; inspect the inner jaw faces and M6 hex-nut recesses from the front/underside during routine maintenance.",
+          "status": "not_detected",
+          "visual_evidence": "Visible upper saddle, M6 servo surround, C1 mounting flange border, and stationary jaw outer side edge are sharp and clean with no hairline cracks, layer separation, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked the dark open center hole of the silver servo horn (known missing/unconfirmable center screw, not a plastic fracture) and normal FDM layer texture along the jaw edge.",
+          "joint": "gripper",
+          "location_in_image": "Lower-left foreground: silver servo horn with 4 Phillips screws mounted on the blue moving jaw extending downward.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No cracks detected on visible surfaces; confirm whether a horn-center screw is installed per assembly spec and monitor the horn surround during cyclic gripping.",
+          "status": "not_detected",
+          "visual_evidence": "The blue PLA flange surrounding the silver servo horn and its four screws, the jaw root near M6, and the visible jaw arm with side fastener holes show no radial cracks, splits, chipped edges, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Explicitly checked and ruled out: (1) concentric stair-stepped FDM layer lines on the top curved arch, (2) diagonal top-skin infill lines around the two diamond cutouts, and (3) minor sawtooth perimeter/overhang stepping along the bottom rim of the M5 servo pocket\u2014all are consistent with normal FDM print geometry rather than propagated cracks or impact fractures.",
+          "joint": "wrist_roll",
+          "location_in_image": "Upper-center: blue housing with two diamond cutouts, curved arch on top, and rectangular M5 servo pocket on the right.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No crack remediation required; if desired, examine the lower rim of the M5 servo pocket under raking light during routine inspection to confirm the minor perimeter stepping is purely cosmetic.",
+          "status": "not_detected",
+          "visual_evidence": "The cutout bridge, curved arch, top-right screw pocket, and M5 servo pocket walls are in good focus and show no hairline fractures, layer delamination splits, or stress-whitening."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Not applicable as the part is mostly cropped out of frame rather than showing any crack signature.",
+          "joint": "wrist_flex",
+          "location_in_image": "Very top edge of the frame (top-right behind the black USB cable and red/white/black servo wires).",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "Capture a wider or wrist_flex-centered photo if full crack clearance for P6 is required.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a tiny blue edge sliver of P6 is visible right at the top frame boundary, partially occluded by wiring, making it impossible to verify whether cracks or impact damage exist on the body of the link."
+        }
+      ],
+      "image": "20261205_132734.jpg",
+      "image_quality_notes": "High-resolution close top view in even indoor lighting with sharp focus across the camera mount (C1), rear camera PCB (C2), gripper body (P9), moving jaw horn area (P10), and wrist roll/pitch housing (P8). P6 (under arm) is cropped to a tiny sliver at the top-right edge, and the front/underside surfaces of C2, P9, and P10 are occluded from this camera angle.",
+      "parts_inspected": [
+        "C1",
+        "C2",
+        "P9",
+        "P10",
+        "P8",
+        "P6",
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Distinguished normal 0.2 mm horizontal FDM layer lines, top-skin infill texture on the square frame, the dark shadow inside the 45-degree inside bend between the vertical screw flange and angled camera frame, and hand-molded surface folds/dark M2 screw-tip dimples in the 4 grey-white putty blobs from actual cracks, delamination splits, or stress-whitening.",
+          "joint": "gripper",
+          "location_in_image": "Lower-right foreground (attached to P9 by two black M3 screws, framing C2)",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "No PLA crack found; periodically check that the 4 putty blobs holding the M2 screw tips have not loosened or become brittle under vibration (consider replacing with M2 nuts).",
+          "status": "not_detected",
+          "visual_evidence": "Both black M3 screw bosses on the vertical mounting flange, the angled transition bend to the square frame, and all four corner M2 boss areas surrounding the grey-white putty blobs show continuous blue PLA with intact edges and no hairline cracks, layer separation, chips, or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Verified that small dark/metallic marks on the rear PCB are normal SMD components and test pads, and that the apparent crease at the wire entry is the edge of the white JST housing and black heat-shrink sleeve rather than a cracked connector body.",
+          "joint": "gripper",
+          "location_in_image": "Center of the C1 square cutout in the lower-right foreground",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect the JST header solder joints under magnification/angled lighting if intermittent USB disconnects occur, and add strain relief (zip-tie or clip to C1) so the JST plug does not carry cable load directly.",
+          "status": "inconclusive",
+          "visual_evidence": "The visible rear face of the black PCB, the white 4-pin JST plug, the four colored leads, and the black heat-shrink USB junction show no obvious fracture or broken housing, but the JST pin solder joints and front side of the PCB are too small/occluded in this top-down view to rule out hairline solder-joint cracks."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Distinguished the chamfer/step edge below the M6 servo cheek, normal FDM layer stepping on the upper curved flange, the intentional open circular screw hole to the right of C1, and the recessed central tip slot of the stationary jaw from cracks or delamination.",
+          "joint": "gripper",
+          "location_in_image": "Center of image, enclosing servo M6 and extending downward behind C1 to the right jaw tip",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No action required for cracks; continue periodic visual checks at screw bosses and jaw root.",
+          "status": "not_detected",
+          "visual_evidence": "The visible upper flange, left servo-retaining cheek beneath M6, screw-mounting wall behind C1 (including the adjacent circular hole), and stationary jaw arm down to the gripper tip show continuous blue PLA with no cracks, splits, chipped edges, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Checked the dark shading/slight print-surface roughness at the top 11-12 o'clock rim of the circular horn boss near M6, the chamfer line below the horn, and the four small circular holes along the jaw beam; all are normal print geometry/lighting shadows rather than fractures.",
+          "joint": "gripper",
+          "location_in_image": "Center-left extending downward from the 4-screw horn of M6 to the bottom jaw tip",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No action required; horn boss and jaw beam appear structurally sound.",
+          "status": "not_detected",
+          "visual_evidence": "The circular boss around the four silver Phillips pan-head horn screws, the jaw beam with four alignment/lightening holes, and the lower jaw tip are intact with no radial cracks around the screw holes, no layer delamination, and no impact fractures."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Distinguished the intentional diamond/hexagonal cutout on the front-left face and slight dark print-overhang roughness along the bottom edge of the M5 servo window from cracks.",
+          "joint": "wrist_roll",
+          "location_in_image": "Upper-center of image above P9, framing servo M5",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No action required for the visible portion of P8.",
+          "status": "not_detected",
+          "visual_evidence": "The visible blue PLA housing around the diamond cutout, the bridge below the M5 servo cutout, and the collar meeting P9 are continuous and show no cracks, splits, or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Checked the open center hole of the M6 horn and the exposed black casing corners of M6 and M5; reflections on the servo housings are specular highlights rather than casing cracks.",
+          "joint": "gripper / wrist_roll",
+          "location_in_image": "M6 at center-left inside P9; M5 inside the upper-center P8 rectangular cutout",
+          "part_id": "M6, M5",
+          "part_name": "Gripper servo (M6) and wrist_roll servo (M5)",
+          "recommended_action": "No visible casing or horn damage; full inspection requires disassembly if servo play develops.",
+          "status": "not_detected",
+          "visual_evidence": "Visible portions of the black M6 and M5 servo housings and the M6 horn with four seated silver Phillips screws show no cracks or broken tabs, though hidden casing faces inside P9/P8 are occluded."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1 / P-5 / P-6",
+          "false_positive_checks": "Confirmed the edge at the very top border above P8 is cut off by framing rather than fractured.",
+          "joint": "wrist_flex",
+          "location_in_image": "Extreme top edge of the frame above P8",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "Inspect P6 in a wider/dedicated frame covering the wrist_flex joint to confirm integrity.",
+          "status": "inconclusive",
+          "visual_evidence": "P6 is clipped at the extreme top border of the image and largely out of frame/occluded by P8 and the servo wire loop, preventing reliable crack inspection."
+        }
+      ],
+      "image": "20261205_132738.jpg",
+      "image_quality_notes": "Sharp, well-lit close-up top view in good focus on C1, C2, P9, P10, P8, and M6/M5, with minor specular glare on silver screw heads and black servo casings. P6 is clipped at the top edge of the frame, and C2's JST pin solder joints are partially occluded/too small to resolve hairline cracks.",
+      "parts_inspected": [
+        "C1",
+        "C2",
+        "P9",
+        "P10",
+        "P8",
+        "P6",
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished normal 0.2 mm FDM layer lines, top-skin perimeter rings around the 4 horn screw holes, minor filament fuzz/dust specks, and the open central horn-access cutout from cracks, layer delamination, or stress-whitening (none observed). Checked for P-5 brittle voids and P-6 impact chipping near the jaw tip and horn boss; none seen.",
+          "joint": "gripper",
+          "location_in_image": "upper-center-left jaw extending from M6 horn boss to closed tip near top-center",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "None required for P10; note separately that the open central access hole prevents confirming whether the M6 horn-centre screw is fitted.",
+          "status": "not_detected",
+          "visual_evidence": "Moving jaw body, row of pad-attachment holes, closed jaw tip, and the rectangular 4-screw horn-mount boss around M6 are sharply in focus in blue/teal PLA with intact edges and no visible hairline cracks, layer splits, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Separated the designed cable-routing notch/tabs below M6, the dark side pivot counterbore, normal FDM layer stepping on the fixed jaw, and slight corner overhang texture on the notch edge from fractures or delamination splits (none observed; P-5/P-6 defects also absent).",
+          "joint": "gripper",
+          "location_in_image": "upper-center-right fixed jaw and center chassis wrapping M6 above the wrist_roll cable loop",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "None required for visible surfaces of P9.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw, pad-attachment hole row, side pivot counterbore, cable-routing slot tabs, and main gripper body wrapping M6 show continuous, intact PLA surfaces with no cracks, chipped edges, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Ruled out normal FDM overhang/bridging stringing inside the 3 diagonal ventilation cutouts and beneath the center cable clip, as well as minor surface scuffing/dust specks at the bottom rounded rim of the 4-counterbore lobe; no stress-whitening halos or cracks radiate from the 4 screw counterbores (P-5/P-6 also absent).",
+          "joint": "wrist_roll",
+          "location_in_image": "lower-center bracket below M5 with cable clip, diagonal slots on left, and 4-counterbore lobe at bottom-center",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "None required for visible front/side surfaces of P8.",
+          "status": "not_detected",
+          "visual_evidence": "The wrist roll/pitch bracket, raised M4->M5 cable clip, diagonal slot ribs, and 4-screw counterbored wrist lobe are clearly visible and intact with uniform blue PLA and no hairline cracks or layer separation."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "The thin gap visible between C1 and P9 is the mechanical mating interface of the separate bracket rather than a fracture, but the flat mounting face and hex-nut recess are occluded by the edge-on viewing angle.",
+          "joint": "gripper",
+          "location_in_image": "mid-left edge protruding outward from P9 toward the white keyboard",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "Capture a face-on or raking-light image of C1 to inspect the hex-nut recess, screw boss, and adhesive/fastener interface for hairline cracks or delamination.",
+          "status": "inconclusive",
+          "visual_evidence": "C1 is seen strictly edge-on at mid-left; while the visible outer edge shows no gross break, the hex-nut recess, fastener seat, and broad printed faces cannot be inspected."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Visible edges near M4 show normal layer lines without fracture, but most of the link and its wrist_flex bosses lie outside the bottom frame boundary or in shadow.",
+          "joint": "wrist_flex",
+          "location_in_image": "bottom-left/bottom-center edge next to M4 below P8",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "Capture a wider view covering the full P6 link and wrist_flex screw bosses under raking light to complete crack inspection.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small partial section of P6 is visible at the bottom-left edge of the frame; no cracks are seen in the visible strip, but the majority of the part is cut off."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked dark servo housings for impact cracks, casing splits, or deformed mounting ears; only normal matte casing reflections are visible.",
+          "joint": "gripper",
+          "location_in_image": "upper-center-left inside P9/P10 (M6), center recess (M5), and bottom-center edge (M4)",
+          "part_id": "M6",
+          "part_name": "Gripper servo M6 (plus M5/M4 visible housings)",
+          "recommended_action": "None required for visible servo housings; inspect M4/M5 full bodies in a view covering the lower arm.",
+          "status": "not_detected",
+          "visual_evidence": "The visible black servo casing of M6 (and partially visible housings of M5 and M4) shows intact plastic walls without impact cracks or casing splits."
+        }
+      ],
+      "image": "20261205_132744.jpg",
+      "image_quality_notes": "Sharp, well-lit low side view of the wrist and gripper resting on a wood-grain surface. Primary foreground parts P8, P9, P10, and M6 are in clear focus with visible 0.2 mm FDM layer lines. C1 (camera mount) and C2 (32x32 UVC camera PCB) are seen edge-on at mid-left so their flat faces, hex-nut recess, and solder joints cannot be inspected. P6 (under arm) and M4/M5 are only partially visible near frame edges/recesses. The driver board (relevant to E1-3) is outside the frame and not visible in this image.",
+      "parts_inspected": [
+        "P8",
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "P6",
+        "M6",
+        "M5",
+        "M4"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished faint horizontal/diagonal 0.2 mm FDM layer stepping on the curved jaw spine, light specular highlights near the jaw tip (x=36-41%, y=10-20%), intentional small pinholes along the jaw face, and the dark counterbore shadow around the lower-right horn screw rim (x=45%, y=69%) from genuine hairline cracks or splits.",
+          "joint": "gripper",
+          "location_in_image": "Foreground left jaw from tip (x=38%, y=10%) through arch/root (x=35%, y=52%) to M6 horn boss (x=37-49%, y=49-73%)",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No crack remediation needed; during routine maintenance verify whether the M6 horn-center screw is installed inside the open central access hole.",
+          "status": "not_detected",
+          "visual_evidence": "The entire moving jaw body, inner arch over M6, jaw tip, and the four-screw M6 horn surround are in sharp focus and structurally intact. No hairline cracks, layer delamination splits, chipped edges, or stress-whitening patches appear around the four Phillips screw bosses, central access hole, or thin lower-right horn rim. Also no evidence of P-5 brittle fracture or P-6 impact fracture."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Ruled out a curved dark hair lying on the wooden desk behind the right side of the gripper (x=61-90%, y=54-95%), intentional horizontal stepped jaw-face tiers (y=30%, y=43%), recessed servo-pocket step lines (x=58-60%, y=50-70%), designed alignment pinholes, and a small rectangular slot/notch in the lower flange (x=50-55%, y=77-81%) as non-crack features.",
+          "joint": "gripper",
+          "location_in_image": "Center-right fixed jaw (x=39-61%, y=10-55%), side housing with two screw bosses (x=53-68%, y=48-78%), and lower base flange (x=22-68%, y=71-88%)",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No structural action required for P9; continue periodic raking-light visual checks around the side screw bosses and base flange.",
+          "status": "not_detected",
+          "visual_evidence": "The fixed jaw arm, stepped inner grip surface, upper/lower recessed side screw bosses, and circular lower base flange are clearly visible and show continuous blue PLA with uniform layer lines and no cracks, delamination, chipped edges, or stress-whitening (clearing P-1, P-5, and P-6 on all visible surfaces)."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked dark plastic side walls for impact splits versus sensor ISO grain and specular glare; confirmed silver collar edge near the horn is a metallic spline/horn ring, not cracked plastic.",
+          "joint": "gripper",
+          "location_in_image": "Center-left below P10 arch (x=20-45%, y=55-76%)",
+          "part_id": "M6",
+          "part_name": "Gripper servo (STS3215)",
+          "recommended_action": "No servo housing repair needed; ensure wrist-roll service loop slack cannot snag during rotation.",
+          "status": "not_detected",
+          "visual_evidence": "Visible black servo casing walls, horn spline interface, and 3-wire bus exit are intact without casing cracks, impact dents, or torn wire insulation."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Distinguished minor dust specks and specular reflections on the black knurled focus ring and upper PCB edge from physical cracks or broken SMD/board features.",
+          "joint": "gripper",
+          "location_in_image": "Left-center above hand (x=8-26%, y=50-71%)",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect the rear USB connector solder joints from behind if investigating E1-3-style intermittent disconnects, as no driver board is visible and the rear of C2 is occluded.",
+          "status": "not_detected",
+          "visual_evidence": "The visible black lens barrel, knurled focus ring, and upper/front edge of the camera PCB show no cracks, chipped corners, or fractured housing. Rear USB cable/connector solder joints are not visible from this angle."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Confirmed light-blue beveled highlight on the left mounting plate edge (x=7-17%, y=66-73%) is normal FDM edge stepping/glare rather than a crack, while refraining from clearing occluded fasteners/glue joints.",
+          "joint": "gripper",
+          "location_in_image": "Far left edge beneath C2 PCB and partially behind thumb (x=5-23%, y=62-77%)",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "Capture a clear side/underside view without hand occlusion under raking light to inspect the hex-nut recess, screw bosses, and P9 attachment joint.",
+          "status": "inconclusive",
+          "visual_evidence": "The exposed outer left edge of the blue printed mount under the C2 PCB shows no visible cracks, but the hex-nut recess, mounting screw/glue joints, and attachment arm to P9 are occluded by the C2 PCB, hand, and M6 servo."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Verified the visible blue edges at the bottom margin are the cropped P8 bracket rim rather than debris, and avoided assuming integrity from the uncaptured rest of the part.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom frame edge below M5 and service loop (x=28-35%, y=95-100%; x=56-59%, y=98-100%)",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Inspect P8 in a frame centered on the wrist-roll joint to check its horn attachment and bracket ribs for cracks.",
+          "status": "inconclusive",
+          "visual_evidence": "Only small cropped edges of the blue P8 bracket are visible at the bottom edge of the frame, partially obscured by the hand and M5-to-M6 service loop, preventing crack assessment."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Separated normal shadows under the P9 flange and service loop from casing damage, but visibility is insufficient to clear the servo body.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom center beneath P9 flange (x=39-57%, y=84-98%)",
+          "part_id": "M5",
+          "part_name": "Wrist roll servo (STS3215)",
+          "recommended_action": "Inspect M5 in a dedicated wrist-roll view if checking for housing or spline impact damage.",
+          "status": "inconclusive",
+          "visual_evidence": "Only the upper edge of the M5 servo housing and silver horn coupling appear at the bottom margin behind the wire loop; the rest of the casing is out of frame."
+        }
+      ],
+      "image": "20261205_132752.jpg",
+      "image_quality_notes": "Sharp focus and good exposure on the foreground gripper (P9, P10), M6 servo/horn, and C2 camera lens/PCB, with moderate ISO grain visible on dark plastic and the wooden desk background. Partial occlusion affects C1 (underside/attachment hidden by hand and C2 PCB), while P8 and M5 are cropped at the bottom frame edge. No servo driver board is in frame (E1-3 driver-board connector checks are not applicable to this view). A loose curved hair on the wooden desk to the right of P9 is a background artifact, not a part defect.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "P8",
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished from specular glare and normal 0.2 mm FDM layer lines; the pale patches appear localized on the corner/rim around the horn recess and jaw root rather than uniform lighting reflections, though minor cosmetic PLA handling scuffs cannot be ruled out without raking light.",
+          "joint": "gripper",
+          "location_in_image": "Center-left foreground, around the 4 silver Phillips pan-head M6 horn screws and the lower jaw root corner of P10 above the M6 servo bearing ring and connector.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "Perform a raking-light (P2) inspection around the 4-screw horn surround and jaw root after cyclic gripper use, and verify whether the central M6 horn-spline retention screw is installed through the open center hole.",
+          "status": "suspected",
+          "visual_evidence": "Faint whitish scuffs/discoloration along the lower perimeter of the 4-screw horn boss and the adjacent corner of the jaw root (consistent with possible early PLA stress-whitening or handling wear); no open crack or layer split is visible."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-5",
+          "false_positive_checks": "Stepped print-layer lines near the tapered upper jaw tip, top-skin infill texture on inner stepped faces, and the intentional row of small grip-pad mounting holes were checked and confirmed to be normal FDM geometry rather than voids or cracks.",
+          "joint": "gripper",
+          "location_in_image": "Upper-left to center-left foreground (P10 moving jaw beam, tip, and 4-screw horn block).",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No action needed for brittle fracture on P10; monitor alongside periodic horn inspection.",
+          "status": "not_detected",
+          "visual_evidence": "The entire moving jaw beam, jaw tip, inner gripping faces, and 4-screw horn mounting block are in sharp focus with intact contours and no missing chunks, brittle splits, or open print-void fractures."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Minor surface sheen and stepped layer ridges on the jaw tip and base block were verified not to be chipped edges or impact fractures.",
+          "joint": "gripper",
+          "location_in_image": "Upper-left to center-left foreground (P10 moving jaw tip, inner jaw face, and base block).",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "None.",
+          "status": "not_detected",
+          "visual_evidence": "No chipped edges, crushed contact faces, or impact-induced fractures are visible on the moving jaw tip or body."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked the minor layer step / Z-seam notch on the front-center rounded lip of the bottom wrist flange and the stepped inner jaw faces; both follow normal 0.2 mm FDM extrusion/layer boundaries rather than transverse or inter-layer crack separation.",
+          "joint": "gripper",
+          "location_in_image": "Center to right foreground (P9 fixed jaw, side counterbored holes, M6 servo cradle, and horizontal bottom flange above the curled 3-wire cable).",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Include the bottom wrist flange lip and side screw bosses in routine raking-light checks, but no defect is currently indicated.",
+          "status": "not_detected",
+          "visual_evidence": "The fixed jaw spine, inner stepped faces, both side counterbored screw bosses, and the bottom wrist-mount flange are clearly visible in focus with continuous layer bonding and no hairline cracks or delamination splits."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-5",
+          "false_positive_checks": "Intentional grip-pad hole rows along the outer jaw spine and counterbored side mounting holes show clean circular perimeters with no radial cracking or under-extrusion voids.",
+          "joint": "gripper",
+          "location_in_image": "Center to right foreground (P9 fixed jaw body and base).",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "None.",
+          "status": "not_detected",
+          "visual_evidence": "No brittle fracture surfaces, broken screw bosses, or structural voids are visible anywhere on the exposed faces of P9."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Normal light-blue/cyan PLA surface texture and slight specular highlight along the flange rim were checked and are not fracture edges.",
+          "joint": "gripper",
+          "location_in_image": "Center to right foreground (P9 fixed jaw tip through bottom mounting flange).",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "None.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw tip, outer edges, and bottom flange show no chips, crushed corners, or impact fractures."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "The visible angled arm on the far left shows normal FDM layer texture with no split, but the key stress zones (hex-nut recess and camera mounting bosses) are hidden behind P10 and M6.",
+          "joint": "gripper",
+          "location_in_image": "Far left behind the M6 servo and P10 jaw base (angled cyan bracket arm).",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "Inspect C1 from a rear/top-down angle where the hex-nut recess, screw joints, and camera retaining cradle are unobstructed.",
+          "status": "inconclusive",
+          "visual_evidence": "Only the outer cyan side arm of C1 is partially visible; while that small exposed edge shows no obvious fracture, most of the mount\u2014including the hex-nut recess and screw/adhesive joints\u2014is occluded behind P10 and M6."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Visible silkscreen/pad markings on the back corner of the C2 PCB and the black plastic lens barrel edge show no broken board corner, but connector pins and solder joints are out of view.",
+          "joint": "gripper",
+          "location_in_image": "Mid-left behind P10 jaw base and above the M6 servo (cream/tan PCB corner and dark circular lens barrel edge).",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect the C2 PCB front/back faces and USB connector directly from the camera side; check the separate driver board directly since it is not in this frame.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a corner of the camera PCB and the side edge of the lens barrel are visible behind P10/M6; the USB/wire connector and solder joints on C2 are occluded, and the main driver board itself is not visible in this image."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Curved cyan surface at the very bottom edge is largely shadowed and occluded by the M5 servo bearing collar and curled 3-wire cable.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-center frame edge, directly beneath the silver M5 bearing/horn collar and behind the white/red/black servo wire loop.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Capture an unobstructed lower wrist view to inspect P8's horn boss and thin walls for cracks.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small sliver at the top edge of P8 is visible at the bottom border of the photo, insufficient to clear or detect cracks or delamination."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "The red glow visible near the right side of M6 is the servo indicator LED / internal reflection at the connector housing rather than heat damage or a melted pad.",
+          "joint": "gripper",
+          "location_in_image": "Lower-center foreground, black servo housing flanked by silver bearing rings and white 3-pin JST connector with black/red/white wires on the right side.",
+          "part_id": "M6",
+          "part_name": "Gripper servo (STS3215)",
+          "recommended_action": "None from this angle; perform continuity/telemetry checks if intermittent disconnects occur.",
+          "status": "not_detected",
+          "visual_evidence": "The exposed black servo body, silver bearing rings, white 3-pin connector housing, and wire entry look intact with no visible housing crack, broken connector shell, or strained/frayed leads (internal PCB/solder joints are enclosed)."
+        }
+      ],
+      "image": "20261205_132756.jpg",
+      "image_quality_notes": "Close-up, well-lit indoor hand-held side view in sharp focus across the primary foreground parts (P10 moving jaw, P9 gripper body, and M6 servo). Mild smartphone ISO grain is visible on flat surfaces. C1 (camera mount) and C2 (UVC camera PCB/lens) are mostly occluded behind P10 and M6, and P8 (wrist roll/pitch) is nearly out of frame at the bottom edge.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "P8",
+        "M6"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished from specular glare and dust: specks on the left arch and right screw-tab lip stay bright matte white across curved/chamfered surfaces rather than mirror highlights, though no open dark split or separated layer gap is visible; could be minor assembly abrasion rather than active delamination.",
+          "joint": "gripper",
+          "location_in_image": "Center-right around the M6 servo U-bracket: outer left wall beside the left silver bearing ring, front-left arch above M6, and the thin blue screw tab around the bottom-right silver screw above the servo wires.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "Perform raking-light inspection (D-MAN) and gentle flex check around the M6 bearing surround and bottom-right screw tab; monitor during cyclic grip loads for crack propagation.",
+          "status": "suspected",
+          "visual_evidence": "Small localized white scuffs/stress-whitening specks on the blue PLA face above and left of the M6 bearing ring, plus localized whitish discoloration and slight edge roughness on the thin printed tab around the bottom-right silver retaining screw."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked that the stepped contour lines along the curved jaw ridge are normal 0.2 mm FDM top-skin stair-stepping, the five aligned circular holes along the ridge are design features with no radiating cracks, and the rectangular seam at the C1 arm interface is the normal multi-part mounting joint rather than a fracture.",
+          "joint": "gripper",
+          "location_in_image": "Upper-right to center of image: fixed jaw spine extending toward the wooden table and the side wall meeting the C1 mount arm.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No action required for the jaw spine; continue routine post-collision checks (P-6).",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw spine, alignment pinholes, and the C1-to-P9 junction wall are sharply in focus with intact blue PLA layers and no hairline cracks, splits, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked against top-layer infill lines on the flat plate and neck, the chamfered step between the square plate and mounting arm, and a stray dark hair lying on the wooden desk just above the top-right edge of the mount.",
+          "joint": "gripper",
+          "location_in_image": "Center-left: rectangular camera plate behind the PCB, stepped neck/arm extending right to P9, and bottom cable exit.",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "None for structural cracks; consider adding a printed lens bezel/hood per existing viewer notes to protect the exposed camera module during impacts.",
+          "status": "not_detected",
+          "visual_evidence": "All visible blue PLA edges, plate corners, stepped neck/arm transition, and USB cable exit perimeter are crisp and intact with no cracks, chips, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Distinguished normal silkscreen markings, exposed gold board edges, and minor solder/flux residue near the bottom-right corner pads from cracked solder joints or fractured substrate; rear glue blobs and back-side USB connector solder joints are occluded behind the mount plate.",
+          "joint": "gripper",
+          "location_in_image": "Center-left mounted on the front face of C1: 32x32 black/gold PCB, four corner black M2 screws, and protruding lens barrel.",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Visual check of rear PCB glue blobs and USB cable solder joints from behind the mount if intermittent disconnects occur.",
+          "status": "not_detected",
+          "visual_evidence": "Front PCB surface, all four M2 screw corners, gold-plated edges, and the black lens barrel/knurled focus ring appear intact with no visible PCB cracks, delaminated pads, or broken components."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Confirmed that the vertical line bisecting the black housing is the standard molded enclosure seam rather than a crack, and minor surface speckles are light dust.",
+          "joint": "gripper",
+          "location_in_image": "Center-right inside P9's U-bracket: black servo housing and left/right silver bearing rings.",
+          "part_id": "M6",
+          "part_name": "Gripper servo (non-horn idler side)",
+          "recommended_action": "None required for housing integrity.",
+          "status": "not_detected",
+          "visual_evidence": "Black servo case and both silver bearing rings are clearly visible and show no housing cracks, deformation, or chipped mounting ears."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Verified that the diamond/hexagonal openings are designed ventilation cutouts with normal FDM layer lines along the struts; lower portion of P8 is cropped at the bottom frame edge.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-center below P9's U-bracket, extending to the bottom edge of the frame.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Inspect the lower out-of-frame section in another view if full-link clearance is needed.",
+          "status": "not_detected",
+          "visual_evidence": "Visible upper body and thin struts framing the hexagonal ventilation cutouts are sharp and intact with no cracks or delamination splits."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Visible tip edge shows normal FDM layer lines and no fracture, but the high-stress jaw root and servo horn interface cannot be evaluated from this non-horn-side camera angle.",
+          "joint": "gripper",
+          "location_in_image": "Top-right behind P9's fixed jaw, with the jaw tip resting against the wooden table.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "Inspect P10 from the opposite (horn) side and with jaws open to clear the jaw root and horn interface.",
+          "status": "inconclusive",
+          "visual_evidence": "Only the outer tip and rear edge of P10 are visible behind P9; the jaw root, pivot, and horn-side body are occluded."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Only small dark surfaces are visible behind the P8 ventilation cutouts, insufficient to confirm or rule out housing or horn damage.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-center recessed inside P8's hexagonal cutouts.",
+          "part_id": "M5",
+          "part_name": "Wrist roll servo",
+          "recommended_action": "Inspect M5 directly in a wrist-roll side/rear view if wrist_roll anomalies occur.",
+          "status": "inconclusive",
+          "visual_evidence": "M5 is largely occluded inside the P8 shell, with only small dark housing faces visible through the hexagonal cutouts."
+        }
+      ],
+      "image": "20261205_132808.jpg",
+      "image_quality_notes": "Sharp, high-detail foreground focus on P9, C1, C2, M6, and upper P8 under diffuse indoor lighting with no motion blur. Non-horn-side camera angle occludes the M6 horn interface, P10 jaw root, C2 rear PCB glue/solder joints, M5 body, and lower P8 (cropped at bottom frame edge).",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "P8",
+        "C1",
+        "C2",
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished from coarse horizontal/diagonal FDM contour stepping along the outer curved jaw tip, minor dust, and surface glare. Single-angle lighting cannot definitively separate cosmetic handling scuffs from early PLA stress-whitening around the screw bosses; the open M6 horn-centre hole also leaves the 4 self-tapping horn screws carrying cyclic bending load.",
+          "joint": "gripper",
+          "location_in_image": "Center-right to lower-center; circular M6 horn screw-boss ring around the 4 silver Phillips screws and the flat shoulder/bevel at the jaw root just above the black M6 servo housing.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "Inspect the M6 horn surround and jaw root under raking light (D-MAN) and gentle tactile load for hairline cracks or expanding stress-whitening; verify and install the M6 horn-centre screw.",
+          "status": "suspected",
+          "visual_evidence": "Localized pale/whitish scuffing and mottled discoloration on the light-blue PLA around the perimeter of the M6 horn boss (especially near the 7-11 o'clock horn screws) and along the jaw root shoulder above M6. No open crack, split, or separated layer is visible along the jaw beam or tip."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked the V-shaped junction where C1 meets P9 (just left of the upper-left M6 screw) \u2014 the dark crease is the designed recessed step/shadow and the tiny bright speck on the corner edge is minor overhang/seam roughness plus specular reflection, not a crack. Checked outer jaw bevel stepping (normal FDM layers) and minor dust along the lower cradle lip.",
+          "joint": "gripper",
+          "location_in_image": "Upper-center fixed jaw resting on the table and center/lower-center cradle wrapping around the M6 servo.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No crack remediation required; include in periodic raking-light visual checks.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw beam, stepped inner gripping teeth, pin holes, lower servo cradle rim, and right-side servo ear show continuous, intact light-blue PLA layers with no cracks, delamination gaps, or chipped edges."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked the pale translucent/greyish blobs on the back face of the mount (glue retention blobs / fastener heads, not cracked PLA) and the small bright seam edge at the inner corner root near the PCB lower edge (minor print overhang texture and highlight rather than a fracture).",
+          "joint": "gripper",
+          "location_in_image": "Middle-left angled camera mounting plate and gusseted base arm attached to P9.",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "No cracks detected on C1; add USB cable strain relief (zip-tie or clip) to C1 to prevent cyclic cable pull from fatiguing the mount or camera connector.",
+          "status": "not_detected",
+          "visual_evidence": "Top and side edges of the C1 plate show unbroken, parallel FDM perimeter lines; the plate corners and mounting arm joining P9 show no splitting, delamination, or cracks."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished the two dark recessed ventilation slots and the shadow beneath the red/black/white servo harness from cracks; note that the bottom-most section of P8 around M5 is cropped at the lower frame edge.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-left foreground housing below P9 and C1, including the two diagonal ventilation cutouts and right-side wire-routing rib.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No crack detected on the visible upper portion of P8; inspect the lower wrist-roll flange in a wider-angle view if full clearance is required.",
+          "status": "not_detected",
+          "visual_evidence": "Thin PLA bridges between the ventilation cutouts, the left outer wall behind the black USB cable, and the curved wire-routing tab on the right all display smooth, intact layer lines with no hairline cracks or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Distinguished the standoff gap between the PCB and C1 (intended mount clearance/glue) and the exposed colored wires between the JST plug and black heat-shrink (normal unjacketed pigtail routing, though unclipped) from physical damage.",
+          "joint": "gripper",
+          "location_in_image": "Middle-left mounted on C1, showing the gold-edged PCB edge-on, black knurled lens barrel, white 4-pin JST connector, and black heat-shrink USB splice below.",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Perform a close-up visual check of the JST header solder joints and add mechanical strain relief to the USB cable so the plug does not carry cable tension.",
+          "status": "inconclusive",
+          "visual_evidence": "Visible PCB edge, black lens housing, and white 4-pin JST plastic shell appear intact without cracks, but the front PCB components, rear solder pads (occluded by angle and glue blobs), and splice joints inside the heat-shrink cannot be visually cleared from this view."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Distinguished the open central horn access hole (missing/unverified centre screw) and normal housing parting seam/side clearance showing red LED glow from impact fractures.",
+          "joint": "gripper",
+          "location_in_image": "Center-bottom black servo housing seated inside the P9 gripper cradle.",
+          "part_id": "M6",
+          "part_name": "gripper servo",
+          "recommended_action": "No housing crack detected; check and install the M6 horn-centre screw to secure the horn on the spline.",
+          "status": "not_detected",
+          "visual_evidence": "Visible front and side faces of the black servo casing are intact with no impact cracks, split seams, or housing deformation."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Frame boundary crops the servo body; metallic glint and red LED glow at the edge are normal hardware reflections.",
+          "joint": "wrist_roll",
+          "location_in_image": "Extreme bottom-left frame edge below P8.",
+          "part_id": "M5",
+          "part_name": "wrist_roll servo",
+          "recommended_action": "Inspect M5 in another view that captures the full wrist-roll joint if needed.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a narrow sliver of the black servo edge, metallic rim, and red LED reflection is visible at the bottom border, insufficient to inspect the housing for cracks."
+        }
+      ],
+      "image": "20261205_132814.jpg",
+      "image_quality_notes": "Sharp focus and even upper-left lighting across primary foreground parts (P9, P10, C1, C2, M6). P8 is partially cropped at the bottom-left and M5 is almost entirely outside the bottom frame edge. The rear face/solder pads of the C2 PCB and the interior of the M6 horn-centre spline recess are occluded by camera angle.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "P8",
+        "C1",
+        "C2",
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished from normal 0.2 mm FDM layer lines and specular glare; however, diffuse chalky scuffs could be cosmetic handling abrasion or dust on the matte teal PLA rather than true polymer crazing/stress-whitening, and no open crack or separated layer seam is visible.",
+          "joint": "gripper",
+          "location_in_image": "Center-right foreground, on the outer teal PLA surface of the moving jaw root directly above the black M6 servo housing and right of the 4-screw horn boss.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "Wipe the surface lightly with a dry microfiber cloth to rule out dust/transfer scuffs, then perform a raking-light close-up inspection and periodic re-check after gripper clamping cycles for any crack initiation at the jaw root.",
+          "status": "suspected",
+          "visual_evidence": "Localized whitish, chalky discoloration/scuff patches on the teal PLA along the jaw root and lower stem just above the black M6 servo pocket. No hairline split or layer separation is visible at this resolution."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-5",
+          "false_positive_checks": "Coarse cross-stripes and small circular alignment/pin holes along the rounded jaw spine (upper-right) are normal print/design features rather than brittle fracture voids; the 4 Phillips horn screw bosses show no radial splitting.",
+          "joint": "gripper",
+          "location_in_image": "Center-right to upper-right foreground, covering the moving jaw finger, tip, spine, and 4-screw horn mounting boss.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No crack repair needed; optionally inspect the coarse jaw-tip striping under raking light to confirm flat vs. upright print orientation for bending strength.",
+          "status": "not_detected",
+          "visual_evidence": "Moving jaw tip, outer spine, inner gripping face, and the 4-screw horn surround are in sharp focus with intact continuous edges and no chipped, fractured, or separated print layers."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked high-stress corners around the jaw tip and horn pocket; dark recesses behind the jaw and around the M6 servo are normal design clearances and shadows, not impact fractures.",
+          "joint": "gripper",
+          "location_in_image": "Center to upper-center, spanning the fixed jaw finger, gripper body shell, and interface to the C1 camera mount arm.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "None required for structural cracking based on current view.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw finger (upper-center), circular side feature, main gripper housing, and lower bracket above the wrist joint are sharp and intact with no visible impact cracks, chipped corners, or delamination splits."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Stepped joint line where the C1 mounting arm meets P9 is a designed mating seam; horizontal striations on the arm and plate perimeter are normal FDM layer lines.",
+          "joint": "gripper",
+          "location_in_image": "Left foreground, covering the square camera mount plate, 4 corner screw bosses, and the horizontal arm connecting to P9.",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "None required for structural cracking.",
+          "status": "not_detected",
+          "visual_evidence": "All four teal PLA corner bosses around the black M2 screws, the perimeter rim, and the 90-degree neck/arm junction to P9 are clean and intact without radial screw-boss cracks or layer separation."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Unpopulated silkscreen footprints ('o|o' pads) and minor dust specks on the black solder mask are normal PCB manufacturing details, not fractures or cracked traces.",
+          "joint": "gripper",
+          "location_in_image": "Left foreground, mounted on the front face of C1.",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "No crack action needed; consider adding a protective bezel/lens cap to prevent future impact damage to the exposed PCB and lens.",
+          "status": "not_detected",
+          "visual_evidence": "The 32x32 PCB substrate, gold-plated perimeter edges, four corner mounting holes, and knurled black lens barrel are sharply visible with no cracked PCB corners, fractured tabs, or broken lens housing."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Visible front-side unpopulated PCB pads show no damage, and the black/grey cable loop exiting below C1 appears intact, but absence of solder-joint cracks cannot be confirmed without seeing the back of the PCB or the main driver board.",
+          "joint": "gripper",
+          "location_in_image": "Left foreground (rear of C2 occluded behind C1) and bottom-left (camera cable exiting downward); main driver board is out of frame.",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect the rear solder/glue joints and cable strain relief on C2 (and the main driver board USB-C/barrel-jack connectors separately) if intermittent video or disconnects occur.",
+          "status": "inconclusive",
+          "visual_evidence": "This square-on front view blocks the rear solder joints, glue blobs, and cable connector on the back of C2, and the main motor/USB-C driver board is not present in the image."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Metallic silver/dark sheen at the left and right ends of the M6 servo pocket is normal servo casing and horn hardware geometry, not a fractured housing.",
+          "joint": "gripper",
+          "location_in_image": "Center-bottom-right, recessed inside the P9/P10 gripper pocket with 4 Phillips horn screws on the left face.",
+          "part_id": "M6",
+          "part_name": "Gripper servo (M6)",
+          "recommended_action": "None required for casing cracks.",
+          "status": "not_detected",
+          "visual_evidence": "Visible black servo body and metallic horn/end-cap regions show no cracked casing, stripped screw heads, or broken horn tabs."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Shadowed gap and red/black/white wire routing between P9 and P8 are normal assembly clearances, not structural splits, though most of P8 cannot be verified.",
+          "joint": "wrist_roll",
+          "location_in_image": "Bottom-center behind the hand and below the M6 servo pocket.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Inspect P8 in a dedicated unobstructed view covering the wrist_roll bracket and M5 servo bosses.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small partial section of the upper P8 bracket and M5 edge is visible; the remainder is occluded by the photographer's fingers and cut off by the bottom frame edge."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Out-of-focus blue geometry at bottom-right cannot be distinguished for surface hairline cracks or layer separation.",
+          "joint": "shoulder_pan",
+          "location_in_image": "Bottom-right background edge behind the hand.",
+          "part_id": "P1",
+          "part_name": "Base",
+          "recommended_action": "Inspect P1 in a dedicated in-focus frame if base-level inspection is required.",
+          "status": "inconclusive",
+          "visual_evidence": "Edge-of-frame, heavily occluded by the hand, and severely out of focus in the background."
+        }
+      ],
+      "image": "20261205_132819.jpg",
+      "image_quality_notes": "Well-lit indoor hand-held front view with sharp focus across primary foreground parts (P9, P10, C1, C2, M6). Rear of C2 is occluded by C1; P8 is partially occluded by fingers at bottom-center; P1 is out-of-focus at the bottom-right background edge. Minor specular highlights and surface dust are present on the teal PLA.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "M6",
+        "P8",
+        "P1"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished designed 90-degree stepped transitions, mounting seam between C1 bracket and P9 body, FDM layer-change lines along the jaw root, and shadows inside the M6 servo pocket from hairline cracks or layer separation; no dark fissures, split layers, or stress-whitened creases are present.",
+          "joint": "gripper",
+          "location_in_image": "center to upper-right (fixed jaw extending toward top-right, main housing around black M6 servo, and lower clevis yoke above the hand's thumb)",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No crack repair needed; continue routine raking-light inspection at the jaw root and camera-mount joint after high-load gripping.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed jaw stepped ridges, pin holes, jaw root fillet, M6 servo pocket walls, and lower wrist-roll yoke walls are sharply in focus and structurally continuous with uniform 0.2 mm FDM layer lines and no cracks, delamination splits, or chipped edges."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "A faint pale/chalky scuff mark is visible on the outer curved cheek of the clevis just below the 4-screw horn (near the middle fingertip), which sits superficially across the stepped layer ridges like dust/abrasion rather than localized stress-whitening or a fracture line; the thin PLA rims around all four horn screw holes and the normal layer stepping along the jaw teeth show no radial cracks or delamination.",
+          "joint": "gripper",
+          "location_in_image": "center-right to lower-right (4-screw circular servo horn boss and tapered jaw resting across the user's palm and fingers)",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No crack detected; wipe away light surface dust/scuffing on the outer cheek and re-check the 4-screw horn perimeter periodically under raking light.",
+          "status": "not_detected",
+          "visual_evidence": "All four countersunk screw bosses around the silver servo horn, the clevis fork arms bridging the M6 servo, and the full stepped jaw profile down to the rounded tip are clearly in focus and intact with no hairline cracks or layer separation."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-5",
+          "false_positive_checks": "Verified that the crisp rectangular step where C1's neck meets the P9 body is the modular mount interface rather than a fracture seam, and that dark shadows along the top-left corner between the PCB and backing plate are normal standoff/edge clearance rather than cracked PLA.",
+          "joint": "gripper",
+          "location_in_image": "upper-left of center (blue rectangular backing plate behind the camera PCB and bracket neck connecting to P9)",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "No crack detected; inspect the occluded rear hex-nut recesses and cable-exit face if the camera module is unmounted.",
+          "status": "not_detected",
+          "visual_evidence": "The visible rectangular backing plate perimeter, corners, and bracket arm joining P9 show clean, unbroken FDM layers with no brittle fracture, corner chipping, or delamination."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Surface reflections on the black lens barrel and white silkscreen markings on the PCB were checked and confirmed to be normal graphics/hardware details; note that the rear USB connector/solder pads are occluded behind C1 and the driver board itself (E1-3) is not in frame.",
+          "joint": "gripper",
+          "location_in_image": "upper-left of center, mounted on C1 facing upward-left",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "No visible crack on the front PCB or lens barrel; consider adding a printed protective bezel/lens cover and locking the focus ring, and inspect the rear USB cable strain-relief solder joint separately if intermittent disconnects occur.",
+          "status": "not_detected",
+          "visual_evidence": "The exposed front face of the dark PCB, corner mounting areas, SMD region, cylindrical lens housing, and visible portion of the black USB cable exiting below C1 show no visible cracks or impact fractures."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "The red glow visible in the lower gap between M6 and P10's clevis is an internal status LED reflecting off the housing gap rather than damage, and minor specular glare on the matte black servo casing is lighting reflection.",
+          "joint": "gripper",
+          "location_in_image": "center (seated inside the P9 pocket between the fixed jaw root and P10 horn)",
+          "part_id": "M6",
+          "part_name": "Gripper servo (M6)",
+          "recommended_action": "No damage visible on exposed casing; inspect hidden bottom/rear mounting ears only during disassembly.",
+          "status": "not_detected",
+          "visual_evidence": "Visible top, side, and horn-interface surfaces of the black servo casing and its silver horn/hub are intact without casing cracks or broken tabs."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Avoided mistaking background shadows, servo wire routing (red/white/black 3-wire lead), and normal wrist-joint cutouts for cracks, though fine hairline fractures cannot be ruled out due to occlusion and shallower depth of field.",
+          "joint": "wrist_roll",
+          "location_in_image": "center-left, partially behind P9 and just above the thumb",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "Perform a dedicated close-up, in-focus inspection of P8 and M5 with the gripper rotated aside if full clearance of the wrist_roll joint is needed.",
+          "status": "inconclusive",
+          "visual_evidence": "Only part of the blue clevis bracket and adjacent black M5 servo edge are visible behind P9 and the servo cable; while no gross structural break is seen on the exposed blue face, high-stress horn bosses and the opposite side are occluded and slightly soft-focus."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Square/grid ventilation cutouts on the out-of-focus arm segment are designed weight-reduction/ventilation holes rather than impact fractures, but focal blur prevents hairline crack verification.",
+          "joint": "wrist_flex",
+          "location_in_image": "lower-center to left-of-center behind the thumb, heavily blurred in background depth of field",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "Capture a dedicated in-focus photo of P6, P5, M5, and M4 to inspect for cracks or delamination.",
+          "status": "inconclusive",
+          "visual_evidence": "P6, P5, and edge-visible servos M5 and M4 lie behind the focal plane and are largely occluded by the hand and P9/P8, making hairline crack or layer-delamination detection impossible from this frame."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Confirmed the black wire curving down-left from behind C1/C2 is the camera UVC cable rather than a cracked driver-board lead; the driver board itself is not present in the photograph.",
+          "joint": "gripper",
+          "location_in_image": "not visible (off-frame / occluded behind C1-C2)",
+          "part_id": "P5",
+          "part_name": "Upper arm (and off-frame driver board / occluded rear C2 connector)",
+          "recommended_action": "Inspect P5 and any driver-board USB-C/barrel-jack solder joints in dedicated in-focus frames covering the base/upper arm electronics.",
+          "status": "inconclusive",
+          "visual_evidence": "P5 is only barely visible at the out-of-focus rear edge behind P6, and the main driver board (E1-3) and rear C2 PCB solder joints are not visible in this image."
+        }
+      ],
+      "image": "20261205_132829.jpg",
+      "image_quality_notes": "High-resolution handheld photo under bright indoor hackathon lighting. Foreground primary parts (P9, P10, C1, C2, M6) are sharply in focus with clear 0.2 mm FDM layer detail, though the rear faces of C1/C2, internal servo pockets, and driver board are occluded. Background arm links and servos (P8, P6, P5, M5, M4) fall behind the focal plane with noticeable depth-of-field blur and partial occlusion behind P9 and the user's hand.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "M6",
+        "P8",
+        "P6",
+        "P5",
+        "M5",
+        "M4"
+      ]
+    },
+    {
+      "findings": [
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished from ~0.2 mm FDM layer steps, intentional small round pin/alignment holes along the fixed jaw, specular highlights on the blue PLA edges, and dark internal cavity shadows inside the M6 servo pocket.",
+          "joint": "gripper",
+          "location_in_image": "Center-right upper assembly: fixed upper jaw pointing toward top-right, central M6 pocket housing, and top mounting flange beneath C1.",
+          "part_id": "P9",
+          "part_name": "Wrist_Roll_Follower gripper body",
+          "recommended_action": "No crack-related repair needed; continue routine periodic visual checks around the M6 pocket walls and C1 mounting flange.",
+          "status": "not_detected",
+          "visual_evidence": "Fixed upper jaw faces, stepped gripping tip, jaw root, M6 pocket walls, and C1 mounting flange are in sharp focus with continuous blue PLA surfaces and no hairline cracks, layer separation splits, chips, or stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked coarse cross-stripes along the moving jaw side face (uniform, tightly bonded print lines without open gaps or step splits, though print orientation remains unverified), matte surface texture around the four horn screw countersinks, and specular glare along the circular horn boss rim.",
+          "joint": "gripper",
+          "location_in_image": "Center to lower-right: circular 4-screw servo horn boss at the M6 pivot, U-shaped jaw root around M6, and tapered moving jaw extending down-right near the user's fingers.",
+          "part_id": "P10",
+          "part_name": "Moving jaw",
+          "recommended_action": "No active crack detected; as noted in as-built viewer notes, perform a raking-light close-up with a ruler in frame to confirm print orientation of the coarse side-face stripes for bending strength (P-1/P-5 prevention).",
+          "status": "not_detected",
+          "visual_evidence": "All four silver horn screws sit cleanly in an intact circular boss with no radial cracks or stress-whitening from screw holes; the U-shaped jaw root, side walls, and stepped tip show continuous, unfractured PLA."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked white/translucent hot-glue or adhesive blobs at the left-side PCB mounting corners and base fastener against stress-whitening or fractured PLA; blobs appear smooth and intact, though they slightly obscure the immediate hole rims underneath.",
+          "joint": "gripper",
+          "location_in_image": "Upper-center upright blue bracket mounted on top of P9, supporting the 32x32 camera PCB.",
+          "part_id": "C1",
+          "part_name": "Wrist camera mount (Hex-Nut Recess, 32x32 UVC)",
+          "recommended_action": "If camera mount feels loose during handling, inspect under/around the corner adhesive blobs with raking light to verify the hex-nut recesses are uncracked.",
+          "status": "not_detected",
+          "visual_evidence": "The upright blue PLA bracket, side slot/rib edges, and base junction onto P9 appear straight, intact, and free of visible splits or broken mounting ears."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "E1-3",
+          "false_positive_checks": "Distinguished cable heat-shrink junction and shadow gap between PCB and C1 from fractured PCB substrate or broken wires. Note that E1-3 primarily targets the off-frame driver board; C2 is evaluated here for PCB/connector crack analogs.",
+          "joint": "gripper",
+          "location_in_image": "Upper-center, mounted onto the right face of C1 with black USB cable extending downward toward the forearm.",
+          "part_id": "C2",
+          "part_name": "32x32 UVC camera module",
+          "recommended_action": "Inspect C2's rear connector/solder joints from a side/rear angle and inspect the main driver board separately (out of frame in this photo) to complete E1-3 connector checks.",
+          "status": "inconclusive",
+          "visual_evidence": "Visible green/brown PCB edges, black M12 lens barrel, and the downstream black heat-shrink cable junction show no visible cracks or impact fractures (P-6 not detected on visible housing), but the rear PCB solder joints and 4-pin connector interface are edge-on/occluded behind C1 and the main driver board is not in frame."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished two small dark rectangular marks/slots under the USB cable on the upper face and shadows around the servo bus wire loop from cracks or delamination.",
+          "joint": "wrist_roll",
+          "location_in_image": "Center-left below C1/P9, surrounding the M5 servo pocket and integrated cable clips on the right side.",
+          "part_id": "P8",
+          "part_name": "Wrist roll/pitch",
+          "recommended_action": "No action required for visible faces; verify underside of P8 in a bottom/side view during routine checks.",
+          "status": "not_detected",
+          "visual_evidence": "Visible top/side housing walls, integrated cable-routing clip holding the red/black/white bus harness, and M5 cradle edges are continuous and uncracked with no stress-whitening."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Distinguished the 2x4 grid of square ventilation/weight-reduction cutouts, diagonal top-skin FDM infill lines, and shadows from the loose USB/servo wires from voids or cracks.",
+          "joint": "wrist_flex",
+          "location_in_image": "Lower-center to bottom-left forearm link cradling M5/M4 with a 2x4 array of square cutouts along its left wall.",
+          "part_id": "P6",
+          "part_name": "Under arm",
+          "recommended_action": "No crack-related action needed on the visible upper surface; inspect the elbow-end bottom edge in a dedicated elbow close-up if full clearance is required.",
+          "status": "not_detected",
+          "visual_evidence": "The broad upper forearm face, servo pocket walls, and thin PLA struts between the 2x4 square cutouts are clean and intact without cracks, splits, or stress-whitening."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-1",
+          "false_positive_checks": "Checked visible blue PLA perimeter around M5 and the wrist-flex joint for edge chips; shadows from overlapping servo wires were ruled out as cracks.",
+          "joint": "wrist_flex",
+          "location_in_image": "Center-left wrist-flex region, largely tucked behind P8, M5, and routed cables.",
+          "part_id": "P7",
+          "part_name": "Wrist motor holder",
+          "recommended_action": "Capture an unobstructed side/underside view of the wrist-flex joint to clear P7's motor-mount bosses and thin flanges.",
+          "status": "inconclusive",
+          "visual_evidence": "Visible outer edges show no obvious fracture, but most of P7's load-bearing walls and screw bosses are occluded by P8, M5, and cables in this top-down view."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked for gross edge splits on the small visible blue sliver; shallow depth-of-field blur prevents reliable hairline inspection.",
+          "joint": "elbow_flex",
+          "location_in_image": "Very bottom-left edge of the frame around M3.",
+          "part_id": "P5",
+          "part_name": "Upper arm",
+          "recommended_action": "Capture a centered, in-focus photo of the elbow joint and upper arm before clearing P5 for cracks or impact fractures.",
+          "status": "inconclusive",
+          "visual_evidence": "Only a small edge-of-frame portion of P5 is visible at the bottom-left boundary with noticeable depth-of-field softness, preventing reliable crack detection."
+        },
+        {
+          "confidence": "high",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked dark recessed gap between servo case and jaw root against casing splits.",
+          "joint": "gripper",
+          "location_in_image": "Center-right between P9 fixed jaw and P10 moving jaw.",
+          "part_id": "M6",
+          "part_name": "Gripper servo (M6)",
+          "recommended_action": "No action needed based on visible casing.",
+          "status": "not_detected",
+          "visual_evidence": "Exposed top/side surfaces of the black plastic servo case look intact with no visible housing crack or impact chip."
+        },
+        {
+          "confidence": "medium",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Checked specular reflections on the matte black servo body and wire-exit notch.",
+          "joint": "wrist_roll",
+          "location_in_image": "Center-left inside the P8/P6 servo pocket beneath the routed wires.",
+          "part_id": "M5",
+          "part_name": "Wrist roll servo (M5)",
+          "recommended_action": "No action needed based on visible casing.",
+          "status": "not_detected",
+          "visual_evidence": "Visible top face of the black servo housing and cable exit appear intact without cracks, though the underside and mounting tabs are occluded inside the pocket."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Shadows from the folded arm and routed cables obscure casing details.",
+          "joint": "wrist_flex",
+          "location_in_image": "Lower-left region inside the forearm/elbow bend.",
+          "part_id": "M4",
+          "part_name": "Wrist flex servo (M4)",
+          "recommended_action": "Capture a clear view of the wrist-flex joint if M4 housing integrity needs verification.",
+          "status": "inconclusive",
+          "visual_evidence": "Only partially visible at the lower-left with softer focus and shadowing from surrounding parts and cables."
+        },
+        {
+          "confidence": "low",
+          "failure_mode_id": "P-6",
+          "false_positive_checks": "Edge-of-frame cropping and depth-of-field blur prevent inspection of casing seams.",
+          "joint": "elbow_flex",
+          "location_in_image": "Bottom-left frame border inside P5.",
+          "part_id": "M3",
+          "part_name": "Elbow flex servo (M3)",
+          "recommended_action": "Inspect M3 in a dedicated elbow-focused image if needed.",
+          "status": "inconclusive",
+          "visual_evidence": "Barely visible at the bottom-left frame edge and out of the primary focus plane."
+        }
+      ],
+      "image": "20261205_132834.jpg",
+      "image_quality_notes": "Well-lit overhead handheld photo against a light wood desk. Foreground wrist/gripper parts (P9, P10, C1, C2, M6, P8, M5, upper P6) are in sharp focus with good contrast for resolving ~0.2 mm layer lines and surface detail. Lower-left elbow region (lower P6, P5, M4, M3) falls off slightly in depth-of-field focus and is cropped at the frame edge; P7 and C2's rear PCB connector pads are partially occluded from this top-down camera angle.",
+      "parts_inspected": [
+        "P9",
+        "P10",
+        "C1",
+        "C2",
+        "P8",
+        "P7",
+        "P6",
+        "P5",
+        "M6",
+        "M5",
+        "M4",
+        "M3"
+      ]
+    }
+  ]
+}

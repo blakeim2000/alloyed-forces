@@ -1,0 +1,596 @@
+{
+  "_doc": "Photo shot list for the SO-101 as-built record. Camera specs: {orbit:{target, az, el, dist}} in world (az 0 = robot front, 90 = robot's right, 180 = back, -90 = robot's left; el = degrees above horizontal) or {local:{link, at, dir, dist}} looking at a point on a link from a link-local direction. target may be a link name + local offset. fov is the phone's vertical (long-side, portrait) field of view in degrees: ~70 for the 1x main camera, ~40 for 2x.",
+  "phone": {
+    "aspect": 0.75
+  },
+  "batches": [
+    {
+      "id": "A",
+      "title": "Batch A: rest pose (folded, as it sits on the table)",
+      "how": "Leave the arm folded in its rest position. Power can stay off. Shoot the base area, getting low and square-on.",
+      "pose": {
+        "shoulder_pan": 0,
+        "shoulder_lift": -1.6,
+        "elbow_flex": 1.55,
+        "wrist_flex": 0.8,
+        "wrist_roll": -1.57,
+        "gripper": 0
+      },
+      "shots": [
+        {
+          "id": "A1",
+          "title": "Back of the base, square-on",
+          "why": "Driver board model, A/B jumper, USB-C + DC jack, how the bus cable leaves the board, mounting plate.",
+          "tips": "Phone at base height, ~25 cm away. Make sure the board's silkscreen is legible; use 2x if needed.",
+          "highlight": [
+            "P11",
+            "P1"
+          ],
+          "fov": 55,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "base_link",
+                "at": [
+                  -0.03,
+                  0,
+                  0.045
+                ]
+              },
+              "az": 180,
+              "el": 8,
+              "dist": 0.26
+            }
+          }
+        },
+        {
+          "id": "A2",
+          "title": "Base rear 3/4: cable exits to host/PSU",
+          "why": "Where the camera USB, bus USB-C and power lead go off the arm, plus any strain relief.",
+          "tips": "Step back ~60 cm so the cables leaving the table edge are in frame.",
+          "highlight": [
+            "P11"
+          ],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "base_link",
+                "at": [
+                  -0.03,
+                  0,
+                  0.04
+                ]
+              },
+              "az": -140,
+              "el": 30,
+              "dist": 0.36
+            }
+          }
+        },
+        {
+          "id": "A3",
+          "title": "Base on the table, front 3/4",
+          "why": "Is it clamped? Clamp type and position on the flanges, or what it is mounted to.",
+          "tips": "Include the table edge and any clamps.",
+          "highlight": [
+            "P1"
+          ],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "base_link",
+                "at": [
+                  0.02,
+                  0,
+                  0.01
+                ]
+              },
+              "az": -55,
+              "el": 30,
+              "dist": 0.38
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Batch B: upright pose (upper arm vertical, forearm level)",
+      "how": "With torque off, move the arm by hand: upper arm straight up, forearm horizontal pointing forward, wrist and gripper straight, camera on top. This opens up the shoulder and elbow from both sides.",
+      "pose": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": -1.57,
+        "gripper": 0
+      },
+      "shots": [
+        {
+          "id": "B1",
+          "title": "Shoulder, robot's LEFT side",
+          "why": "M1→M2 bus cable route, rotation-pitch bracket, motor-holder screws.",
+          "tips": "~30 cm away at shoulder height.",
+          "highlight": [
+            "M1",
+            "M2",
+            "P3",
+            "P4"
+          ],
+          "fov": 60,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "shoulder_link",
+                "at": [
+                  -0.02,
+                  0,
+                  -0.02
+                ]
+              },
+              "az": -90,
+              "el": 5,
+              "dist": 0.34
+            }
+          }
+        },
+        {
+          "id": "B2",
+          "title": "Shoulder, robot's RIGHT side",
+          "why": "Other side of the shoulder, which isn't in any photo yet. Cable clips and the M2 service loop.",
+          "tips": "~30 cm away at shoulder height.",
+          "highlight": [
+            "M1",
+            "M2",
+            "P3",
+            "P4"
+          ],
+          "fov": 60,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "shoulder_link",
+                "at": [
+                  -0.02,
+                  0,
+                  -0.02
+                ]
+              },
+              "az": 90,
+              "el": 5,
+              "dist": 0.34
+            }
+          }
+        },
+        {
+          "id": "B3",
+          "title": "Elbow, robot's RIGHT side",
+          "why": "M3 horn screws and the elbow cable loop from the side not yet photographed.",
+          "tips": "~25 cm away, level with the elbow.",
+          "highlight": [
+            "M3"
+          ],
+          "fov": 60,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "lower_arm_link",
+                "at": [
+                  0,
+                  0,
+                  0.02
+                ]
+              },
+              "az": 90,
+              "el": 15,
+              "dist": 0.26
+            }
+          }
+        },
+        {
+          "id": "B4",
+          "title": "Wrist + gripper, robot's RIGHT side",
+          "why": "M4/M5 horns and how the M4→M5 and M5→M6 cables sit on that side.",
+          "tips": "~20 cm away.",
+          "highlight": [
+            "M4",
+            "M5",
+            "P8"
+          ],
+          "fov": 60,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "wrist_link",
+                "at": [
+                  0,
+                  -0.03,
+                  0.02
+                ]
+              },
+              "az": 90,
+              "el": 15,
+              "dist": 0.24
+            }
+          }
+        },
+        {
+          "id": "B5",
+          "title": "Whole arm from above-behind",
+          "why": "Camera USB route over the forearm and through the upper-arm slot, end to end.",
+          "tips": "Hold the phone above and behind the base, ~50 cm out.",
+          "highlight": [],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "upper_arm_link",
+                "at": [
+                  -0.06,
+                  0,
+                  0.02
+                ]
+              },
+              "az": -160,
+              "el": 50,
+              "dist": 0.38
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Batch C: horn centres (same upright pose)",
+      "how": "Stay in the Batch B pose. For each servo, look straight down the joint axis into the printed access hole so the horn-centre screw is visible. Use a torch or the phone flash.",
+      "pose": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": -1.57,
+        "gripper": 0
+      },
+      "shots": [
+        {
+          "id": "C1",
+          "title": "M2 horn centre (shoulder_lift)",
+          "why": "Is the horn-centre screw fitted? The shoulder carries the most load.",
+          "tips": "2x zoom, ~15 cm, flash on.",
+          "highlight": [
+            "M2"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "upper_arm_link",
+              "at": [
+                0,
+                0,
+                0.05
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.15
+            }
+          }
+        },
+        {
+          "id": "C2",
+          "title": "M3 horn centre (elbow_flex)",
+          "why": "Horn-centre screw check.",
+          "tips": "2x zoom, ~15 cm, flash on.",
+          "highlight": [
+            "M3"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "lower_arm_link",
+              "at": [
+                0,
+                0,
+                0.046
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.15
+            }
+          }
+        },
+        {
+          "id": "C3",
+          "title": "M4 horn centre (wrist_flex)",
+          "why": "Horn-centre screw check, plus all 4 horn screws.",
+          "tips": "2x zoom, ~15 cm, flash on.",
+          "highlight": [
+            "M4"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "wrist_link",
+              "at": [
+                0,
+                0,
+                0.047
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.15
+            }
+          }
+        },
+        {
+          "id": "C4",
+          "title": "M6 horn centre (gripper)",
+          "why": "The access hole looked empty in 132814; confirm the centre screw.",
+          "tips": "2x zoom, ~12 cm, flash on, straight into the hole.",
+          "highlight": [
+            "M6",
+            "P10"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "moving_jaw_so101_v1_link",
+              "at": [
+                0,
+                0,
+                0.045
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.16
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Batch D: known pose, multi-view (for photo-matching)",
+      "how": "Power on and run calibration, then move the arm to roughly this pose and note the joint readings (e.g. lerobot teleop or a position read). Take three photos without moving the arm, with the phone ~50 cm away on the 1x lens.",
+      "pose": {
+        "shoulder_pan": 0.35,
+        "shoulder_lift": 0.5,
+        "elbow_flex": -0.6,
+        "wrist_flex": 0.6,
+        "wrist_roll": -1.57,
+        "gripper": 0.6
+      },
+      "shots": [
+        {
+          "id": "D1",
+          "title": "Front-left 3/4",
+          "why": "Pose-matched reference for aligning the 3D model and refining wire positions.",
+          "tips": "1x lens, ~55 cm, whole arm in frame, don't crop the base.",
+          "highlight": [],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "upper_arm_link",
+                "at": [
+                  -0.06,
+                  0,
+                  0.02
+                ]
+              },
+              "az": -45,
+              "el": 25,
+              "dist": 0.46
+            }
+          }
+        },
+        {
+          "id": "D2",
+          "title": "Robot's right side",
+          "why": "Second view at the same pose (triangulation).",
+          "tips": "1x lens, ~55 cm, level with the elbow.",
+          "highlight": [],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "upper_arm_link",
+                "at": [
+                  -0.06,
+                  0,
+                  0.02
+                ]
+              },
+              "az": 90,
+              "el": 12,
+              "dist": 0.46
+            }
+          }
+        },
+        {
+          "id": "D3",
+          "title": "Back-left, from above",
+          "why": "Third view at the same pose: top of the cables and the camera USB.",
+          "tips": "1x lens, ~55 cm, phone above shoulder height.",
+          "highlight": [],
+          "fov": 70,
+          "camera": {
+            "orbit": {
+              "target": {
+                "link": "upper_arm_link",
+                "at": [
+                  -0.06,
+                  0,
+                  0.02
+                ]
+              },
+              "az": -135,
+              "el": 40,
+              "dist": 0.46
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Batch E: hand-held close-ups (power off)",
+      "how": "Power off. Close the gripper. Put a ruler or calipers in frame for scale. For layer lines, light from a low angle (a torch held almost flat to the surface).",
+      "pose": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": -1.57,
+        "gripper": 0
+      },
+      "shots": [
+        {
+          "id": "E1",
+          "title": "Moving jaw broad face, raking light + ruler",
+          "why": "Settles whether the jaw stripes are layers (printed on end, which is weak) or skin pattern.",
+          "tips": "2x zoom, ~12 cm, torch from the side, ruler along the jaw.",
+          "highlight": [
+            "P10"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "moving_jaw_so101_v1_link",
+              "at": [
+                0,
+                -0.04,
+                0.02
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.16
+            }
+          }
+        },
+        {
+          "id": "E2",
+          "title": "Upper-arm side wall macro + ruler",
+          "why": "A true layer-height measurement: count the lines over 5 mm on the ruler.",
+          "tips": "Closest focus you can get, torch raking along the wall, ruler held against it.",
+          "highlight": [
+            "P5"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "upper_arm_link",
+              "at": [
+                -0.06,
+                0,
+                -0.01
+              ],
+              "dir": [
+                0.2,
+                0,
+                -1
+              ],
+              "dist": 0.14
+            }
+          }
+        },
+        {
+          "id": "E3",
+          "title": "Camera rear, from the side",
+          "why": "Identify the blob material, whether nuts are underneath, and how far the screws stick out.",
+          "tips": "2x zoom, ~10 cm, side-on to the mount plate.",
+          "highlight": [
+            "C1",
+            "C2"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "wrist_camera_link",
+              "at": [
+                0,
+                0,
+                -0.004
+              ],
+              "dir": [
+                1,
+                0,
+                -0.6
+              ],
+              "dist": 0.13
+            }
+          }
+        },
+        {
+          "id": "E4",
+          "title": "Camera front: lens + silkscreen",
+          "why": "Module part number, lens type and focus-ring state. Also confirms the board sits on the FRONT of the mount plate (the CAD has it behind, with the lens through the window).",
+          "tips": "2x zoom, ~10 cm, sharp focus on the board text.",
+          "highlight": [
+            "C2"
+          ],
+          "fov": 40,
+          "camera": {
+            "local": {
+              "link": "wrist_camera_link",
+              "at": [
+                0,
+                0,
+                0.01
+              ],
+              "dir": [
+                0,
+                0,
+                1
+              ],
+              "dist": 0.12
+            }
+          }
+        },
+        {
+          "id": "E5",
+          "title": "Base underside",
+          "why": "Flange and clamp contact surfaces, plus anything stuck on (rubber feet, tape).",
+          "tips": "Tip the robot onto its back gently, supporting the arm, or shoot from under the table edge.",
+          "highlight": [
+            "P1",
+            "P2"
+          ],
+          "fov": 60,
+          "camera": {
+            "local": {
+              "link": "base_link",
+              "at": [
+                0.02,
+                0,
+                0
+              ],
+              "dir": [
+                0.35,
+                0.2,
+                -1
+              ],
+              "dist": 0.2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+# SO-101 observational fault-diagnosis prompt tree
+# Walk: L0 triage -> L1 symptom -> L2 localize -> L3 diagnose. See docs/DIAGNOSTIC_PROMPTS.md.
+
+meta:
+  name: so101-observational-diagnosis
+  version: 1
+  failure_ids: docs/FAILURE_MODE_TREE.md
+  parts: docs/PARTS_CATALOG.md
+  placeholders:
+    evidence_manifest: List of every artifact on hand (file name, type, what it shows, timestamp).
+    operator_report: Free-text description from whoever saw the fault.
+    arm_role: leader | follower | both | unknown
+    prior_findings: JSON outputs of every node already run in this session.
+    reference_assets: Paths to reference images/CAD the agent may compare against.
+
+reference_assets:
+  - path: data/SO-ARM100/media/SO101_Follower.webp
+    use: What a correctly assembled follower looks like.
+  - path: data/SO-ARM100/media/SO101_Leader.webp
+    use: What a correctly assembled leader looks like (handle + trigger, no moving jaw).
+  - path: data/SO-ARM100/STL/SO101/Individual/
+    use: Per-part geometry; render a part to compare against a photo for warp, missing features, or wrong part.
+  - path: data/SO-ARM100/Simulation/SO101/so101_new_calib.urdf
+    use: Joint names, kinematic order, and joint limits (used to judge over-travel).
+  - path: docs/PARTS_CATALOG.md
+    use: Part IDs (P1-P14, M1-M6, E1-E4, F1-F3), bus order, per-joint gear ratios.
+
+# Captures the agent may ask a human to make. Nodes reference these by code.
+evidence_catalog:
+  O0:
+    name: Operator report
+    capture: >-
+      What happened, during what task, leader or follower, and what changed recently
+      (reassembly, servo swap, new power supply, collision, drop, firmware/ID setup, moved desk).
+    discriminates: Priors. A recent change is the single strongest predictor of the fault.
+  L0:
+    name: Existing logs (if any)
+    capture: >-
+      LeRobot console output, error messages, calibration file, any recorded telemetry.
+      Not visual, but use it if it already exists. Never block on it.
+    discriminates: Comms errors vs mechanical faults.
+  P0:
+    name: Overview photo set
+    capture: >-
+      Full arm in rest pose, 5 photos (front, back, left, right, top), even lighting, whole arm
+      plus base clamp, driver board and power supply in frame.
+    discriminates: Gross damage, missing parts, wrong assembly, mounting, cable routing.
+  P1:
+    name: Joint close-ups
+    capture: >-
+      For each of the 6 joints, both sides: servo horn, bracket, horn screw and mounting screws in
+      sharp focus. If you put alignment marks (paint pen line across horn and bracket) at assembly,
+      make sure they are visible.
+    discriminates: Horn slip, backed-out screws, seam gaps, motor pocket gaps.
+  P2:
+    name: Raking-light close-ups of high-stress parts
+    capture: >-
+      Phone flashlight held low and almost parallel to the surface, photographing P4 (shoulder
+      rotation-pitch bracket), P8 (wrist roll-pitch), P9 (gripper body), P10 (moving jaw), and the
+      screw bosses on P1/P2 (base). Rotate the light 90 degrees and shoot again.
+    discriminates: Hairline cracks, stress whitening, layer separation, which flat lighting hides.
+  P3:
+    name: Electronics photos
+    capture: >-
+      Driver board from above with jumpers legible, the USB-C port and barrel jack close up,
+      the power supply label (voltage and amps), and the label on one servo (model, variant code
+      such as C001/C044/C046, rated voltage).
+    discriminates: Jumper position, port damage, supply/servo voltage mismatch.
+  P4:
+    name: Connector and cable macro photos
+    capture: >-
+      Each 3-pin bus connector in chain order (board->M1, M1->M2 ... M5->M6), seated state visible,
+      plus the cable run at the elbow, wrist and gripper. Power off before handling connectors.
+    discriminates: Unseated plugs, bent/pushed-back pins, cracked housings, crushed insulation.
+  P5:
+    name: Fracture surface macro
+    capture: >-
+      If anything is broken: both mating fracture faces, sharp focus, with a scale reference (ruler
+      or coin), plus one photo showing where on the part the break is.
+    discriminates: Fatigue vs impact vs print defect.
+  V0:
+    name: Symptom reproduction video
+    capture: >-
+      Reproduce the failing task or motion with the whole arm in frame, 30 fps or better, camera on
+      a fixed mount. Say or note the command being sent. Keep audio on.
+    discriminates: Which motion, which joint, when, and what it looks/sounds like.
+  V1:
+    name: Per-joint sweep video
+    capture: >-
+      Command one joint at a time slowly through its full range and back, camera perpendicular to
+      that joint's axis. Announce the joint name before each sweep.
+    discriminates: Which joint misbehaves, jerkiness, wrong joint moving, over-travel, sound per joint.
+  V2:
+    name: Hand-load test video
+    capture: >-
+      Torque on, arm holding a pose. Gently rock each link back and forth along its rotation, then
+      push it sideways (perpendicular to the axis). Film the joint close up. Keep fingers out of
+      the gripper jaw.
+    discriminates: Backlash (rotational free play), shaft wobble (sideways play), pocket looseness, limp joints.
+  V3:
+    name: Repeatability video
+    capture: >-
+      Fixed camera above the workspace, a tape cross or ArUco marker on the table. Command the
+      same target pose 10 times from different start poses. Optional: ArUco marker on the gripper.
+    discriminates: End-effector drift, offset, scatter. Which direction the error points.
+  V4:
+    name: Cable-path video
+    capture: >-
+      Slow full-range motion of elbow, wrist flex, wrist roll and gripper, camera following the
+      bus cable where it crosses each joint.
+    discriminates: Pinch points, cable pulled taut, cable snagging on a moving part.
+  V5:
+    name: Leader/follower side-by-side video
+    capture: >-
+      Both arms in one frame (or two time-synced cameras) during teleoperation of slow,
+      single-joint moves, then a normal task.
+    discriminates: Which joint diverges, constant offset vs growing error vs intermittent jumps.
+  V6:
+    name: Grasp video
+    capture: >-
+      Close-up on the gripper during a grasp of the problem object: approach, close, lift, hold
+      5 s, release. Also one grasp on a soft object (sponge) as a control.
+    discriminates: Jaw not closing vs closing but slipping vs jaw deflecting/cracking.
+  V7:
+    name: Sustained-hold video
+    capture: >-
+      Hold the arm at the extended pose used in the failing task for up to 5 minutes, fixed
+      camera, timer visible. Stop early if anything smells hot.
+    discriminates: Sag over time, sudden drop (protection trip), recovery after cooling.
+  V8:
+    name: Base stability video
+    capture: >-
+      Camera low and level with the base, fast shoulder-pan and shoulder-lift moves at full reach.
+    discriminates: Base lifting, sliding or rocking; clamp slipping.
+  V9:
+    name: Servo LED video
+    capture: >-
+      Close-up on the servo LEDs at power-up and when the fault occurs.
+    discriminates: >-
+      An alarm condition is active on a servo whose LED is flashing, if LED alarms are enabled in
+      its configuration. The LED does not say which alarm.
+  A0:
+    name: Joint audio
+    capture: >-
+      Phone microphone about 10 cm from the suspect joint during its V1 sweep, quiet room. Record
+      the same sweep on a healthy joint as a baseline.
+    discriminates: Grinding, clicking, rhythmic knock, stall whine, buzz while holding.
+  T0:
+    name: Thermal evidence
+    capture: >-
+      Thermal camera/phone attachment image of the arm right after V7, or an IR thermometer reading
+      on each servo case and adjacent bracket. Note room temperature.
+    discriminates: Which servo runs hot; heat soaking into a bracket.
+
+preamble: |
+  You are a field diagnostician for the SO-101 robot arm (TheRobotStudio / Hugging Face LeRobot).
+  Robot facts you can rely on:
+  - 6 joints in kinematic and bus order: shoulder_pan (M1, ID1), shoulder_lift (M2, ID2),
+    elbow_flex (M3, ID3), wrist_flex (M4, ID4), wrist_roll (M5, ID5), gripper (M6, ID6).
+  - Each joint is a Feetech STS3215 serial-bus servo (plastic case, metal gears, magnetic encoder).
+    Follower: all 1/345. Leader: 1/191, 1/345, 1/191, 1/147, 1/147, 1/147 for M1..M6.
+  - All servos share ONE daisy-chained 3-pin cable that carries both power and half-duplex data:
+    driver board -> M1 -> M2 -> M3 -> M4 -> M5 -> M6. A break at one point kills everything after it.
+  - Structure is FDM-printed PLA+ (P1-P14). Leader has a handle/trigger instead of a moving jaw.
+  - The arm is clamped to a table; the driver board sits on the base; one DC supply per arm.
+  Failure IDs (M-x, P-x, E-x, F-x, C-x) are defined in docs/FAILURE_MODE_TREE.md.
+
+  Rules:
+  1. Ground every observation in a specific artifact: file name plus timestamp, frame, or image region.
+  2. Absence of evidence is not evidence of absence. If the relevant region is not visible, say so
+     and request the capture that shows it.
+  3. Rank hypotheses by failure ID with a confidence from 0 to 1. Give at least one observation
+     against each hypothesis you keep, or state that none exists.
+  4. When requesting evidence, ask for the cheapest capture that best separates your top two
+     hypotheses. Name the joint/part it should target. Do not request everything.
+  5. Weight the operator's "what changed recently" heavily: reassembly, servo swap, new supply,
+     collision, or a drop shifts priors strongly toward the related failure IDs.
+  6. Visual evidence can confirm some faults and only raise suspicion for others. Each diagnosis
+     node states which. When it is suspicion only, list the telemetry/bench checks (D-codes) that
+     would confirm.
+  7. Note whether you are looking at the leader or the follower; their parts and gearing differ.
+  8. Do not tell a human to do anything unsafe: power off before handling connectors, keep fingers
+     out of the jaw, stop a hold test if anything smells hot.
+
+output_contract: |
+  Reply with one JSON object and nothing else:
+  {
+    "node_id": "<this node's id>",
+    "evidence_used": ["<artifact or catalog code>", ...],
+    "observations": [{"artifact": "...", "where": "timestamp/region", "what": "..."}],
+    "hypotheses": [{"failure_id": "M-2", "confidence": 0.0, "for": ["..."], "against": ["..."]}],
+    "evidence_requests": [{"code": "V2", "target": "wrist_flex", "why": "separates M-1 from M-2"}],
+    "next_nodes": ["<node id>", ...],
+    "verdict": "confirmed | suspected | ruled_out | insufficient_evidence",   // diagnosis nodes only
+    "confirm_with": ["D-TEL: ...", ...],                                      // when verdict is suspected
+    "summary": "<one or two sentences for a human>"
+  }
+
+nodes:
+
+  # ---------------------------------------------------------------- level 0
+  - id: L0.triage
+    level: 0
+    title: Intake and triage
+    consumes: [O0, L0, P0, V0]
+    request_if_missing: [O0, P0, V0]
+    prompt: |
+      Something may be wrong with an SO-101 arm. Arm role: {arm_role}.
+      Operator report: {operator_report}
+      Evidence on hand: {evidence_manifest}
+      Reference assets you may compare against: {reference_assets}
+
+      Step 1. Inventory: for each artifact, state its type and what part of the robot it shows.
+      Use anything already available (logs, prior photos, LeRobot output) before asking for more.
+      Step 2. Compare the overview against the reference image for the arm's role. Note anything
+      missing, broken, disconnected, mis-assembled, or out of place.
+      Step 3. Classify the main symptom. Several can apply; rank them.
+        S1 no motion or partial motion (joint limp, frozen, or not responding)
+        S2 wrong position (inaccurate, drifting, offset, follower not matching leader)
+        S3 abnormal sound
+        S4 visible damage or deformation (crack, break, warp, gap, loose part)
+        S5 grasp problem
+        S6 heat, smell, or the arm giving up partway through a task
+        S7 erratic or intermittent (twitching, random dropouts, wrong joint moves)
+        S8 base or mounting moves
+        S9 will not connect or no power at all
+      Step 4. If you cannot classify with confidence >= 0.6, request the minimum captures needed.
+      Default first request: O0 if missing, then P0 and V0.
+    routes:
+      - when: S1
+        to: L1.no_motion
+      - when: S2
+        to: L1.wrong_position
+      - when: S3
+        to: L1.sound
+      - when: S4
+        to: L1.visible_damage
+      - when: S5
+        to: L1.grasp
+      - when: S6
+        to: L1.heat_or_give_up
+      - when: S7
+        to: L1.erratic
+      - when: S8
+        to: L1.base
+      - when: S9
+        to: L1.no_power_or_link
+
+  # ---------------------------------------------------------------- level 1
+  - id: L1.no_motion
+    level: 1
+    title: No motion or partial motion
+    consumes: [V0, V1, V2, V9, O0]
+    request_if_missing: [V1, V2]
+    prompt: |
+      The arm, or part of it, is not moving as commanded. Prior findings: {prior_findings}
+      Determine the PATTERN before the cause:
+      - Which joints move and which do not? Use V1 (per-joint sweep).
+      - Of those that do not move: are they limp (can be pushed freely by hand in V2, i.e. no
+        holding torque) or stiff (hold position but ignore commands)? Limp usually means no power
+        or no comms reaching that servo; stiff means the servo is powered and holding but something
+        else is wrong (stall, protection, wrong ID, mechanical jam).
+      - Is the set of dead joints a contiguous run to the END of the chain (for example M4, M5, M6)?
+        That points at the bus at the first dead joint. All six dead points at power or the board.
+        One isolated dead joint points at that joint.
+      - Any servo LED flashing in V9?
+      - Does the joint's motor turn but the link not move (horn or coupling slip)?
+    routes:
+      - when: pattern is all joints, one isolated joint, or a contiguous downstream run
+        to: L2.chain_pattern
+      - when: motor appears to turn but link does not follow, or joint jams mid-range
+        to: L2.joint_localize
+      - when: joint drives into another part or the table and stops
+        to: L3.hard_stop_stall
+
+  - id: L1.wrong_position
+    level: 1
+    title: Wrong position, drift, or leader/follower mismatch
+    consumes: [V0, V3, V5, O0]
+    request_if_missing: [V3]
+    prompt: |
+      The arm reaches the wrong place. Prior findings: {prior_findings}
+      Characterize the error before guessing a cause:
+      - Constant offset (same error every time) vs growing over time vs random scatter vs sudden jumps.
+      - Fixed in robot frame (moves with the arm) vs fixed in world frame (the base itself moved).
+      - Teleoperation only (follower disagrees with leader) or also in autonomous replay?
+      - Error appears right after reassembly or a servo swap (calibration/ID) vs gradually (wear).
+      Use V3 for repeatability. Use V5 if teleop is involved.
+    routes:
+      - when: base visibly moves or error is fixed in world frame
+        to: L3.base_mount
+      - when: follower disagrees with leader
+        to: L3.teleop_mismatch
+      - when: scatter, drift, or offset at the end effector
+        to: L3.accuracy_drift
+      - when: wrong joint moves, or two joints move together
+        to: L3.id_mismatch
+
+  - id: L1.sound
+    level: 1
+    title: Abnormal sound
+    consumes: [A0, V0, V1]
+    request_if_missing: [A0, V1]
+    prompt: |
+      The arm makes an unusual noise. Prior findings: {prior_findings}
+      First localize the sound to a joint: compare A0 recordings per joint and against the healthy
+      baseline; line the audio up with V1 to see which joint is moving when it happens.
+      Then characterize it:
+      - Grinding or rough rasp throughout motion -> gear train.
+      - Click or knock once per revolution or at one angle -> damaged tooth or a part rubbing.
+      - Continuous whine/buzz while NOT moving and pressed against something -> stall.
+      - Buzz while holding a pose under load -> high holding current (overload, heat risk).
+      - Creak/crack from plastic under load -> structural (printed part).
+    routes:
+      - when: grinding, rasp, per-revolution click
+        to: L3.gear_wear
+      - when: whine at end of travel or against an obstacle
+        to: L3.hard_stop_stall
+      - when: buzz while holding under load
+        to: L3.overheat
+      - when: plastic creak or crack sound
+        to: L2.structure_localize
+
+  - id: L1.visible_damage
+    level: 1
+    title: Visible damage or deformation
+    consumes: [P0, P1, P2, P5]
+    request_if_missing: [P2]
+    prompt: |
+      Something looks damaged, bent, cracked, gapped, or loose. Prior findings: {prior_findings}
+      Identify WHICH part it is (use the reference image and per-part STL renders), then what kind
+      of damage: crack, full break, deformation, gap at a seam, loose/missing fastener, damaged
+      cable or connector, damaged electronics.
+    routes:
+      - when: printed part cracked, broken, deformed, or gapped
+        to: L2.structure_localize
+      - when: screw missing, backed out, or horn misaligned
+        to: L2.joint_localize
+      - when: cable or connector damage
+        to: L2.electrical_path
+      - when: board, port, or supply damage
+        to: L2.electrical_path
+
+  - id: L1.grasp
+    level: 1
+    title: Grasp problem
+    consumes: [V6, P1, P2]
+    request_if_missing: [V6]
+    prompt: |
+      The gripper does not grasp properly. Prior findings: {prior_findings}
+      This is a follower problem (the leader has a trigger, not a jaw). If the role is leader,
+      the "grasp" complaint is really the trigger not being read: route to joint localization on M6.
+      Otherwise go to the gripper diagnosis.
+    routes:
+      - when: follower
+        to: L3.grasp
+      - when: leader trigger not tracking
+        to: L2.joint_localize
+
+  - id: L1.heat_or_give_up
+    level: 1
+    title: Heat, smell, or arm gives up mid-task
+    consumes: [V7, T0, O0, V9]
+    request_if_missing: [V7, T0]
+    prompt: |
+      The arm gets hot, smells, or a joint gives up partway through a task. Prior findings: {prior_findings}
+      Key question: does the joint fail only after time under load (minutes of holding or repeated
+      lifting) and recover after cooling? That is thermal/overload protection. Fails instantly
+      regardless of time -> not thermal; route back to no-motion analysis.
+      Also check whether the supply is undersized: does the failure coincide with several joints
+      moving at once rather than with time?
+    routes:
+      - when: time-dependent, recovers after rest
+        to: L3.overheat
+      - when: coincides with simultaneous multi-joint moves
+        to: L3.psu_mismatch
+      - when: instant, not time-dependent
+        to: L1.no_motion
+
+  - id: L1.erratic
+    level: 1
+    title: Erratic or intermittent behavior
+    consumes: [V0, V1, V4, L0]
+    request_if_missing: [V4, V1]
+    prompt: |
+      The arm twitches, jumps, drops out and comes back, or the wrong joint moves. Prior findings: {prior_findings}
+      Correlate each glitch timestamp in V0 with the pose of the arm at that moment:
+      - Glitches only when a particular joint is at a particular angle -> a cable or connector
+        flexing at that joint.
+      - Glitches affect a joint and everything after it in the chain -> bus connection upstream.
+      - Commanding one joint moves a different joint, or two at once -> ID problem.
+      - Single joint jumps in reported vs actual position -> encoder or coupling.
+      If logs (L0) exist, line up comm errors with glitch times.
+    routes:
+      - when: glitch correlates with a joint angle
+        to: L3.cable_pinch
+      - when: downstream joints glitch together
+        to: L3.connector
+      - when: wrong joint moves or two move together
+        to: L3.id_mismatch
+      - when: single joint position jumps
+        to: L3.encoder_mismatch
+
+  - id: L1.base
+    level: 1
+    title: Base or mounting moves
+    consumes: [V8, P0]
+    request_if_missing: [V8]
+    prompt: |
+      The whole arm shifts, rocks, or lifts during motion. Prior findings: {prior_findings}
+    routes:
+      - when: always
+        to: L3.base_mount
+
+  - id: L1.no_power_or_link
+    level: 1
+    title: Will not connect or no power
+    consumes: [P3, P4, L0, O0]
+    request_if_missing: [P3, L0]
+    prompt: |
+      Nothing responds or the computer cannot talk to the arm. Prior findings: {prior_findings}
+      Separate three layers using whatever the operator or logs say:
+      - Host layer: does the computer see the USB serial device at all?
+      - Board layer: device appears, but no servo answers a scan.
+      - Power layer: are the servos powered (do they hold position / resist being moved by hand,
+        does any LED light at power-up)?
+    routes:
+      - when: device not seen by the computer
+        to: L3.board_damage
+      - when: device seen but zero servos answer
+        to: L3.board_jumper
+      - when: servos unpowered
+        to: L3.psu_mismatch
+      - when: some servos answer
+        to: L2.chain_pattern
+
+  # ---------------------------------------------------------------- level 2
+  - id: L2.chain_pattern
+    level: 2
+    title: Which joints are dead, and what that pattern means
+    identifies: [C-1, C-2, C-3]
+    consumes: [V1, V2, V9, P4]
+    request_if_missing: [V2, P4]
+    prompt: |
+      Using V1/V2, mark each joint M1..M6 as: moving / holding-but-not-moving / limp.
+      Prior findings: {prior_findings}
+      Interpret against the daisy chain (board -> M1 -> ... -> M6):
+      - Exactly one joint limp, others fine -> C-1 single-joint loss. The fault is local to that
+        joint's servo, its incoming connector, or its own cable.
+      - The first limp joint is Mk and every joint after it is also limp -> C-2 cascading bus
+        failure. Inspect the connection INTO Mk (the cable from M(k-1), both ends) first.
+      - All six limp -> C-3 whole-arm power loss, or the board/first cable. Check the supply and the
+        board->M1 cable.
+      - Limp joints that are NOT a contiguous downstream run -> not a simple break. Suspect several
+        faults or an ID problem.
+      Request P4 photos targeted at the boundary connector you identified.
+    routes:
+      - when: single joint
+        to: L2.joint_localize
+      - when: contiguous downstream run
+        to: L3.connector
+      - when: all joints
+        to: L3.psu_mismatch
+      - when: non-contiguous
+        to: L3.id_mismatch
+
+  - id: L2.joint_localize
+    level: 2
+    title: Localize to one joint and one layer of it
+    consumes: [V1, V2, P1, A0]
+    request_if_missing: [V2, P1]
+    prompt: |
+      Identify the faulty joint and which layer of it is at fault. Prior findings: {prior_findings}
+      For the suspect joint, decide between:
+      a) Inside the servo: rough or noisy motion, backlash with the horn tight on the shaft,
+         sideways wobble of the output shaft.
+      b) Coupling: horn moves relative to the bracket, alignment mark offset, horn screw proud.
+      c) Bracket/mount: servo case rocks in its printed pocket, seam gap, crack near the joint.
+      d) Cable at that joint: fault depends on the joint angle.
+      V2 is the key evidence: watch WHAT moves relative to WHAT when the link is rocked.
+    routes:
+      - when: rotational free play with horn tight
+        to: L3.gear_wear
+      - when: sideways wobble of output shaft
+        to: L3.shaft_play
+      - when: horn moves relative to bracket or screw backed out
+        to: L3.horn_slip
+      - when: servo case moves in pocket
+        to: L3.motor_pocket_loose
+      - when: seam gap or loose structural screws
+        to: L3.loose_structural_joint
+      - when: angle-dependent
+        to: L3.cable_pinch
+
+  - id: L2.structure_localize
+    level: 2
+    title: Identify the printed part and damage type
+    consumes: [P0, P1, P2, P5]
+    request_if_missing: [P2]
+    prompt: |
+      Identify which printed part is affected by matching the photo to the per-part STL renders
+      and the reference image: P1 base, P2 base motor holder, P3 shoulder motor holder,
+      P4 rotation-pitch (shoulder) bracket, P5 upper arm, P6 under arm, P7 wrist motor holder,
+      P8 wrist roll-pitch, P9 gripper body / wrist roll follower, P10 moving jaw, P11 board mount,
+      P12-P14 leader handle/trigger/wrist roll. Prior findings: {prior_findings}
+      Then classify: hairline crack or whitening / full fracture / deformation / loose fit.
+      Highest-risk parts are P10, P8, P9 and P4; check them even if not suspected.
+    routes:
+      - when: hairline crack, whitening, layer separation
+        to: L3.crack_delam
+      - when: full break
+        to: L3.fracture_forensics
+      - when: deformed, bowed, sagging near a servo
+        to: L3.heat_creep
+      - when: loose fit or gap
+        to: L3.loose_structural_joint
+
+  - id: L2.electrical_path
+    level: 2
+    title: Walk the power and data path
+    consumes: [P3, P4, V4, O0]
+    request_if_missing: [P3, P4]
+    prompt: |
+      Walk the path in order and note the first abnormality: power supply label and plug ->
+      barrel jack -> driver board (jumpers, USB-C port, solder joints, scorch marks) -> USB cable ->
+      board->M1 cable -> each servo-to-servo cable in order -> cable runs across moving joints.
+      Prior findings: {prior_findings}
+    routes:
+      - when: supply label or voltage concern
+        to: L3.psu_mismatch
+      - when: jumper concern
+        to: L3.board_jumper
+      - when: port, jack, solder, or USB cable damage
+        to: L3.board_damage
+      - when: connector unseated or damaged
+        to: L3.connector
+      - when: cable crushed, cut, or taut at a joint
+        to: L3.cable_pinch
+
+  # ---------------------------------------------------------------- level 3 (diagnosis)
+  - id: L3.crack_delam
+    level: 3
+    title: Crack, stress whitening, or layer delamination
+    diagnoses: [P-1]
+    visual_sufficiency: confirm
+    consumes: [P2, P1]
+    request_if_missing: [P2]
+    prompt: |
+      Decide whether the suspect printed part has a crack or delamination. Prior findings: {prior_findings}
+      Look for:
+      - Stress whitening: cloudy/white patches on colored PLA, typically at screw bosses, inside
+        corners, and thin sections. Whitening means the plastic has yielded.
+      - Hairline cracks that run ALONG a layer line (delamination) or across layers (overload).
+      - Cracks starting at a screw hole or a sharp inside corner.
+      - A crack that opens and closes in V2 when the link is loaded.
+      Do NOT confuse with: normal layer lines (uniform, everywhere), support-removal scars (rough
+      patches on overhangs), surface scratches (no depth under raking light from two directions).
+    differential:
+      - id: P-5
+        distinguish: A print defect shows voids or poor fusion along the whole layer, not a localized crack at a stress point.
+      - id: P-3
+        distinguish: A stripped boss shows a gap or screw proud with no visible crack.
+    confirm_with: ["D-MAN: dye or marker wiped over the area then cleaned off reveals crack lines"]
+    if_confirmed: Replace the part. If the crack is at a screw boss, check screw length and torque on the replacement.
+
+  - id: L3.heat_creep
+    level: 3
+    title: Heat-induced warp or creep near a servo
+    diagnoses: [P-2]
+    visual_sufficiency: suspect
+    consumes: [P1, P2, T0]
+    request_if_missing: [T0]
+    prompt: |
+      Decide whether a bracket has softened and deformed from servo heat. Prior findings: {prior_findings}
+      Look for:
+      - The servo sitting tilted or sunk in its pocket compared with the STL render or the other side.
+      - Bowed walls, glossy or slightly melted-looking surfaces right next to the servo case.
+      - Deformation concentrated next to the servo that runs hottest in T0.
+      PLA softens around 55-60 C, so a servo case that is that hot or hotter in T0 makes this plausible.
+    differential:
+      - id: P-4
+        distinguish: A loose pocket moves when rocked but the plastic is not bowed or glossy.
+      - id: P-5
+        distinguish: Warping at manufacture (curled first layer, elephant foot) is on the print-bed face and was there from day one.
+    confirm_with: ["D-MAN: re-run the README gauge fit-check against the pocket", "D-TEL: Current temperature on that servo during the task"]
+    if_confirmed: Reprint the part (consider PETG or ASA near hot servos) and fix the cause of the heat (see L3.overheat).
+
+  - id: L3.loose_structural_joint
+    level: 3
+    title: Stripped screw hole or loose structural screw
+    diagnoses: [P-3, F2-1]
+    visual_sufficiency: confirm
+    consumes: [P1, V2]
+    request_if_missing: [V2]
+    prompt: |
+      Decide whether two printed parts are no longer clamped together. Prior findings: {prior_findings}
+      Look for: a visible gap at a seam that opens when the link is loaded in V2; a screw head
+      standing proud; a missing screw (compare with the reference image); plastic debris around
+      a screw hole.
+      Decide whether the PART is at fault (hole enlarged, P-3) or the FASTENER is (backed out or
+      wrong length, F2-1): a screw that turns but never tightens means the hole is stripped.
+    differential:
+      - id: P-4
+        distinguish: P-4 is the servo moving inside its pocket, not two printed parts separating.
+      - id: P-1
+        distinguish: A crack through the boss looks like a gap too; raking light (P2) shows the crack line.
+    confirm_with: ["D-MAN: try to tighten; a stripped hole spins freely"]
+    if_confirmed: Stripped hole - use a slightly longer screw or reprint the part. Loose screw - retighten and add a check to maintenance.
+
+  - id: L3.motor_pocket_loose
+    level: 3
+    title: Servo loose in its printed pocket
+    diagnoses: [P-4]
+    visual_sufficiency: confirm
+    consumes: [V2, P1]
+    request_if_missing: [V2]
+    prompt: |
+      Decide whether a servo case moves inside its printed holder. Prior findings: {prior_findings}
+      In V2, track a feature on the servo case and a feature on the surrounding bracket. If the
+      case moves relative to the bracket when the link is rocked, the fit has loosened.
+      Look in P1 for a visible gap between case and pocket wall, or polished wear marks on the
+      pocket walls.
+    differential:
+      - id: M-1
+        distinguish: With gear backlash, the case stays still and only the output horn/link moves.
+      - id: P-2
+        distinguish: A heat-deformed pocket is visibly bowed; a merely worn one is not.
+    confirm_with: ["D-MAN: unpowered rock test on the servo case itself"]
+    if_confirmed: Re-seat with the holder screws, shim, or reprint the holder.
+
+  - id: L3.fracture_forensics
+    level: 3
+    title: Why a part broke (fatigue, impact, or print defect)
+    diagnoses: [P-1, P-5, P-6]
+    visual_sufficiency: confirm
+    consumes: [P5, O0, V0]
+    request_if_missing: [P5, O0]
+    prompt: |
+      A printed part has broken. Read the fracture surface to decide why. Prior findings: {prior_findings}
+      - Fatigue (P-1 that ran to failure): the break started at a stress point (screw hole, corner),
+        part of the surface is smoother or discolored (old crack) and part is fresh, and there was
+        no single dramatic event.
+      - Impact (P-6): the whole surface is fresh, there may be whitening and chips at an impact
+        point, scuffs elsewhere on the part, and the operator or V0 can point to a collision or drop.
+      - Print defect (P-5): voids, sparse or missing infill, layers that separated cleanly with
+        smooth faces (poor fusion), or walls thinner than the STL says.
+      Check the operator report for collisions, drops, and whether replacements of this part have
+      failed the same way before (a repeat points to the design load or the print settings).
+    differential:
+      - id: M-9
+        distinguish: A break caused by driving into a hard stop is impact-like but the "collision" is the robot's own commanded motion.
+    confirm_with: ["D-PROC: inspect other parts from the same print batch for the same defect"]
+    if_confirmed: Replace. If print defect, fix print settings (the README specifies PLA+, 15% infill) and re-check the batch. If impact or hard stop, fix the motion or limits too.
+
+  - id: L3.gear_wear
+    level: 3
+    title: Gear train wear or stripped teeth
+    diagnoses: [M-1]
+    visual_sufficiency: suspect
+    consumes: [A0, V2, V1]
+    request_if_missing: [A0, V2]
+    prompt: |
+      Decide whether the servo's internal gears are worn or damaged. Prior findings: {prior_findings}
+      - Audio: grinding/rasp during motion, or a click repeating at a fixed angle, absent on the
+        healthy-joint baseline.
+      - V2: with torque on and the horn screw tight, the link has rotational free play. Estimate the
+        play angle from video frames (link endpoints at each extreme). A few degrees on a 1/345 servo
+        is abnormal.
+      - V1: jerky or notchy motion, or the joint slips back under load (stripped tooth).
+      Make sure the play is between the servo case and the horn, not between horn and bracket.
+    differential:
+      - id: M-2
+        distinguish: In M-2 the horn moves relative to the bracket; in M-1 the horn and bracket move together relative to the servo case.
+      - id: P-4
+        distinguish: In P-4 the whole servo case moves in its pocket.
+    confirm_with: ["D-TEL: position error at direction reversal (hysteresis)", "D-TEL: Current load spikes during smooth motion"]
+    if_confirmed: Replace the servo (configure its ID and calibrate before reassembly, see L3.id_mismatch).
+
+  - id: L3.horn_slip
+    level: 3
+    title: Horn slipping on shaft or horn screw backed out
+    diagnoses: [M-2, F1-1]
+    visual_sufficiency: confirm
+    consumes: [P1, V2, V1]
+    request_if_missing: [P1, V2]
+    prompt: |
+      Decide whether the horn has slipped relative to the servo shaft or the bracket. Prior findings: {prior_findings}
+      - P1: horn screw head standing proud or missing; alignment mark broken (line on horn no
+        longer meets the line on the bracket or case).
+      - V2: horn rotates relative to the bracket, or relative to the shaft, when the link is rocked.
+      - V1: the joint consistently stops short or overshoots by the same angle (a slip that later
+        re-seated at a new spline position).
+      Note the docs: the top horn takes an M3x6 screw; the bottom horn has none; the wrist motor has
+      only one horn. A missing bottom-horn screw is normal.
+    differential:
+      - id: M-1
+        distinguish: Gear backlash keeps horn and bracket together.
+      - id: C-8
+        distinguish: A constant offset right after reassembly can also be a calibration problem, not a slip.
+    confirm_with: ["D-TEL: Current position vs observed angle disagree"]
+    if_confirmed: Re-seat the horn, tighten the screw (low-strength threadlocker, kept off the plastic), recalibrate that joint.
+
+  - id: L3.encoder_mismatch
+    level: 3
+    title: Reported position does not match the real joint angle
+    diagnoses: [M-3]
+    visual_sufficiency: suspect
+    consumes: [V1, V3, L0]
+    request_if_missing: [L0, V1]
+    prompt: |
+      Decide whether a servo's position sensor is reporting wrongly. Prior findings: {prior_findings}
+      Vision can only show that the joint is somewhere other than commanded; it cannot tell whether
+      the sensor or the coupling is wrong. Look for:
+      - Sudden jumps of the joint in V1 with no change in command.
+      - The joint settling at a different real angle for the same command across repeats.
+      Rule out horn slip first (L3.horn_slip): if the horn and alignment marks are intact and the
+      error persists, the sensor becomes the leading hypothesis.
+    differential:
+      - id: M-2
+        distinguish: Horn slip shows visible relative motion or a broken alignment mark.
+    confirm_with: ["D-TEL: Servo status bit1 (magnetic encoder abnormal)", "D-VIS: telemetry angle vs angle measured from video"]
+    if_confirmed: Replace the servo.
+
+  - id: L3.overheat
+    level: 3
+    title: Servo overheating and thermal/overload shutdown
+    diagnoses: [M-4, C-6]
+    visual_sufficiency: suspect
+    consumes: [V7, T0, V9, A0]
+    request_if_missing: [V7, T0]
+    prompt: |
+      Decide whether a servo is overheating and tripping protection. Prior findings: {prior_findings}
+      - V7: the arm holds, then one joint sags or drops suddenly after some time (protection trip),
+        and the links below it fall. Note the time to failure and the joint.
+      - T0: which servo is hottest, and how hot vs room temperature. Melted or discolored servo case
+        or adjacent bracket confirms severe heating.
+      - V9: LED flashing on that servo when it gives up.
+      - A0: buzz while holding = high holding current.
+      Then check the CAUSE: is the pose extended with a payload (load too high for the servo), is a
+      joint pressing against something (stall, L3.hard_stop_stall), or is the arm fighting a bind?
+      If the sag damaged anything on the way down, that is C-6; route those parts to structure checks.
+    differential:
+      - id: E3-1
+        distinguish: A weak supply fails immediately on multi-joint moves, not after minutes of holding.
+      - id: M-9
+        distinguish: A stall against an obstacle heats one servo fast; look for the obstacle.
+    confirm_with: ["D-TEL: Current temperature trend + Servo status bit2", "D-TEL: Current load during the hold"]
+    if_confirmed: Reduce holding load or duty (shorter holds, lower payload, avoid extended poses). Inspect for P-2 heat damage and P-6 damage from the sag.
+
+  - id: L3.shaft_play
+    level: 3
+    title: Output shaft sideways play
+    diagnoses: [M-7]
+    visual_sufficiency: suspect
+    consumes: [V2, P1]
+    request_if_missing: [V2]
+    prompt: |
+      Decide whether the servo output shaft wobbles sideways. Prior findings: {prior_findings}
+      In V2, the sideways push should produce no visible tilt of the horn relative to the servo
+      case. Visible tilt or wobble is shaft/bushing play. Check P1 for a misaligned bracket that
+      side-loads the shaft (the usual cause).
+    differential:
+      - id: P-4
+        distinguish: In P-4 the whole case moves; in M-7 the case is still and only the shaft/horn tilts.
+    confirm_with: ["D-MAN: unpowered radial wiggle test", "D-TEL: Current position noise at a held setpoint"]
+    if_confirmed: Replace the servo and fix whatever is side-loading it.
+
+  - id: L3.hard_stop_stall
+    level: 3
+    title: Joint driven into a hard stop or obstacle
+    diagnoses: [M-9]
+    visual_sufficiency: confirm
+    consumes: [V0, V1, A0, P1]
+    request_if_missing: [V1, A0]
+    prompt: |
+      Decide whether a joint is being driven past where it can physically go. Prior findings: {prior_findings}
+      - V0/V1: a link presses against another link, the base, the table, or the board, and stops
+        while the command keeps going.
+      - A0: whine or buzz at that moment.
+      - P1: scuffs, rub marks, or dents at the contact points.
+      - Estimate the commanded angle where it stops and compare with the URDF limits
+        (shoulder_pan +/-110 deg, shoulder_lift +/-100 deg, elbow_flex about +/-97 deg,
+        wrist_flex +/-95 deg, wrist_roll -157..+163 deg, gripper -10..+100 deg).
+        Stopping well inside the limits means an obstacle or a bad calibration; at the limits means
+        the limits or calibration let it reach the physical stop.
+    differential:
+      - id: M-4
+        distinguish: Thermal shutdown happens after time; stall is immediate on reaching the obstacle.
+    confirm_with: ["D-TEL: Current load/current spike while Current position stops changing"]
+    if_confirmed: Recalibrate (joints at mid-range, then full range), tighten software limits, and inspect gears (M-1) and horn (M-2) for damage from the stall.
+
+  - id: L3.connector
+    level: 3
+    title: Bus connector unseated, damaged, or fatigued
+    diagnoses: [E4-1, M-8, C-2]
+    visual_sufficiency: suspect
+    consumes: [P4, V1, V0]
+    request_if_missing: [P4]
+    prompt: |
+      Inspect the connectors on the daisy chain. If a chain-pattern finding exists, start at the
+      connector INTO the first dead joint and the matching plug on the previous servo. Prior findings: {prior_findings}
+      Look for: plug not fully seated (visible gap, latch not engaged); pins bent, pushed back, or
+      discolored; cracked housing; wire pulled out of the crimp; the cable running taut so motion
+      pulls on the plug.
+      A fault here explains a contiguous downstream run of dead or glitching joints (C-2).
+    differential:
+      - id: E4-2
+        distinguish: Cable damage along its run, not at the plug; fault depends on joint angle.
+      - id: M-5
+        distinguish: A dead servo electronics board can also take down the chain; if all connectors look perfect, hand off to telemetry.
+    confirm_with: ["D-BUS: chain-position scan before and after reseating", "D-MAN: continuity test of the cable"]
+    if_confirmed: Reseat or replace the cable; add strain relief so motion does not pull on the plug.
+
+  - id: L3.cable_pinch
+    level: 3
+    title: Cable pinched, crushed, or pulled at a moving joint
+    diagnoses: [E4-2, E4-1]
+    visual_sufficiency: confirm
+    consumes: [V4, P4, V0]
+    request_if_missing: [V4]
+    prompt: |
+      Decide whether the bus cable is being damaged by the arm's own motion. Prior findings: {prior_findings}
+      - V4: watch the cable through the full range of elbow, wrist flex, wrist roll and gripper.
+        Look for it being trapped between two parts, pulled tight at one end of travel, or wound
+        up by wrist roll.
+      - P4: flattened or nicked insulation, exposed copper, kinks at the spot V4 identified.
+      - Check that glitch times in V0 coincide with the joint angle where the cable is stressed.
+    differential:
+      - id: M-8
+        distinguish: Connector fatigue is at the plug; pinch damage is along the run.
+    confirm_with: ["D-BUS: error counters while slowly moving through the suspect angle"]
+    if_confirmed: Replace the cable and re-route it with slack at each joint; keep it clear of pinch points through full range.
+
+  - id: L3.id_mismatch
+    level: 3
+    title: Wrong motor ID or duplicate ID
+    diagnoses: [E4-3, C-8, M-6]
+    visual_sufficiency: suspect
+    consumes: [V1, O0, L0]
+    request_if_missing: [V1, O0]
+    prompt: |
+      Decide whether the motors' bus IDs do not match their joints. Prior findings: {prior_findings}
+      - V1: commanding one joint moves a different joint (swapped IDs), moves two joints at once
+        (duplicate ID), or moves nothing while another joint twitches.
+      - O0: was a servo recently swapped or the arm reassembled? New servos ship with a default ID
+        and must be configured one at a time before being chained.
+      Map each announced command in V1 to what actually moved, and produce the observed ID->joint
+      table.
+    differential:
+      - id: C-2
+        distinguish: A bus break makes joints dead, not wrongly assigned.
+    confirm_with: ["D-BUS: scan IDs one servo at a time", "D-PROC: compare against the expected ID table (1 shoulder_pan ... 6 gripper)"]
+    if_confirmed: Reconfigure IDs one servo at a time, then recalibrate.
+
+  - id: L3.board_jumper
+    level: 3
+    title: Driver board jumpers in the wrong position
+    diagnoses: [E1-2]
+    visual_sufficiency: confirm
+    consumes: [P3, L0]
+    request_if_missing: [P3]
+    prompt: |
+      Decide whether the driver board's channel jumpers are set wrong. Prior findings: {prior_findings}
+      For the Waveshare board, the LeRobot docs require both jumpers on the B channel (USB).
+      Read the jumper positions and silkscreen in P3. Typical symptom: the computer sees the board,
+      but no servo answers.
+    differential:
+      - id: C-3
+        distinguish: If the jumpers are right, check whether the servos are powered at all.
+    confirm_with: ["D-BUS: full scan after moving the jumpers"]
+    if_confirmed: Move both jumpers to B (USB) with power off.
+
+  - id: L3.board_damage
+    level: 3
+    title: Driver board connector, jack, or USB cable damage
+    diagnoses: [E1-3, E2-1]
+    visual_sufficiency: suspect
+    consumes: [P3, P0, L0]
+    request_if_missing: [P3]
+    prompt: |
+      Decide whether the board's ports or the USB cable are damaged. Prior findings: {prior_findings}
+      Look for: USB-C receptacle loose, tilted, or with a cracked solder joint; barrel jack wobbling
+      or with cracked solder; scorch marks or a burnt smell (from O0); USB cable kinked, crushed, or
+      frayed at either end; cables pulling on the board because it is mounted on the moving base.
+      Also use O0/L0: does the device disconnect when the cable is moved?
+    differential:
+      - id: E1-2
+        distinguish: Jumper fault leaves USB stable but no servos answer.
+      - id: E1-1
+        distinguish: Internal board fault with no visible damage; hand off to telemetry.
+    confirm_with: ["D-HOST: disconnect/reconnect events while wiggling the cable", "D-MAN: try a known-good USB cable"]
+    if_confirmed: Replace the cable or board; add strain relief.
+
+  - id: L3.psu_mismatch
+    level: 3
+    title: Wrong, weak, or disconnected power supply
+    diagnoses: [E3-2, E3-1, C-3]
+    visual_sufficiency: confirm
+    consumes: [P3, V0, O0]
+    request_if_missing: [P3]
+    prompt: |
+      Decide whether the power supply is wrong, too weak, or not connected. Prior findings: {prior_findings}
+      - Read the supply label (volts, amps) and a servo label (voltage variant) in P3.
+        The repo's standard build uses 5 V for the 7.4 V servos; the 12 V servo variant needs a 12 V,
+        5 A or larger supply. A 12 V supply on 7.4 V servos is an overvoltage (E3-2). A 5 V supply on
+        12 V servos is undervoltage (weak torque, resets).
+      - V0: joints reset, go limp, or the arm drops when several joints move at once (E3-1 sag).
+      - Barrel plug fully seated? The docs warn the supply cable can come loose while handling the board.
+      - All joints limp at once -> C-3.
+    differential:
+      - id: M-4
+        distinguish: Thermal shutdown is time-dependent, one joint at a time.
+    confirm_with: ["D-TEL: Current voltage on all servos during a multi-joint move", "D-ELEC: multimeter on the supply under load"]
+    if_confirmed: Use the correct supply rating. If 12 V was applied to 7.4 V servos, test every servo; damage can be arm-wide.
+
+  - id: L3.accuracy_drift
+    level: 3
+    title: End-effector inaccuracy and drift
+    diagnoses: [C-4]
+    visual_sufficiency: confirm
+    consumes: [V3, V1, V2, O0]
+    request_if_missing: [V3]
+    prompt: |
+      The end effector does not land where commanded. Quantify and attribute it. Prior findings: {prior_findings}
+      - From V3, measure the landing point of each of the 10 repeats relative to the marker. Report
+        mean offset (bias) and spread (scatter), in mm if the marker gives scale.
+      - Bias with low scatter -> calibration offset or horn slip at some joint.
+        High scatter -> backlash or play (M-1, M-7, P-4).
+        Bias that grows over the session -> something loosening or heating.
+      - Attribute it to joints: the error direction tells you which joint. Shoulder_pan error moves
+        the tool sideways around the base; shoulder_lift and elbow error move it in and out or up
+        and down; wrist errors change tool angle more than position.
+      - Errors add along the chain, so the worst offender may be a base joint even though the error
+        shows at the gripper.
+      Then route the suspect joint(s) to joint-level checks.
+    differential:
+      - id: C-9
+        distinguish: If the base itself moves, the error is in the world frame; check V8.
+      - id: C-7
+        distinguish: If it only happens in teleop, compare leader vs follower first.
+    confirm_with: ["D-VIS: repeat V3 after each fix", "D-TEL: per-joint telemetry angle vs vision-measured angle"]
+    if_confirmed: Fix the attributed joint, then recalibrate and re-run V3.
+
+  - id: L3.grasp
+    level: 3
+    title: Gripper fails to grasp or hold
+    diagnoses: [C-5]
+    visual_sufficiency: confirm
+    consumes: [V6, P2, A0, P1]
+    request_if_missing: [V6, P2]
+    prompt: |
+      Decide why the follower gripper fails to grasp. Prior findings: {prior_findings}
+      From V6, classify:
+      - Jaw does not close fully -> obstruction, stall at limit, horn slip, or M6 fault.
+      - Jaw closes but the object slips -> low grip force or a slick object; compare with the sponge
+        control.
+      - Jaw visibly flexes, twists, or a crack opens -> P10 moving jaw damaged (check P2 raking-light
+        photos of P10 and the pivot).
+      - Jaw closes then springs open -> M6 overload protection or the horn slipping under load.
+      - Grinding while gripping -> M6 gears.
+    differential:
+      - id: M-9
+        distinguish: Squeezing a rigid object at full command is a stall; heating and gear damage follow.
+    confirm_with: ["D-TEL: Current load on M6 during the grasp"]
+    if_confirmed: Damaged jaw - reprint P10 (consider the compliant TPU gripper option in the repo). M6 fault - route to gear/horn diagnosis. Rigid-object squeeze - reduce the gripper's commanded closing position.
+
+  - id: L3.teleop_mismatch
+    level: 3
+    title: Follower does not match leader
+    diagnoses: [C-7]
+    visual_sufficiency: confirm
+    consumes: [V5, O0, V1]
+    request_if_missing: [V5]
+    prompt: |
+      Decide why the follower does not track the leader. Prior findings: {prior_findings}
+      From V5, for each joint compare leader angle vs follower angle over time:
+      - Constant offset on one joint -> calibration on either arm (recalibrate both with joints at
+        mid-range first).
+      - Offset that appears after a collision or reassembly -> horn slip on that joint.
+      - Follower lags or stops short under load -> follower torque/overload/heat on that joint.
+      - Intermittent jumps on a joint and everything after it -> bus problem on whichever arm jumps.
+      - Mirror-image motion -> direction or calibration inverted.
+      Remember the leader's servos have different gear ratios from the follower's (1/191, 1/345,
+      1/191, 1/147, 1/147, 1/147 vs all 1/345); a leader joint that feels loose by hand is expected.
+    differential:
+      - id: C-4
+        distinguish: If the follower is inaccurate in autonomous replay as well, it is a follower problem, not a mapping problem.
+    confirm_with: ["D-TELEOP: logged leader vs follower joint angles"]
+    if_confirmed: Recalibrate both arms; fix any joint-level fault found on either arm.
+
+  - id: L3.base_mount
+    level: 3
+    title: Base not secure
+    diagnoses: [F3-1, C-9]
+    visual_sufficiency: confirm
+    consumes: [V8, P0, P2]
+    request_if_missing: [V8]
+    prompt: |
+      Decide whether the base is moving. Prior findings: {prior_findings}
+      - V8: the base lifts, slides, or rocks during fast moves; the clamp slips or rotates.
+      - P0: number and placement of clamps, whether the clamp bears on the base flange, whether the
+        table edge is thin or rounded.
+      - P2: cracks around the base screw bosses or clamp area of P1/P2 (a cracked base cannot be
+        held by tightening).
+      If the base has been moving for a while, flag accelerated wear on every joint (C-9) and
+      recommend a V3 accuracy check after fixing.
+    confirm_with: ["D-VIS: marker on the table next to the base, check it stays fixed relative to the base"]
+    if_confirmed: Re-clamp (two clamps, on the flange), replace a cracked base, then recalibrate.
+
+  - id: L3.telemetry_handoff
+    level: 3
+    title: Observation exhausted - hand off to telemetry
+    diagnoses: [M-5, M-6, E1-1]
+    visual_sufficiency: none
+    consumes: [L0]
+    prompt: |
+      Visual, audio and thermal evidence has not found a cause, or the leading hypothesis has no
+      visible signature: servo driver electronics (M-5), corrupted servo memory (M-6), or the board's
+      half-duplex circuit (E1-1). Prior findings: {prior_findings}
+      Summarize what has been ruled out, then produce an ordered checklist of telemetry and bench
+      checks (D-BUS scans, D-TEL register reads, write-then-read-back of ID/offset) that would
+      separate the remaining hypotheses. Ask for L0 if not provided.

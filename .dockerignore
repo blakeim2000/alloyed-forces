@@ -1,6 +1,9 @@
-**/node_modules
-**/.next
+# Web image build context (repo root). Allow-list: only what apps/web/Dockerfile copies.
+*
+!package.json
+!package-lock.json
+!apps/web
+apps/web/node_modules
+apps/web/.next
 **/.env
 **/.env.*
-apps/api
-.git
